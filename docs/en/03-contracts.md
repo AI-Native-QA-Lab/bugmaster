@@ -15,13 +15,21 @@
 | Action | Session Action Journal (events and intent digest only) | session ID + action ID + sequence | the full normalized Action is not durably reconstructable from the Journal yet |
 | Oracle | Target path: `.bugmaster/oracles/<id>/revisions/` (persistence not implemented) | ID + revision + canonical record digest | expected behavior and source fingerprint; source and author remain unauthenticated |
 | Evidence | metadata and content-addressed artifacts | EV ID + artifact SHA-256 + Oracle/Journal references | local byte integrity and references are checked; authenticity remains unverified |
+| Test Surface | `schemas/test-surface.schema.json` | stable surface ID + discovery source | identifies an API/Web entry point; discovery does not grant scope |
+| Scope Proposal | `schemas/scope-proposal.schema.json` | proposal ID + revision | remains `pending_authorization`; only a separate trusted Approval may authorize |
+| Experiment | `schemas/experiment.schema.json` | experiment ID + session | bounded plan with target/risk/budget; planned steps are not dispatched actions |
+| Evidence Manifest | `schemas/evidence-manifest.schema.json` | manifest ID + revision | references Evidence blobs and hashes; authentication requires a trusted attestation verifier |
 | Candidate Assessment | embedded in a Candidate revision | Candidate ID + revision | screening only; never `confirmed`; rejection requires trusted counter-evidence review |
 | Candidate | `<root>/candidates/<sha256(candidateId)>/revisions/` + `metadata.head` | Candidate ID + revision | local immutable metadata; assessment stays provisional |
 | Finding | `<root>/findings/<sha256(findingId)>/revisions/` + `metadata.head` | Finding ID + revision | local metadata only; reports and indexes are not generated |
 | Review | signed-off/host-attested review record | review ID + bound revision/digest | model cannot approve itself |
 | Session | immutable revisions + `ActionJournalStore` + checkpoints | session ID + revision | `SessionStore` enforces the lifecycle transitions below; safe resume gate remains separate |
-| Regression Recommendation | immutable revisions | REG ID + revision | no test code writes |
+| Session Summary / Report | `schemas/session-summary.schema.json` / `schemas/report.schema.json` | summary/report ID + source revision | derived output; it cannot turn planned work into execution evidence |
+| Regression Recommendation | `schemas/regression-recommendation.schema.json` | REG ID + confirmed Finding reference | recommendation only; no test code writes |
+| Release Manifest / Approval | `schemas/release-manifest.schema.json` / `schemas/release-approval.schema.json` | exact commit + manifest and artifact-set digests | detached approval must be authenticated and bind the same release candidate |
 | Eval Run | immutable run manifest | Run ID + dataset digest | private ground truth isolated |
+
+These additional files close the first-class structural schema set only. They do not provide persistence, authorization, provenance verification, report generation, release signing, or host execution by themselves.
 
 ## Schema registry and compatibility
 

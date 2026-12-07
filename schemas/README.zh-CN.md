@@ -39,11 +39,13 @@ Session Schema 保存结构化历史和计数；`SessionStore` 增加本地不�
 
 ## 尚未实现的契约
 
+当前一等 Schema 集还包括 `test-surface.schema.json`、`scope-proposal.schema.json`、`experiment.schema.json`、`evidence-manifest.schema.json`、`session-summary.schema.json`、`report.schema.json`、`regression-recommendation.schema.json`、`release-manifest.schema.json` 和 `release-approval.schema.json`。范围提案只能处于 `pending_authorization`；实验步骤是计划，不是已派发动作；标为 `verified` 的证据必须携带 attestation 引用；回归记录只包含建议，不包含生成的测试代码。发布授权单独存放，使签名能够绑定固定发布清单摘要而不形成循环摘要。这些文件只定义结构，运行时验证器和存储仍需分别实现。
+
 Oracle/Evidence Schema（预期行为判定依据与证据的数据结构规则）与本地绑定校验只是第一阶段契约：目前没有持久化 Evidence Blob（证据原件）存储、可信适配器、来源认证，也未接入 Candidate Assessment（候选评估）或缺陷确认门禁。Candidate/Finding（候选记录/缺陷记录）元数据支持本地持久化，Candidate 中也会保存已绑定的 Candidate Assessment；但存储尚未接入 `assess_candidate()`（候选评估辅助函数）、规范重复项查询、可信工作流或报告流程。Candidate Assessment（候选评估）契约不代表这些实体生命周期已经完成，也不能取代它们；其证据引用和验证标志仍是结构输入。
 
 新增 Oracle/Evidence Schema 结构测试位于 `tests/contracts/test_provenance_schema.py`；它们只检查格式和字段约束，不证明来源真实性。
 
-Skill Manifest（技能清单）、Pattern（缺陷模式）、Catalog（目录）、Capability Registry（能力注册表）、Recovery Decision（恢复决策）、Evidence Blob（证据原件）持久化与可信认证、可信来源 Adapter（适配器）、已签名或已认证的 Review（审核）记录、Report（报告）生成、Regression Recommendation（回归建议）、Eval Manifest（评测清单）和 Release Manifest（发布清单）尚未实现。Candidate（候选记录）/Finding（缺陷记录）现在支持本地元数据持久化，但还没有接入候选评估 helper（辅助函数）、可信工作流或报告；它不代表这些实体的完整生命周期已经完成，也不会授权任何决定。Candidate Assessment（候选评估）契约不代表其他实体已经完成，也不能取代它们。其证据引用和验证标志只是结构输入；可信 Host verifier（宿主验证器）接入前，当前 helper 不会输出 `rejected` 决策。真实可信来源仍依赖对应 Adapter（适配器）。可从 [统一契约](../docs/en/03-contracts.md) 与 [中文统一契约](../docs/zh-CN/03-contracts.md) 中查阅状态和身份约束。当前部分 Schema（数据结构规则）不能被视为完整契约套件已通过。
+Skill Manifest（技能清单）、Catalog/Capability Registry（目录/能力注册表）运行时验证、Evidence Blob（证据原件）持久化与来源认证、可信来源 Adapter（适配器）、已认证 Review（审核）记录、Report（报告）生成、Eval Manifest（评测清单）运行时、发布签名验证和宿主执行尚未实现。Candidate（候选记录）/Finding（缺陷记录）现在支持本地元数据持久化，但还没有接入候选评估 helper（辅助函数）、可信工作流或报告；它不代表这些实体的完整生命周期已经完成，也不会授权任何决定。Candidate Assessment（候选评估）契约不代表其他实体已经完成，也不能取代它们。其证据引用和验证标志只是结构输入；可信 Host verifier（宿主验证器）接入前，当前 helper 不会输出 `rejected` 决策。真实可信来源仍依赖对应 Adapter（适配器）。可从 [统一契约](../docs/en/03-contracts.md) 与 [中文统一契约](../docs/zh-CN/03-contracts.md) 中查阅状态和身份约束。结构规则闭合不表示完整运行时契约套件或产品门禁通过。
 
 Oracle、Evidence、Scope、Feature Inventory、Approval、Action、Event、Checkpoint、Session 和 Candidate Assessment Schema 均有 `tests/contracts/` 中的契约测试。Candidate 筛选、Review Event 绑定、拒绝反证和 Benchmark 场景映射由 `tests/unit/test_candidate_assessment.py`、`tests/contracts/test_candidate_assessment_schema.py` 与 `tests/contracts/test_contracts.py` 覆盖；这些测试不能证明证据真实性，也没有运行正式 Eval 场景。Feature Inventory 测试验证 `examples/openapi/orders.json` 的实际 CLI 输出；Event 测试校验实际 Journal 事件（包括 R2 审批引用）；CheckpointStore 持久化由 `tests/unit/test_checkpoint_store.py` 单测和基于 Schema 的契约集成测试覆盖。`CheckpointReferenceValidator` 使用真实本地存储校验 Session revision、Scope history、最新 Session 登记项、Journal ID 确定性路径解析和 Journal 前缀一致性；它不认证 Journal 内容或事件来源，也不验证可信授权、预算对账或恢复授权。SessionStore 持久化由 `tests/unit/test_session_store.py` 和基于 Session Schema 的契约集成测试覆盖；这些测试不运行可信授权、预算对账或恢复流程。
 

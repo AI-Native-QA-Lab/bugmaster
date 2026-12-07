@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugmaster.dev/schemas/session-summary.schema.json",
+  "title": "BugMaster Session Summary",
+  "description": "A derived summary of planned and actual session work. Only action references count as execution evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "summaryId", "sessionId", "sessionRevision", "generatedAt", "environmentRef", "hostRef", "scope", "features", "findingRefs", "limitations", "remainingRisks", "nextSteps"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "summaryId": {"type": "string", "pattern": "^SUM-[A-Z0-9][A-Z0-9-]{0,62}(?![\\s\\S])"},
+    "sessionId": {"type": "string", "minLength": 1},
+    "sessionRevision": {"type": "integer", "minimum": 1},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "environmentRef": {"type": "string", "minLength": 1},
+    "hostRef": {"type": "string", "minLength": 1},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "inScopeTargets", "pendingTargets", "excludedTargets"],
+      "properties": {
+        "revision": {"type": "integer", "minimum": 1},
+        "inScopeTargets": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "pendingTargets": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "excludedTargets": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["featureId", "executionStatus", "actionRefs", "sourceRefs"],
+        "properties": {
+          "featureId": {"type": "string", "minLength": 1},
+          "executionStatus": {"enum": ["planned", "explored", "partially_explored", "blocked", "not_explored"]},
+          "actionRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "sourceRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "findingRefs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["findingId", "revision", "status"], "properties": {"findingId": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}, "status": {"enum": ["hypothesis", "observed", "suspected", "needs_review", "confirmed", "rejected", "duplicate", "resolved", "reopened"]}}}},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "remainingRisks": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "nextSteps": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}
