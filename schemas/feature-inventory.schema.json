@@ -2,75 +2,93 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:bugmaster:schema:feature-inventory:1.0",
   "title": "BugMaster Feature Inventory",
-  "description": "A source-linked list of discovered features. Authorization and execution progress belong in separate ledgers.",
+  "description": "A source-linked list of discovered features. Discovery and risk ranking do not authorize execution.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "sourceRef", "features"],
   "properties": {
     "schemaVersion": {"const": "1.0"},
     "sourceRef": {"type": "string", "minLength": 1},
-    "features": {
+    "features": {"type": "array", "items": {"$ref": "#/$defs/feature"}},
+    "blockedTargets": {
       "type": "array",
-      "items": {"$ref": "#/$defs/feature"}
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["origin", "reason"],
+        "properties": {
+          "origin": {"type": "string", "pattern": "^https?://[^/?#]+(?![\\s\\S])"},
+          "reason": {"const": "external-origin-requires-authorization"}
+        }
+      }
     }
   },
   "$defs": {
     "reference": {"type": "string", "minLength": 1},
+    "riskFactors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["businessImpact", "failureRisk", "complexity", "observability", "unknown"],
+      "properties": {
+        "businessImpact": {"type": "number", "minimum": 0, "maximum": 5},
+        "failureRisk": {"type": "number", "minimum": 0, "maximum": 5},
+        "complexity": {"type": "number", "minimum": 0, "maximum": 5},
+        "observability": {"type": "number", "minimum": 0, "maximum": 5},
+        "unknown": {"type": "number", "minimum": 0, "maximum": 5}
+      }
+    },
     "feature": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "featureId",
-        "name",
-        "surface",
-        "discoveryStatus",
-        "observationKind",
-        "sourceRef",
-        "method",
-        "path",
-        "tags",
-        "parameterRefs",
-        "requestBodyRef",
-        "responseRefs",
-        "securityRef"
-      ],
+      "required": ["featureId", "name", "surface", "discoveryStatus", "observationKind", "sourceRef"],
       "properties": {
-        "featureId": {
-          "type": "string",
-          "pattern": "^api-[a-f0-9]{16}$"
-        },
+      "featureId": {"type": "string", "pattern": "^(api|web)-[a-f0-9]{16}(?![\\s\\S])"},
         "name": {"type": "string", "minLength": 1},
-        "surface": {"const": "api"},
+        "surface": {"enum": ["api", "web"]},
         "discoveryStatus": {"const": "discovered"},
-        "observationKind": {"const": "openapi-declaration"},
+        "observationKind": {"type": "string", "minLength": 1},
         "sourceRef": {"$ref": "#/$defs/reference"},
-        "method": {
-          "enum": ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT", "TRACE"]
-        },
+        "method": {"type": "string", "minLength": 1},
         "path": {"type": "string", "pattern": "^/"},
+        "targetRef": {"$ref": "#/$defs/reference"},
+        "mutates": {"type": "boolean"},
         "operationId": {"type": "string", "minLength": 1},
-        "tags": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {"type": "string", "minLength": 1}
+        "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "parameterRefs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+        "requestBodyRef": {"type": ["string", "null"], "minLength": 1},
+        "responseRefs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+        "securityRef": {"type": ["string", "null"], "minLength": 1},
+        "riskFactors": {"$ref": "#/$defs/riskFactors"}
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "featureId": {"type": "string", "pattern": "^api-[a-f0-9]{16}(?![\\s\\S])"},
+            "surface": {"const": "api"},
+            "observationKind": {"const": "openapi-declaration"},
+            "method": {"enum": ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT", "TRACE"]},
+            "path": {"type": "string", "pattern": "^/"},
+            "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+            "parameterRefs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+            "requestBodyRef": {"type": ["string", "null"], "minLength": 1},
+            "responseRefs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+            "securityRef": {"type": ["string", "null"], "minLength": 1}
+          },
+          "required": ["method", "path", "tags", "parameterRefs", "requestBodyRef", "responseRefs", "securityRef"]
         },
-        "parameterRefs": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/reference"}
-        },
-        "requestBodyRef": {
-          "type": ["string", "null"],
-          "minLength": 1
-        },
-        "responseRefs": {
-          "type": "array",
-          "items": {"$ref": "#/$defs/reference"}
-        },
-        "securityRef": {
-          "type": ["string", "null"],
-          "minLength": 1
+        {
+          "properties": {
+            "featureId": {"type": "string", "pattern": "^web-[a-f0-9]{16}(?![\\s\\S])"},
+            "surface": {"const": "web"},
+            "observationKind": {"enum": ["dom-anchor", "dom-form"]},
+            "method": {"enum": ["GET", "POST"]},
+            "targetRef": {"$ref": "#/$defs/reference"},
+            "mutates": {"type": "boolean"}
+          },
+          "required": ["method", "path", "targetRef", "mutates"]
         }
-      }
+      ]
     }
   }
 }

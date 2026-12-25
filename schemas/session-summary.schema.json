@@ -36,7 +36,13 @@
           "executionStatus": {"enum": ["planned", "explored", "partially_explored", "blocked", "not_explored"]},
           "actionRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
           "sourceRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
-        }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"executionStatus": {"enum": ["explored", "partially_explored"]}}, "required": ["executionStatus"]},
+            "then": {"properties": {"actionRefs": {"minItems": 1}}}
+          }
+        ]
       }
     },
     "findingRefs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["findingId", "revision", "status"], "properties": {"findingId": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}, "status": {"enum": ["hypothesis", "observed", "suspected", "needs_review", "confirmed", "rejected", "duplicate", "resolved", "reopened"]}}}},

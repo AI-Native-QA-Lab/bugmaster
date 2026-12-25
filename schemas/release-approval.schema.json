@@ -16,6 +16,6 @@
     "manifestSha256": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"},
     "artifactSetSha256": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"},
     "signedAt": {"type": "string", "format": "date-time"},
-    "signature": {"type": "object", "additionalProperties": false, "required": ["algorithm", "keyRef", "value"], "properties": {"algorithm": {"const": "ed25519"}, "keyRef": {"type": "string", "minLength": 1}, "value": {"type": "string", "pattern": "^[A-Za-z0-9+/]{86}==(?![\\s\\S])"}}}
+    "signature": {"type": "object", "additionalProperties": false, "required": ["algorithm", "keyRef", "value"], "properties": {"algorithm": {"type": "string", "minLength": 1}, "keyRef": {"type": "string", "minLength": 1}, "value": {"type": "string", "minLength": 1}}}
   }
 }

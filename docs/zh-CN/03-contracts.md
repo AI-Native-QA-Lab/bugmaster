@@ -9,14 +9,14 @@
 | Skill | `skills/<name>/SKILL.md` | 唯一 Canonical，单 Skill 分发闭包完整 |
 | Pattern | `patterns/<category>/<id>/pattern.json` | 稳定 ID / Revision；来源与正反例 |
 | Capability | `registry/capabilities.json` | 仅引用存在的 Skill/Pattern |
-| Feature Inventory | 本地 CLI 输出 | 来源引用 + 稳定 Feature ID；只表示发现，不表示授权或执行 |
+| Feature Inventory | 本地 OpenAPI CLI 或调用方提供的 HTML 快照 | 来源引用 + 稳定 API/Web Feature ID | 只表示发现与排序；外部源被阻断，授权和执行仍分离 |
 | Scope | 目标路径：`.bugmaster/scopes/<id>.json`（当前未实现持久化） | 审批引用仍须由可信网关核验 |
 | Approval | Scope/Action 引用的审批记录 | Approval ID + Scope Revision；宿主验证来源事件与精确意图绑定 |
 | Action | Session Action Journal（仅保存事件和意图摘要） | Journal 尚不能还原完整规范化 Action 意图 |
 | Oracle（预期行为判定依据） | 目标路径：`.bugmaster/oracles/<id>/revisions/`（当前未实现持久化） | ID + `revision`（版本号）+ `canonical record digest`（规范记录摘要）；记录预期行为和来源指纹，尚未认证来源与作者身份 |
 | Evidence（证据） | 元数据 + `content-addressed artifact`（按内容摘要寻址的制品） | EV ID + 制品 SHA-256（内容摘要）+ Oracle/Journal 引用；校验本地字节完整性和引用关系，来源真实性仍未验证 |
 | Test Surface（测试表面） | `schemas/test-surface.schema.json` | 稳定 Surface ID + 发现来源 | 标识 API/Web 入口；发现不授予范围或执行权限 |
-| Scope Proposal（范围提案） | `schemas/scope-proposal.schema.json` | 提案 ID + revision（版本号） | 保持 `pending_authorization`；授权必须由独立可信 Approval 作出 |
+| Scope Proposal（范围提案） | `schemas/scope-proposal.schema.json` | 提案 ID + revision（版本号） | 包含目标、身份、动作、申请预算、环境和 Test Surface；只有独立可信 Approval 可完成授权 |
 | Experiment（测试实验） | `schemas/experiment.schema.json` | 实验 ID + Session | 有界计划，含目标/风险/预算；计划步骤不是已派发 Action |
 | Evidence Manifest（证据清单） | `schemas/evidence-manifest.schema.json` | 清单 ID + revision（版本号） | 引用证据原件与摘要；来源真实性仍须可信证明验证器确认 |
 | Candidate Assessment（候选评估） | 嵌入 Candidate（候选记录）版本 | Candidate ID + revision（版本号）；只表示筛选结果；拒绝需可信反证审核 |
@@ -24,9 +24,9 @@
 | Finding（缺陷记录） | `<root>/findings/<sha256(findingId)>/revisions/` + `metadata.head`（最新版本指针） | 只保存本地元数据，不生成报告或索引 |
 | Review | 真实审核记录 | 绑定 Finding、Oracle 和证据摘要 |
 | Session | 不可变版本 + `ActionJournalStore` + Checkpoint | `SessionStore` 按下表校验生命周期转换；安全恢复门禁仍独立 |
-| Session Summary / Report（会话汇总/报告） | `schemas/session-summary.schema.json` / `schemas/report.schema.json` | Summary/Report ID + 来源版本 | 派生输出，不能把计划冒充成执行证据 |
+| Session Summary / Report（会话汇总/报告） | `schemas/session-summary.schema.json` / `schemas/report.schema.json` | Summary/Report ID + 来源版本 | `explored` 与 `partially_explored` 功能必须引用 Action；派生输出不能把计划冒充成执行证据 |
 | Regression Recommendation（回归建议） | `schemas/regression-recommendation.schema.json` | REG ID + 已确认 Finding 引用 | 仅给建议，不写测试代码 |
-| Release Manifest / Approval（发布清单/签署） | `schemas/release-manifest.schema.json` / `schemas/release-approval.schema.json` | 精确 commit + 清单与制品集摘要 | 分离的签署记录必须认证并绑定同一发行候选 |
+| Release Manifest / Approval（发布清单/签署） | `schemas/release-manifest.schema.json` / `schemas/release-approval.schema.json` | 精确 commit + 清单与制品集摘要 | 分离的签署记录必须认证并绑定同一发行候选；算法和签名编码由可信验证器策略决定 |
 | Eval Run | 不可变运行记录 | 隔离 Ground Truth |
 
 以上新增文件只补齐第一版结构化 Schema，不代表持久化、授权、来源验证、报告生成、发布签名或宿主执行能力已经实现。

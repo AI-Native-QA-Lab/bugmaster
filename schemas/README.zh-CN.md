@@ -10,7 +10,7 @@ Schema 使用 JSON Schema Draft 2020-12。契约测试同时校验 Schema 本身
 - `evidence.schema.json` 与 `bugmaster_core.provenance.verify_provenance`：校验 `Evidence artifact`（证据制品）的摘要，以及对 Oracle 版本和本地 `Action Journal`（动作日志）结果事件的精确引用。该辅助函数会检查给定来源/制品的字节、规范化 Oracle 记录摘要和完整本地 Journal 事件链。匹配只证明本地完整性和引用关系；结果仍标记来源真实性为 `unverified`（未验证），`Confirmed Finding`（已确认缺陷记录）门禁为 `blocked`（阻断）。这不是持久化存储、可信适配器、签名器或来源认证器。`ActionJournal.recorded_outcome(action_id)` 返回校验过的本地结果绑定，但不认证事件来源或外部结果。
 
 - `scope.schema.json`：校验带版本的 Scope、逐目标授权决定、已知表面与风险、in-scope 目标的审批引用及有限动作预算。
-- `feature-inventory.schema.json`：校验带来源的 Feature Inventory；授权与执行进度保存在独立账本。
+- `feature-inventory.schema.json`：校验本地 OpenAPI CLI 生成的 API 声明，以及调用方提供的 HTML 快照中的同源 Web 链接/表单。外部 Origin 只记录源，不保留路径或查询字符串，并须单独授权。可选风险因子遵循冻结的加权启发式；发现和排序均不授予执行权限。
 - `approval.schema.json`：校验 Scope 或 Action 审批记录、Scope revision 和目标绑定、来源/审批人引用、有效期，以及 R2 所需动作意图字段。
 - `action.schema.json`：校验规范化 Action 意图和生命周期状态、R0/R2 变更约束、R2 审批引用、R1 变更强制执行引用，以及不可执行的移动端/未知表面。
 - `event.schema.json`：校验 Action Journal v1.1 事件封套，要求同时提供 `sessionId` 与稳定的 `journalId`，并校验 prepared/dispatched/outcome/reconciliation claim 载荷。运行时代码还会核验序号、状态转换、两种身份、RFC3339 时间、重复 JSON 键和 SHA-256 事件链。缺少 `journalId` 的 v1.0 记录会被拒绝；本轮不提供迁移，也不原地改写旧记录。
@@ -39,7 +39,7 @@ Session Schema 保存结构化历史和计数；`SessionStore` 增加本地不�
 
 ## 尚未实现的契约
 
-当前一等 Schema 集还包括 `test-surface.schema.json`、`scope-proposal.schema.json`、`experiment.schema.json`、`evidence-manifest.schema.json`、`session-summary.schema.json`、`report.schema.json`、`regression-recommendation.schema.json`、`release-manifest.schema.json` 和 `release-approval.schema.json`。范围提案只能处于 `pending_authorization`；实验步骤是计划，不是已派发动作；标为 `verified` 的证据必须携带 attestation 引用；回归记录只包含建议，不包含生成的测试代码。发布授权单独存放，使签名能够绑定固定发布清单摘要而不形成循环摘要。这些文件只定义结构，运行时验证器和存储仍需分别实现。
+当前一等 Schema 集还包括 `test-surface.schema.json`、`scope-proposal.schema.json`、`experiment.schema.json`、`evidence-manifest.schema.json`、`session-summary.schema.json`、`report.schema.json`、`regression-recommendation.schema.json`、`release-manifest.schema.json` 和 `release-approval.schema.json`。范围提案必须引用目标、身份、动作、申请预算、环境和 Test Surface，并保持 `pending_authorization`；实验步骤是计划，不是已派发动作；标为 `verified` 的证据必须携带 attestation 引用；Session Summary 中标为 `explored` 或 `partially_explored` 的功能必须引用 Action；回归记录只包含建议，不包含生成的测试代码。发布授权单独存放，使签名能够绑定固定发布清单摘要而不形成循环摘要；具体签名算法和编码由验证器策略决定。这些文件只定义结构，运行时验证器和存储仍需分别实现。
 
 Oracle/Evidence Schema（预期行为判定依据与证据的数据结构规则）与本地绑定校验只是第一阶段契约：目前没有持久化 Evidence Blob（证据原件）存储、可信适配器、来源认证，也未接入 Candidate Assessment（候选评估）或缺陷确认门禁。Candidate/Finding（候选记录/缺陷记录）元数据支持本地持久化，Candidate 中也会保存已绑定的 Candidate Assessment；但存储尚未接入 `assess_candidate()`（候选评估辅助函数）、规范重复项查询、可信工作流或报告流程。Candidate Assessment（候选评估）契约不代表这些实体生命周期已经完成，也不能取代它们；其证据引用和验证标志仍是结构输入。
 
@@ -47,7 +47,7 @@ Oracle/Evidence Schema（预期行为判定依据与证据的数据结构规则�
 
 Skill Manifest（技能清单）、Catalog/Capability Registry（目录/能力注册表）运行时验证、Evidence Blob（证据原件）持久化与来源认证、可信来源 Adapter（适配器）、已认证 Review（审核）记录、Report（报告）生成、Eval Manifest（评测清单）运行时、发布签名验证和宿主执行尚未实现。Candidate（候选记录）/Finding（缺陷记录）现在支持本地元数据持久化，但还没有接入候选评估 helper（辅助函数）、可信工作流或报告；它不代表这些实体的完整生命周期已经完成，也不会授权任何决定。Candidate Assessment（候选评估）契约不代表其他实体已经完成，也不能取代它们。其证据引用和验证标志只是结构输入；可信 Host verifier（宿主验证器）接入前，当前 helper 不会输出 `rejected` 决策。真实可信来源仍依赖对应 Adapter（适配器）。可从 [统一契约](../docs/en/03-contracts.md) 与 [中文统一契约](../docs/zh-CN/03-contracts.md) 中查阅状态和身份约束。结构规则闭合不表示完整运行时契约套件或产品门禁通过。
 
-Oracle、Evidence、Scope、Feature Inventory、Approval、Action、Event、Checkpoint、Session 和 Candidate Assessment Schema 均有 `tests/contracts/` 中的契约测试。Candidate 筛选、Review Event 绑定、拒绝反证和 Benchmark 场景映射由 `tests/unit/test_candidate_assessment.py`、`tests/contracts/test_candidate_assessment_schema.py` 与 `tests/contracts/test_contracts.py` 覆盖；这些测试不能证明证据真实性，也没有运行正式 Eval 场景。Feature Inventory 测试验证 `examples/openapi/orders.json` 的实际 CLI 输出；Event 测试校验实际 Journal 事件（包括 R2 审批引用）；CheckpointStore 持久化由 `tests/unit/test_checkpoint_store.py` 单测和基于 Schema 的契约集成测试覆盖。`CheckpointReferenceValidator` 使用真实本地存储校验 Session revision、Scope history、最新 Session 登记项、Journal ID 确定性路径解析和 Journal 前缀一致性；它不认证 Journal 内容或事件来源，也不验证可信授权、预算对账或恢复授权。SessionStore 持久化由 `tests/unit/test_session_store.py` 和基于 Session Schema 的契约集成测试覆盖；这些测试不运行可信授权、预算对账或恢复流程。
+Oracle、Evidence、Scope、Feature Inventory、Approval、Action、Event、Checkpoint、Session 和 Candidate Assessment Schema 均有 `tests/contracts/` 中的契约测试。Candidate 筛选、Review Event 绑定、拒绝反证和 Benchmark 场景映射由 `tests/unit/test_candidate_assessment.py`、`tests/contracts/test_candidate_assessment_schema.py` 与 `tests/contracts/test_contracts.py` 覆盖；这些测试不能证明证据真实性，也没有运行正式 Eval 场景。Feature Inventory 测试验证 `examples/openapi/orders.json` 的实际 CLI 输出，以及同源 HTML 快照发现、外部源阻断、加权排序和有界实验提案。这些测试不启动浏览器、不访问 URL、不验证可信审批，也不派发动作。Event 测试校验实际 Journal 事件（包括 R2 审批引用）；CheckpointStore 持久化由 `tests/unit/test_checkpoint_store.py` 单测和基于 Schema 的契约集成测试覆盖。`CheckpointReferenceValidator` 使用真实本地存储校验 Session revision、Scope history、最新 Session 登记项、Journal ID 确定性路径解析和 Journal 前缀一致性；它不认证 Journal 内容或事件来源，也不验证可信授权、预算对账或恢复授权。SessionStore 持久化由 `tests/unit/test_session_store.py` 和基于 Session Schema 的契约集成测试覆盖；这些测试不运行可信授权、预算对账或恢复流程。
 
 Candidate（候选记录）/Finding（缺陷记录）Schema（数据结构规则）由 `tests/contracts/test_candidate_schema.py` 和 `tests/contracts/test_finding_schema.py` 覆盖；本地版本持久化、摘要校验及安全文件系统边界由 `tests/unit/test_metadata_store.py` 覆盖。这些测试不证明证据来源真实、审核人身份有效，也不运行正式 Eval（评测）场景。
 

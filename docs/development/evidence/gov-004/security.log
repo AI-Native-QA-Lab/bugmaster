@@ -1,0 +1,6 @@
+test_read_rejects_checkpoint_directory_with_insecure_permissions (test_checkpoint_store_security.CheckpointStoreSecurityTests.test_read_rejects_checkpoint_directory_with_insecure_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

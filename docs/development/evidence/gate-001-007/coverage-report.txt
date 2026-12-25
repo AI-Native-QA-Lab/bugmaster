@@ -1,0 +1,31 @@
+Name                                               Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------------
+bugmaster_core/__init__.py                             0      0      0      0   100%
+bugmaster_core/action_journal.py                     564      0    226      0   100%
+bugmaster_core/action_journal_store.py               244      0     58      0   100%
+bugmaster_core/candidate_assessment.py               257      0    118      0   100%
+bugmaster_core/checkpoint_reference_validator.py      57      0     28      0   100%
+bugmaster_core/checkpoint_store.py                   172      0     40      0   100%
+bugmaster_core/contract_binding.py                    94      0     54      0   100%
+bugmaster_core/filesystem_security.py                 29      0      8      0   100%
+bugmaster_core/metadata_store.py                     495      0    164      0   100%
+bugmaster_core/openapi_cli.py                         31      0      0      0   100%
+bugmaster_core/openapi_discovery.py                  107      0     56      0   100%
+bugmaster_core/provenance.py                         144      0     48      0   100%
+bugmaster_core/risk_routing.py                       216      0    126      0   100%
+bugmaster_core/schema_registry.py                    285      0    112      0   100%
+bugmaster_core/scope.py                               18      0     12      0   100%
+bugmaster_core/scope_discovery.py                     49      0     20      0   100%
+bugmaster_core/session_store.py                      780      0    288      0   100%
+bugmaster_core/target_urls.py                         23      0      8      0   100%
+bugmaster_core/web_snapshot_cli.py                    26      0      0      0   100%
+scripts/build_standalone.py                          173      0     78      0   100%
+scripts/check_branding.py                             31      0     14      0   100%
+scripts/discover_openapi.py                            7      0      2      0   100%
+scripts/discover_web_snapshot.py                       7      0      2      0   100%
+scripts/quality_gate.py                              114      0     74      0   100%
+scripts/validate_benchmark.py                         11      0      2      0   100%
+scripts/validate_catalog.py                           34      0      8      0   100%
+scripts/validate_gates.py                             19      0      2      0   100%
+----------------------------------------------------------------------------------------------
+TOTAL                                               3987      0   1548      0   100%

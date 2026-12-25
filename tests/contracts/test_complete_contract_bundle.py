@@ -32,9 +32,12 @@ CONTRACT_EXAMPLES = {
         "sessionId": "SESSION-001",
         "revision": 1,
         "targetRef": "https://orders.example.test",
+        "identityRef": "identity://test-account",
+        "environmentRef": "env-isolated-test",
         "testSurfaceRef": "TS-API-ORDERS",
         "requestedRisk": "R0",
         "requestedActions": ["GET /orders/{id}"],
+        "requestedBudget": {"maxActions": 1, "maxDurationSeconds": 30},
         "sourceRefs": ["openapi#/paths/~1orders/get"],
         "reason": "Inspect the declared order endpoint.",
         "status": "pending_authorization",
@@ -204,6 +207,28 @@ class CompleteContractBundleTests(unittest.TestCase):
         invalid["status"] = "approved"
         self.assertFalse(get_schema_validator("scope-proposal.schema.json").is_valid(invalid))
 
+    def test_scope_proposal_requires_target_identity_actions_budget_environment_and_revision(self):
+        validator = get_schema_validator("scope-proposal.schema.json")
+        for field in ("targetRef", "identityRef", "requestedActions", "requestedBudget", "environmentRef", "revision"):
+            with self.subTest(missing=field):
+                invalid = deepcopy(CONTRACT_EXAMPLES["scope-proposal.schema.json"])
+                invalid.pop(field)
+                self.assertFalse(validator.is_valid(invalid))
+
+    def test_session_summary_execution_status_requires_action_evidence(self):
+        validator = get_schema_validator("session-summary.schema.json")
+        for status in ("explored", "partially_explored"):
+            with self.subTest(status=status):
+                invalid = deepcopy(CONTRACT_EXAMPLES["session-summary.schema.json"])
+                invalid["features"][0]["executionStatus"] = status
+                invalid["features"][0]["actionRefs"] = []
+                self.assertFalse(validator.is_valid(invalid))
+
+        blocked_without_actions = deepcopy(CONTRACT_EXAMPLES["session-summary.schema.json"])
+        blocked_without_actions["features"][0]["executionStatus"] = "blocked"
+        blocked_without_actions["features"][0]["actionRefs"] = []
+        self.assertTrue(validator.is_valid(blocked_without_actions))
+
     def test_verified_evidence_requires_an_attestation_reference(self):
         invalid = deepcopy(CONTRACT_EXAMPLES["evidence-manifest.schema.json"])
         invalid["artifacts"][0]["authenticityStatus"] = "verified"
@@ -221,6 +246,16 @@ class CompleteContractBundleTests(unittest.TestCase):
         invalid = deepcopy(CONTRACT_EXAMPLES["release-approval.schema.json"])
         invalid["role"] = "REVIEWER"
         self.assertFalse(validator.is_valid(invalid))
+
+    def test_release_approval_signature_contract_does_not_select_an_algorithm_or_encoding(self):
+        validator = get_schema_validator("release-approval.schema.json")
+        candidate = deepcopy(CONTRACT_EXAMPLES["release-approval.schema.json"])
+        candidate["signature"] = {
+            "algorithm": "organization-configured-signature-v1",
+            "keyRef": "key://release/reviewer",
+            "value": "opaque-provider-signature",
+        }
+        self.assertTrue(validator.is_valid(candidate))
 
 
 if __name__ == "__main__":

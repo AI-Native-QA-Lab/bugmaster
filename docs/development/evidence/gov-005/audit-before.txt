@@ -1,0 +1,66 @@
+GOV-005 quality_gate 误判复现
+ROOT=/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+validate_functional from scripts/quality_gate.py（当前实现，未修改）
+
+--- 控制-合法基线
+  input: ledger.frozen=True features=1; matrix.cases=3
+  expected: 通过（无原因）
+  actual reasons: []
+  verdict: OK
+--- P1 字符串冻结标志 false
+  input: ledger.frozen='false' features=1; matrix.cases=3
+  expected: 拒绝：unfrozen-or-empty-feature-inventory
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+--- P1 字符串冻结标志 true
+  input: ledger.frozen='true' features=1; matrix.cases=3
+  expected: 拒绝：unfrozen-or-empty-feature-inventory
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+--- P1 冻结标志 1
+  input: ledger.frozen=1 features=1; matrix.cases=3
+  expected: 拒绝：unfrozen-or-empty-feature-inventory
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+--- P1 冻结标志 null
+  input: ledger.frozen=None features=1; matrix.cases=3
+  expected: 拒绝：unfrozen-or-empty-feature-inventory
+  actual reasons: ["unfrozen-or-empty-feature-inventory"]
+  verdict: OK
+--- P2 缺 critical 且无场景
+  input: ledger.frozen=True features=1; matrix.cases=0
+  expected: 至少拒绝：invalid-feature-critical:F-CORE
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+--- P3 三个核心用例中 happy 缺 caseId
+  input: ledger.frozen=True features=1; matrix.cases=3
+  expected: 拒绝：invalid-case-id
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+--- P4 evidenceRefs 为单空格数组
+  input: ledger.frozen=True features=1; matrix.cases=3
+  expected: 拒绝：invalid-feature-evidence-refs:F-CORE
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+--- P5 feature.oracleRef 为单空格
+  input: ledger.frozen=True features=1; matrix.cases=3
+  expected: 拒绝：invalid-feature-oracle-ref:F-CORE
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+--- 边界 3/5=60% 未超过
+  input: ledger.frozen=True features=5; matrix.cases=0
+  expected: 拒绝：functional-coverage-not-above-60-percent
+  actual reasons: ["functional-coverage-not-above-60-percent"]
+  verdict: OK
+--- 边界 4/5=80% 超过
+  input: ledger.frozen=True features=5; matrix.cases=0
+  expected: 通过（无原因）
+  actual reasons: []
+  verdict: OK
+--- 相关-缺 applicable 的 validated 义务
+  input: ledger.frozen=True features=2; matrix.cases=3
+  expected: 拒绝：invalid-feature-applicable:F-SECOND
+  actual reasons: []
+  verdict: MISJUDGED(ACCEPTED)
+
+SUMMARY: probes=12 accepted_illegal=8
