@@ -59,7 +59,8 @@
         "requestBodyRef": {"type": ["string", "null"], "minLength": 1},
         "responseRefs": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
         "securityRef": {"type": ["string", "null"], "minLength": 1},
-        "riskFactors": {"$ref": "#/$defs/riskFactors"}
+        "riskFactors": {"$ref": "#/$defs/riskFactors"},
+        "riskScore": {"type": "number", "minimum": 0, "maximum": 5}
       },
       "oneOf": [
         {

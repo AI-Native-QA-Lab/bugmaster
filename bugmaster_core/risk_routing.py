@@ -96,16 +96,11 @@ def _scope_target(target_scope, feature, feature_path):
         ):
             raise ValueError("target-scope-ambiguous")
         declared = feature.get("targetRef")
+        declared_origin = None
+        declared_path = None
         if declared is not None:
             declared_origin, declared_url = canonical_http_url(declared)
-            expected_path = (
-                urlsplit(declared_url).path.rstrip("/") + feature_path
-                if feature.get("surface") == "api"
-                else urlsplit(declared_url).path
-            )
-        else:
-            declared_origin = None
-            expected_path = feature_path
+            declared_path = urlsplit(declared_url).path
         matches = []
         for target in targets:
             if target.get("surface") != feature.get("surface"):
@@ -116,6 +111,12 @@ def _scope_target(target_scope, feature, feature_path):
             if declared_origin is not None and target_origin != declared_origin:
                 continue
             target_path = urlsplit(target_url).path.rstrip("/")
+            base_path = declared_path if declared_path is not None else target_path
+            expected_path = (
+                base_path.rstrip("/") + feature_path
+                if feature.get("surface") == "api"
+                else base_path
+            )
             if _path_is_within_scope(target_path, expected_path):
                 matches.append((len(target_path), target))
         if not matches:

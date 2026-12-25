@@ -607,6 +607,34 @@ class TargetUrlTests(unittest.TestCase):
             ["https://orders.example.test/orders"],
         )
 
+    def test_api_scope_without_target_ref_resolves_base_path_before_matching(self):
+        feature_without_target = dict(FEATURE)
+        feature_without_target.pop("targetRef")
+        feature_without_target["path"] = "/api/orders"
+        scope = {
+            "targets": [
+                {**IN_SCOPE_TARGET, "targetRef": "https://orders.example.test/api"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://orders.example.test/api/api/orders", "decision": "out_of_scope", "reason": "excluded"},
+            ],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            feature_without_target, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("target-out-of-scope", result["stopReasons"])
+
+    def test_ranked_inventory_stays_schema_valid(self):
+        validator = get_schema_validator("feature-inventory.schema.json")
+        inventory = {"schemaVersion": "1.0", "sourceRef": "orders-openapi", "features": [copy.deepcopy(FEATURE)]}
+        self.assertTrue(validator.is_valid(inventory))
+        inventory["features"] = rank_features(inventory["features"])
+        self.assertTrue(validator.is_valid(inventory))
+
 
 if __name__ == "__main__":
     unittest.main()
