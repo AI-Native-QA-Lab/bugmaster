@@ -635,6 +635,94 @@ class TargetUrlTests(unittest.TestCase):
         inventory["features"] = rank_features(inventory["features"])
         self.assertTrue(validator.is_valid(inventory))
 
+    def test_api_scope_without_target_ref_blocks_ambiguous_base_targets(self):
+        feature_without_target = dict(FEATURE)
+        feature_without_target.pop("targetRef")
+        feature_without_target["path"] = "/orders"
+        scope = {
+            "targets": [
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/api"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/api/admin"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://b.test/api"},
+            ],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            feature_without_target, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("target-scope-ambiguous", result["stopReasons"])
+
+    def test_api_scope_without_target_ref_ignores_other_origin_and_nonmatching_targets(self):
+        feature_without_target = dict(FEATURE)
+        feature_without_target.pop("targetRef")
+        feature_without_target["path"] = "/orders"
+        scope = {
+            "targets": [
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/api"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://b.test/api", "decision": "out_of_scope", "reason": "excluded"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/other", "decision": "out_of_scope", "reason": "excluded"},
+            ],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            feature_without_target, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertEqual(result["status"], "planned")
+
+    def test_api_scope_without_target_ref_blocks_conflicting_duplicate_base_decisions(self):
+        feature_without_target = dict(FEATURE)
+        feature_without_target.pop("targetRef")
+        feature_without_target["path"] = "/orders"
+        scope = {
+            "targets": [
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/api"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/api", "decision": "out_of_scope", "reason": "excluded"},
+            ],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            feature_without_target, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("target-scope-ambiguous", result["stopReasons"])
+
+    def test_scope_target_list_skips_other_surfaces_and_requires_web_target_ref(self):
+        web_target = {**IN_SCOPE_TARGET, "surface": "web", "targetRef": "https://orders.example.test/web"}
+        scope = {
+            "targets": [IN_SCOPE_TARGET, web_target],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            FEATURE, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertEqual(result["status"], "planned")
+        web_feature = {**FEATURE, "surface": "web", "method": "GET", "path": "/orders"}
+        web_feature.pop("targetRef")
+        with self.assertRaisesRegex(ValueError, "feature-target-missing"):
+            build_experiment_plan(
+                web_feature, PATTERN, ORACLE, scope,
+                session_id="S", test_surface_ref="TS-API-ORDERS",
+                created_at="2026-12-07T09:00:00Z",
+                budget={"maxActions": 1, "maxDurationSeconds": 1},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

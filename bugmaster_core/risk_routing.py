@@ -96,6 +96,39 @@ def _scope_target(target_scope, feature, feature_path):
         ):
             raise ValueError("target-scope-ambiguous")
         declared = feature.get("targetRef")
+        if declared is None and feature.get("surface") == "api":
+            bases = {}
+            for target in targets:
+                if target.get("surface") != "api" or target.get("decision") != "in_scope":
+                    continue
+                target_origin, target_url = canonical_http_url(
+                    _required_text(target, "targetRef", "scope-target-missing")
+                )
+                bases[target_url] = target
+            if not bases:
+                return None, target_scope, "target-scope-not-found"
+            if len(bases) != 1:
+                return None, target_scope, "target-scope-ambiguous"
+            base_url = next(iter(bases))
+            base_origin, _ = canonical_http_url(base_url)
+            final_path = urlsplit(base_url).path.rstrip("/") + feature_path
+            governing = []
+            for target in targets:
+                if target.get("surface") != "api":
+                    continue
+                target_origin, target_url = canonical_http_url(
+                    _required_text(target, "targetRef", "scope-target-missing")
+                )
+                if target_origin != base_origin:
+                    continue
+                target_path = urlsplit(target_url).path.rstrip("/")
+                if _path_is_within_scope(target_path, final_path):
+                    governing.append((len(target_path), target))
+            most_specific = max(match[0] for match in governing)
+            best_matches = [target for specificity, target in governing if specificity == most_specific]
+            if len(best_matches) != 1:
+                return None, target_scope, "target-scope-ambiguous"
+            return best_matches[0], target_scope, None
         declared_origin = None
         declared_path = None
         if declared is not None:
