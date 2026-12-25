@@ -1,0 +1,342 @@
+test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) ... 
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=[' ']) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=['']) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=[]) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs='run') ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=[1]) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=None) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef=' ') ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef='') ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef=1) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef=[]) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=' ') ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=None) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=1) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=[]) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=' ') ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=None) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=1) ... FAIL
+  test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=[]) ... FAIL
+test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) ... 
+  test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=None) ... FAIL
+  test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId='') ... FAIL
+  test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=' ') ... FAIL
+  test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=1) ... FAIL
+  test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=['CASE']) ... ERROR
+test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) ... FAIL
+test_core_three_kinds_need_passed_cases_with_distinct_ids (test_quality_gate_rules.QualityGateRuleTests.test_core_three_kinds_need_passed_cases_with_distinct_ids) ... ok
+test_cross_ledger_links_version_feature_and_oracle (test_quality_gate_rules.QualityGateRuleTests.test_cross_ledger_links_version_feature_and_oracle) ... FAIL
+test_denominator_boundary_and_unreviewed_or_empty_inputs (test_quality_gate_rules.QualityGateRuleTests.test_denominator_boundary_and_unreviewed_or_empty_inputs) ... ERROR
+test_feature_structure_requires_booleans_and_text_status (test_quality_gate_rules.QualityGateRuleTests.test_feature_structure_requires_booleans_and_text_status) ... FAIL
+test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) ... 
+  test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) (frozen='false') ... FAIL
+  test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) (frozen='true') ... FAIL
+  test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) (frozen=1) ... FAIL
+test_valid_baseline_is_accepted (test_quality_gate_rules.QualityGateRuleTests.test_valid_baseline_is_accepted) ... ok
+
+======================================================================
+ERROR: test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=['CASE'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 139, in test_case_identity_requires_nonblank_types_and_unique_ids
+    reasons = self.reasons(ledger([feature()]), matrix(cases))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 66, in reasons
+    return validate_functional(ledger_path, matrix_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/scripts/quality_gate.py", line 45, in validate_functional
+    if len(case_ids)!=len(set(case_ids)):
+                          ^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+
+======================================================================
+ERROR: test_denominator_boundary_and_unreviewed_or_empty_inputs (test_quality_gate_rules.QualityGateRuleTests.test_denominator_boundary_and_unreviewed_or_empty_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 259, in test_denominator_boundary_and_unreviewed_or_empty_inputs
+    not_list = self.reasons(ledger("features"), matrix([]))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 66, in reasons
+    return validate_functional(ledger_path, matrix_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/scripts/quality_gate.py", line 36, in validate_functional
+    ids=[f['id'] for f in features]
+         ~^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=[' '])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 166, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-evidence-refs")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-evidence-refs' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=[''])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 166, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-evidence-refs")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-evidence-refs' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 166, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-evidence-refs")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-evidence-refs' in ['functional-coverage-not-above-60-percent']
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs='run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 166, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-evidence-refs")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-evidence-refs' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=[1])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 166, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-evidence-refs")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-evidence-refs' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (evidenceRefs=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 166, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-evidence-refs")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-evidence-refs' in ['functional-coverage-not-above-60-percent']
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef=' ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 172, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-oracle-ref' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 172, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-oracle-ref' in ['functional-coverage-not-above-60-percent']
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 172, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-oracle-ref' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (oracleRef=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 172, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-feature-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-oracle-ref' in ['functional-coverage-not-above-60-percent']
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=' ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 184, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-evidence-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-evidence-ref' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 184, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-evidence-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-evidence-ref' in ['missing-core-happy:F-CORE']
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 184, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-evidence-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-evidence-ref' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_evidence_ref=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 184, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-evidence-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-evidence-ref' in ['missing-core-happy:F-CORE']
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=' ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 191, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-oracle-ref' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 191, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-oracle-ref' in ['missing-core-happy:F-CORE']
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 191, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-oracle-ref' in []
+
+======================================================================
+FAIL: test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) (case_oracle_ref=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 191, in test_blank_or_wrong_type_refs_do_not_count
+    self.assertReason(reasons, "invalid-case-oracle-ref")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-oracle-ref' in ['missing-core-happy:F-CORE']
+
+======================================================================
+FAIL: test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 140, in test_case_identity_requires_nonblank_types_and_unique_ids
+    self.assertReason(reasons, "invalid-case-id")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-id' in []
+
+======================================================================
+FAIL: test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 140, in test_case_identity_requires_nonblank_types_and_unique_ids
+    self.assertReason(reasons, "invalid-case-id")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-id' in []
+
+======================================================================
+FAIL: test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=' ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 140, in test_case_identity_requires_nonblank_types_and_unique_ids
+    self.assertReason(reasons, "invalid-case-id")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-id' in []
+
+======================================================================
+FAIL: test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) (caseId=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 140, in test_case_identity_requires_nonblank_types_and_unique_ids
+    self.assertReason(reasons, "invalid-case-id")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-id' in []
+
+======================================================================
+FAIL: test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 143, in test_case_identity_requires_nonblank_types_and_unique_ids
+    self.assertReason(
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-case-id' in []
+
+======================================================================
+FAIL: test_cross_ledger_links_version_feature_and_oracle (test_quality_gate_rules.QualityGateRuleTests.test_cross_ledger_links_version_feature_and_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 195, in test_cross_ledger_links_version_feature_and_oracle
+    self.assertIn(
+AssertionError: 'version-mismatch' not found in []
+
+======================================================================
+FAIL: test_feature_structure_requires_booleans_and_text_status (test_quality_gate_rules.QualityGateRuleTests.test_feature_structure_requires_booleans_and_text_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 100, in test_feature_structure_requires_booleans_and_text_status
+    self.assertReason(reasons, "invalid-feature-critical")
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 69, in assertReason
+    self.assertTrue(
+AssertionError: False is not true : expected reason 'invalid-feature-critical' in []
+
+======================================================================
+FAIL: test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) (frozen='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 85, in test_frozen_must_be_boolean_true
+    self.assertIn("unfrozen-or-empty-feature-inventory", reasons)
+AssertionError: 'unfrozen-or-empty-feature-inventory' not found in []
+
+======================================================================
+FAIL: test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) (frozen='true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 85, in test_frozen_must_be_boolean_true
+    self.assertIn("unfrozen-or-empty-feature-inventory", reasons)
+AssertionError: 'unfrozen-or-empty-feature-inventory' not found in []
+
+======================================================================
+FAIL: test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) (frozen=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/tests/unit/test_quality_gate_rules.py", line 85, in test_frozen_must_be_boolean_true
+    self.assertIn("unfrozen-or-empty-feature-inventory", reasons)
+AssertionError: 'unfrozen-or-empty-feature-inventory' not found in []
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+FAILED (failures=28, errors=2)

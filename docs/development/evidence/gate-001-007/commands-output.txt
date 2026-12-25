@@ -1,0 +1,83 @@
+GATE-001..007 / ENG-001..002 验证命令与环境
+采集时间：2026-12-25 14:46:31 CST
+主机：Naos-New-MacBook-Pro.local
+系统：macOS 27.3（26C62）；Darwin 27.3.0 arm64
+WT=/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+venv=/tmp/gov004-research/venv
+Python 3.12.16
+coverage==7.13.3
+jsonschema==4.26.0
+
+HEAD=bccec3761b58a41b4e8ffcd72452f528a7646019
+工作树：  24  M   20 ?? 
+status --porcelain SHA-256=1d4e39915f401080bfc3bf5b5538704b957e46bce7f0c99a7caf9815cc801dea
+本轮代码/测试变更：
+ M scripts/quality_gate.py
+ M tests/contracts/test_quality_gate.py
+ M tests/unit/test_script_tools.py
+?? tests/unit/test_quality_gate_rules.py
+ scripts/quality_gate.py              | 81 ++++++++++++++++++++++++++++++++----
+ tests/contracts/test_quality_gate.py | 10 ++---
+ tests/unit/test_script_tools.py      | 28 ++++++++++---
+ 3 files changed, 100 insertions(+), 19 deletions(-)
+
+1) RED（修复前的新增测试）: exit=1
+Ran 8 tests in 0.014s
+
+FAILED (failures=28, errors=2)
+
+2) GREEN（新增测试）: exit=0
+Ran 8 tests in 0.014s
+
+OK
+
+3) unit: exit=0
+Ran 792 tests in 26.731s
+
+OK
+4) contracts: exit=0
+Ran 147 tests in 3.869s
+
+OK
+5) security: exit=0
+Ran 1 test in 0.003s
+
+OK
+
+6) coverage run: exit=0
+----------------------------------------------------------------------
+Ran 792 tests in 43.395s
+
+OK
+7) coverage totals:
+{
+ "totals": {
+  "covered_lines": 3987,
+  "num_statements": 3987,
+  "percent_covered": 100.0,
+  "percent_covered_display": "100",
+  "missing_lines": 0,
+  "excluded_lines": 0,
+  "percent_statements_covered": 100.0,
+  "percent_statements_covered_display": "100",
+  "num_branches": 1548,
+  "num_partial_branches": 0,
+  "covered_branches": 1548,
+  "missing_branches": 0,
+  "percent_branches_covered": 100.0,
+  "percent_branches_covered_display": "100"
+ },
+ "files_with_missing_lines": {},
+ "source": "/tmp/gate-hardening/coverage.json (coverage.py 7.13.3, --branch --source=bugmaster_core,scripts)"
+}
+8) real release gate: exit=1 (NO-GO, expected)
+NO-GO: unfrozen-or-empty-feature-inventory, functional-coverage-not-above-60-percent, missing-core-happy:F-SCOPE, missing-core-negative:F-SCOPE, missing-core-edge:F-SCOPE, missing-core-happy:F-AUTH, missing-core-negative:F-AUTH, missing-core-edge:F-AUTH, missing-core-happy:F-API, missing-core-negative:F-API, missing-core-edge:F-API, missing-core-happy:F-WEB, missing-core-negative:F-WEB, missing-core-edge:F-WEB, missing-core-happy:F-ORACLE, missing-core-negative:F-ORACLE, missing-core-edge:F-ORACLE, missing-core-happy:F-FINDING, missing-core-negative:F-FINDING, missing-core-edge:F-FINDING, miss
+9) GOV-005 audit after fix: exit=0
+SUMMARY: probes=12 accepted_illegal=0
+10) static checks:
+  validate_catalog: exit=0 :: PASS catalog/registry
+  validate_benchmark: exit=0 :: PASS benchmark manifest structure (NOT executed)
+  check_branding: exit=0 :: Brand and Skill name scan: PASS
+11) git diff --check: exit=0
+
+说明：完整日志文件与同目录的 unit-green.log / contracts-green.log / security-green.log / coverage-run.log / coverage-report.txt / red.log / green-new-tests.log / audit-after.txt / quality-gate-real.out 一一对应。

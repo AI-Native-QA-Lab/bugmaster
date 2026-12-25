@@ -1,0 +1,20 @@
+{
+ "totals": {
+  "covered_lines": 3929,
+  "num_statements": 3929,
+  "percent_covered": 100.0,
+  "percent_covered_display": "100",
+  "missing_lines": 0,
+  "excluded_lines": 0,
+  "percent_statements_covered": 100.0,
+  "percent_statements_covered_display": "100",
+  "num_branches": 1502,
+  "num_partial_branches": 0,
+  "covered_branches": 1502,
+  "missing_branches": 0,
+  "percent_branches_covered": 100.0,
+  "percent_branches_covered_display": "100"
+ },
+ "files_with_missing_lines": {},
+ "source": "/tmp/gov004-research/coverage.json (coverage.py 7.13.3, --branch --source=bugmaster_core,scripts)"
+}

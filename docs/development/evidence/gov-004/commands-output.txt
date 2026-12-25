@@ -1,0 +1,120 @@
+GOV-004 测试基线原始输出
+采集时间：2026-12-25 12:14:04 CST
+主机：Naos-New-MacBook-Pro.local
+系统：macOS 27.3（26C62）；Darwin 27.3.0 arm64
+git: git version 2.54.0 (Apple Git-157)
+WT=/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+venv=/tmp/gov004-research/venv
+python: Python 3.12.16
+COVERAGE_FILE=/tmp/gov004-research/.coverage
+
+$ git -C "$WT" rev-parse HEAD
+bccec3761b58a41b4e8ffcd72452f528a7646019
+
+$ git -C "$WT" rev-parse origin/main origin/develop
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+
+$ git -C "$WT" status --porcelain=v1 | awk '{print substr($0,1,2)}' | sort | uniq -c
+  22  M
+  13 ??
+
+$ git -C "$WT" status --porcelain=v1 | shasum -a 256
+b3355d471babecd3c4b8055f553639b2f83c35408a30e775074a18a30d48560c  -
+
+$ git -C "$WT" diff --shortstat
+ 22 files changed, 464 insertions(+), 145 deletions(-)
+
+$ $PY -m pip freeze
+arrow==1.4.0
+attrs==26.1.0
+coverage==7.13.3
+fqdn==1.6.0
+idna==3.22
+isoduration==20.11.0
+jsonpointer==3.13
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lark==1.3.1
+python-dateutil==4.0.0
+referencing==0.37.0
+rfc3339-validator==0.1.4
+rfc3986-validator==0.1.1
+rfc3987-syntax==1.1.0
+rpds-py==2026.12.2
+six==1.17.0
+typing_extensions==4.16.0
+tzdata==2026.6
+uri-template==1.3.0
+webcolors==25.10.0
+
+$ $PY -c "import sys,coverage,jsonschema;print(sys.version);print(coverage.__version__, jsonschema.__version__)"
+3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]
+7.13.3 4.26.0
+
+### 1/3 unit
+$ $PY -m unittest discover -s tests/unit -v
+exit=0
+----------------------------------------------------------------------
+Ran 784 tests in 21.386s
+
+OK
+
+### 2/3 contracts
+$ $PY -m unittest discover -s tests/contracts -v
+exit=0
+----------------------------------------------------------------------
+Ran 147 tests in 3.729s
+
+OK
+
+### 3/3 security
+$ $PY -m unittest discover -s tests/security -v
+exit=0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+
+### coverage run (branch)
+$ $PY -m coverage run --branch --source=bugmaster_core,scripts -m unittest discover -s tests/unit
+exit=0
+----------------------------------------------------------------------
+Ran 784 tests in 42.445s
+
+OK
+
+$ $PY -m coverage json -o $STAGE/coverage.json
+Wrote JSON report to /tmp/gov004-research/coverage.json
+exit=0
+
+$ $PY -m coverage report -m
+exit=0
+scripts/validate_benchmark.py                         11      0      2      0   100%
+scripts/validate_catalog.py                           34      0      8      0   100%
+scripts/validate_gates.py                             19      0      2      0   100%
+----------------------------------------------------------------------------------------------
+TOTAL                                               3929      0   1502      0   100%
+
+$ $PY -c "<contract.yml 中的覆盖断言，读取 $STAGE/coverage.json>"
+coverage assertion: PASS
+{"covered_lines": 3929, "num_statements": 3929, "percent_covered": 100.0, "percent_covered_display": "100", "missing_lines": 0, "excluded_lines": 0, "percent_statements_covered": 100.0, "percent_statements_covered_display": "100", "num_branches": 1502, "num_partial_branches": 0, "covered_branches": 1502, "missing_branches": 0, "percent_branches_covered": 100.0, "percent_branches_covered_display": "100"}
+exit=0
+
+### contract.yml 其余静态检查
+$ /tmp/gov004-research/venv/bin/python scripts/validate_catalog.py
+PASS catalog/registry
+exit=0
+
+$ /tmp/gov004-research/venv/bin/python scripts/validate_benchmark.py
+PASS benchmark manifest structure (NOT executed)
+exit=0
+
+$ /tmp/gov004-research/venv/bin/python scripts/check_branding.py
+Brand and Skill name scan: PASS
+exit=0
+
+$ $PY scripts/quality_gate.py --mode release --coverage $STAGE/coverage.json
+quality_gate_exit=1
+NO-GO: unfrozen-or-empty-feature-inventory, functional-coverage-not-above-60-percent, missing-core-happy:F-SCOPE, missing-core-negative:F-SCOPE, missing-core-edge:F-SCOPE, missing-core-happy:F-AUTH, missing-core-negative:F-AUTH, missing-core-edge:F-AUTH, missing-core-happy:F-API, missing-core-negative:F-API, missing-core-edge:F-API, missing-core-happy:F-WEB, missing-core-negative:F-WEB, missing-core-edge:F-WEB, missing-core-happy:F-ORACLE, missing-core-negative:F-ORACLE, missing-core-edge:F-ORACLE, missing-core-happy:F-FINDING, missing-core-negative:F-FINDING, missing-core-edge:F-FINDING, missing-core-happy:F-REPORT, missing-core-negative:F-REPORT, missing-core-edge:F-REPORT, missing-core-happy:F-DEDUP, missing-core-negative:F-DEDUP, missing-core-edge:F-DEDUP, missing-core-happy:F-RECOVERY, missing-core-negative:F-RECOVERY, missing-core-edge:F-RECOVERY, missing-core-happy:F-ROUTING, missing-core-negative:F-ROUTING, missing-core-edge:F-ROUTING, missing-core-happy:F-PATTERN, missing-core-negative:F-PATTERN, missing-core-edge:F-PATTERN, missing-core-happy:F-HOST, missing-core-negative:F-HOST, missing-core-edge:F-HOST, missing-core-happy:F-DISTRIBUTION, missing-core-negative:F-DISTRIBUTION, missing-core-edge:F-DISTRIBUTION, missing-core-happy:F-BENCHMARK, missing-core-negative:F-BENCHMARK, missing-core-edge:F-BENCHMARK, missing-core-happy:F-RELEASE, missing-core-negative:F-RELEASE, missing-core-edge:F-RELEASE

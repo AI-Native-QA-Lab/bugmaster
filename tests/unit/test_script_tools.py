@@ -758,7 +758,7 @@ class ScriptToolsTests(unittest.TestCase):
                 json.dumps({"frozen": False, "features": [feature, feature]}),
                 encoding="utf-8",
             )
-            matrix.write_text(json.dumps({"cases": []}), encoding="utf-8")
+            matrix.write_text(json.dumps({"version": "0.1", "cases": []}), encoding="utf-8")
 
             reasons = validate_functional(ledger, matrix)
 
@@ -794,11 +794,12 @@ class ScriptToolsTests(unittest.TestCase):
                 "oracleRef": "local-oracle",
             }
             ledger.write_text(
-                json.dumps({"frozen": True, "features": [feature]}),
+                json.dumps({"version": "0.1", "frozen": True, "features": [feature]}),
                 encoding="utf-8",
             )
             matrix.write_text(
                 json.dumps({
+                    "version": "0.1",
                     "cases": [
                         {"caseId": "duplicate", "featureId": "F-OTHER"},
                         {"caseId": "duplicate", "featureId": "F-OTHER"},
@@ -817,6 +818,7 @@ class ScriptToolsTests(unittest.TestCase):
             matrix.write_text(
                 json.dumps(
                     {
+                        "version": "0.1",
                         "cases": [
                             {
                                 "caseId": "CASE-" + kind,
@@ -824,7 +826,7 @@ class ScriptToolsTests(unittest.TestCase):
                                 "kind": kind,
                                 "result": "passed",
                                 "evidenceRef": "run-" + kind,
-                                "oracleRef": "oracle-1",
+                                "oracleRef": "local-oracle",
                             }
                             for kind in ("happy", "negative", "edge")
                         ]
@@ -873,10 +875,10 @@ class ScriptToolsTests(unittest.TestCase):
                 "oracleRef": "local-oracle",
             }
             ledger.write_text(
-                json.dumps({"frozen": True, "features": [feature]}),
+                json.dumps({"version": "0.1", "frozen": True, "features": [feature]}),
                 encoding="utf-8",
             )
-            matrix.write_text(json.dumps({"cases": []}), encoding="utf-8")
+            matrix.write_text(json.dumps({"version": "0.1", "cases": []}), encoding="utf-8")
 
             with patch.object(quality_gate, "ROOT", root), patch.object(
                 sys,
@@ -997,6 +999,8 @@ class ScriptToolsTests(unittest.TestCase):
         scripts = ROOT / "scripts"
         with tempfile.TemporaryDirectory() as temporary_directory:
             package = Path(temporary_directory) / "standalone"
+            html_snapshot = Path(temporary_directory) / "snapshot.html"
+            html_snapshot.write_text('<a href="/orders">Orders</a>', encoding="utf-8")
 
             def run_script(path, arguments):
                 with patch.object(sys, "argv", [str(path), *arguments]):
@@ -1020,6 +1024,19 @@ class ScriptToolsTests(unittest.TestCase):
             )
             self.assertEqual(
                 run_script(
+                    scripts / "discover_web_snapshot.py",
+                    [
+                        str(html_snapshot),
+                        "--page-url",
+                        "https://orders.example.test/",
+                        "--source-ref",
+                        "snapshot:orders",
+                    ],
+                ),
+                0,
+            )
+            self.assertEqual(
+                run_script(
                     scripts / "build_standalone.py",
                     [
                         "--skill",
@@ -1037,6 +1054,7 @@ class ScriptToolsTests(unittest.TestCase):
             self.assertEqual(run_script(scripts / "validate_catalog.py", []), False)
             for path in (
                 scripts / "discover_openapi.py",
+                scripts / "discover_web_snapshot.py",
                 scripts / "build_standalone.py",
                 scripts / "check_branding.py",
                 scripts / "quality_gate.py",

@@ -1,6 +1,6 @@
 # BugMaster 真人审核边界与浏览器探索工具调研
 
-**复核日期：** 2026-11-25
+**复核日期：** 2026-12-01
 **状态：** 调研与建议；不修改冻结的 Q1–Q17，也不表示浏览器工具已接入 BugMaster。
 
 ## 1. 当前项目边界
@@ -24,6 +24,15 @@ BugMaster 的现行目标是 API-first（以应用程序接口为先）+ Browser
 当前结论不是修改 Q15，而是按已接受的 Q15=D 执行：每个 PR 都有 Codex 代码扫描，R2/R3 改动另有 Codex 安全扫描；项目所有者审阅扫描结果并手动合并。Q7 的 Candidate/Finding Review（候选/缺陷记录复核）是条件式产品门禁；Q3 的目标动作授权是执行时安全控制；Q16 是公开发行授权。若具体变更确需独立真人审查，先完成 Codex 代码与安全审查，再单独整理材料与项目所有者讨论；不得把 Codex 审查标成独立真人审查，也不得不经讨论就把独立审查要求静默删除。
 
 本地文档只能说明项目流程决定，不能证明 GitHub 分支保护、发布授权环境或身份机制已经配置。Q15 目前不要求独立真人 PR 签署；Q16 公开发行的双人授权仍需要由受保护的发行环境实际强制。
+
+### Meta JiTTesting 研究对 BugMaster 的差异化映射
+
+Meta 的 JiTTesting（即时测试）为代码变更 diff（差异）生成可执行的 Catching Test（捕获测试）：一条流程根据变更意图与风险生成测试，另一条把 diff 当作潜在缺陷来生成行为差异测试。两条流程产出的 weak catch（弱捕获：测试失败但尚未确认揭示真实缺陷）先经 RubFake（规则化误报过滤器）和多模型 LLM-as-Judge（大语言模型判别集成）排序；系统再按排序决定是否联系工程师。工程师设定标准并查看汇总结果，不逐条监督每个输出。文章报告该方法已用于 Meta 生产环境，并给出工程师参与率、真阳性比例和隐私事件数据；这些是 Meta 自报结果，不是 BugMaster 的目标或验证证据。BugMaster 面向 URL（网址）、OpenAPI（开放 API 描述格式）、API（应用程序接口）与 Browser（浏览器）探索目标系统；可借鉴的是候选筛查、确定性校验与 AI 排序分工、汇总监控及评测原则，不是 diff 驱动的测试生成流程或新的运行时。[Meta Engineering 原文](https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/)
+
+- **已具备的部分：** `assess_candidate()` 采用稳定原因码，将 `candidate`（候选）与 `needs_review`（需要复核）分开；`score_candidate_quality()` 可统计精确率、召回率、误报率、漏报数、歧义样本和人工复核工作量。Review Event（审核事件）绑定 Candidate（候选记录）ID、修订版和 Evidence（证据）引用。`candidate`、`duplicate`（重复候选）和 `needs_review` 都只是辅助函数的筛查标签：函数按传入的 Oracle（预期行为判定依据）、Evidence（证据）和候选字段执行结构/一致性规则，但不认证这些数据的来源；`duplicate` 分支也只比较候选身份信息。Review Event 中的 `reviewerId`（审核人标识）未认证，指标函数不代表 W9（第九条工作流）评测已执行。
+- **拒绝边界：** Schema（数据结构规则）为可信宿主流程预留 `rejected`（拒绝）状态；当前候选评估辅助函数不产生该状态，元数据存储也会拒绝写入。辅助函数对能匹配到的反证会加入来源未验证原因并保持 `needs_review`；但未解析或不匹配的反证输入并不保证阻断一条已有违例证据的 `candidate` 结果。因此，任何筛查标签都不能作为已确认 Finding（缺陷记录）或可信 Oracle/Evidence 的证明；宿主在确认或采取动作前仍须验证 Oracle 与证据来源。调用方自报的验证标志、单个模型意见或多模型意见一致性，都不能作为可信证据、授权或自动拒绝依据。
+- **映射到后续工作：** W3/W7（第三/第七条工作流）继续使用可追溯的确定性原因码，并将接收、拒绝、补证反馈绑定到候选修订版与证据引用；这些字段不代表真实审核人签署。W9（第九条工作流）应在隔离 Ground Truth（真实结论）的前提下报告 TP/FP/FN/TN（真正例/假正例/假反例/真负例）、精确率、召回率、误报率、分母、歧义排除和人工复核成本。当前统计辅助函数已有部分指标，但 50 个 Benchmark（基准评测）场景尚未执行，Meta 报告的结果不作为 BugMaster 目标值。
+- **审查边界不变：** Meta 的汇总监督模式不改变 BugMaster 已定义的逐 Finding（缺陷记录）复核条件、目标系统动作审批或 PR 代码/安全扫描流程，也不替代 Q16（第十六项决策）发行批准。所有确实要求独立真人审查的改动，仍按项目所有者原则单独列出并讨论；Q15（第十五项决策）不增加独立真人签署。
 
 ## 3. 可用于探索性测试的浏览器工具
 
@@ -103,9 +112,10 @@ BugMaster 的现行目标是 API-first（以应用程序接口为先）+ Browser
 
 ## 6. 本次调研来源与证据范围
 
-调研日期为 2026-11-25。能力与安全边界以工具维护方官方文档、官方源码仓库或协议文档为依据；工具快速迭代，链接指向的在线文档可能在后续变更，因此实际试验需把具体发行版本、安装包校验值及当时的安全公告一并存档。
+浏览器工具能力核对日期为 2026-11-25；Meta JiTTesting 差异复核日期为 2026-12-01。工具能力与安全边界以维护方官方文档、官方源码仓库或协议文档为依据；工具快速迭代，链接指向的在线文档可能在后续变更，因此实际试验需把具体发行版本、安装包校验值及当时的安全公告一并存档。
 
 - **项目规则：** [Q1–Q17 冻结决策](DECISION_FREEZE_Q1_Q17_ZH.md)、[ADR-015](ADR-015-risk-based-dual-review.md)、[Q15 任务风险清单](Q15_GITHUB_TASK_BACKLOG.csv)、[ADR-016](ADR-016-two-person-release-authorization.md)、[质量门禁](QUALITY_GATE_POLICY_ZH.md)。
+- **Meta JiTTesting：** [Catching Bugs Before They Land: JiTTesting’s Human-on-the-Loop Approach at Full Scale](https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/)；仅用于候选筛查和评测原则映射，不视为 BugMaster 的实现或验证证据。
 - **OpenAI Computer Use（计算机操作）：** [Computer Use 接口](https://developers.openai.com/api/docs/guides/tools-computer-use)、[环境驱动与权限集成建议](https://developers.openai.com/api/docs/guides/tools-computer-use-integration)。
 - **Microsoft Playwright：** [Playwright CLI 官方仓库](https://github.com/microsoft/playwright-cli)、[CLI Skill 源文件](https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md)、[BrowserContext（浏览器上下文）隔离说明](https://playwright.dev/docs/browser-contexts)、[Playwright MCP 安全与能力说明](https://github.com/microsoft/playwright-mcp)、[MCP 入门与代码执行说明](https://playwright.dev/docs/getting-started-mcp)。
 - **Vercel agent-browser：** [CLI/MCP 命令](https://agent-browser.dev/commands)、[安全指南](https://agent-browser.dev/security)、[配置与安全选项](https://agent-browser.dev/configuration)。

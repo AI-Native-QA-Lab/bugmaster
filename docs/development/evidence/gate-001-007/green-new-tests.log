@@ -1,0 +1,13 @@
+test_blank_or_wrong_type_refs_do_not_count (test_quality_gate_rules.QualityGateRuleTests.test_blank_or_wrong_type_refs_do_not_count) ... ok
+test_case_identity_requires_nonblank_types_and_unique_ids (test_quality_gate_rules.QualityGateRuleTests.test_case_identity_requires_nonblank_types_and_unique_ids) ... ok
+test_core_three_kinds_need_passed_cases_with_distinct_ids (test_quality_gate_rules.QualityGateRuleTests.test_core_three_kinds_need_passed_cases_with_distinct_ids) ... ok
+test_cross_ledger_links_version_feature_and_oracle (test_quality_gate_rules.QualityGateRuleTests.test_cross_ledger_links_version_feature_and_oracle) ... ok
+test_denominator_boundary_and_unreviewed_or_empty_inputs (test_quality_gate_rules.QualityGateRuleTests.test_denominator_boundary_and_unreviewed_or_empty_inputs) ... ok
+test_feature_structure_requires_booleans_and_text_status (test_quality_gate_rules.QualityGateRuleTests.test_feature_structure_requires_booleans_and_text_status) ... ok
+test_frozen_must_be_boolean_true (test_quality_gate_rules.QualityGateRuleTests.test_frozen_must_be_boolean_true) ... ok
+test_valid_baseline_is_accepted (test_quality_gate_rules.QualityGateRuleTests.test_valid_baseline_is_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK

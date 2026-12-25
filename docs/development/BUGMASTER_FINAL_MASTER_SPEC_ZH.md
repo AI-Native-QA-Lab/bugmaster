@@ -176,7 +176,7 @@ bugmaster/
 │   └── development/          # 全中文工程过程、TDD、任务与证据
 └── .github/                 # PR 模板和 CI 占位
 ```
-当前已有结构 Schema：Scope（授权范围）、Feature Inventory（功能清单）、Approval（审批）、Action（动作）、Event（事件）、Checkpoint（检查点）、Session（会话）、Oracle（预期行为依据）、Evidence（证据）、Candidate Assessment（候选评估）、Candidate（候选记录）和 Finding（缺陷记录）。独立 Test Surface（测试表面）、Scope Proposal（范围提案）、Experiment（测试实验）、Evidence Manifest（证据清单）、Session Summary（会话总结）、Report（报告）、Regression Recommendation（回归建议）及 Release Manifest（发布清单）等完整契约仍待补齐或集成。Evidence Blob（证据原件）存储、可信来源与身份验证、授权和恢复验证也未实现。详细状态见 [中文 Schema 说明](../../schemas/README.zh-CN.md)；结构验证不等同于来源真实性、授权或运行能力。
+结构 Schema（数据结构规则）现覆盖 Scope、Feature Inventory、Approval、Action、Event、Checkpoint、Session、Oracle、Evidence、Candidate Assessment、Candidate、Finding，以及 Test Surface、Scope Proposal、Experiment、Evidence Manifest、Session Summary、Report、Regression Recommendation、Release Manifest 和独立 Release Approval。Schema 闭包与结构验证不等同于 Evidence Blob（证据原件）持久化、来源/身份认证、授权、报告生成、签名验证或运行能力。详细状态见 [中文 Schema 说明](../../schemas/README.zh-CN.md)。
 
 ## 13. 标准工程与强 TDD
 所有开发活动遵循**先 Red → Green → Refactor → Verify**，每次行为变更先写能失败的测试、记录失败日志，再最小实现、重构和全量验证。中文 PR（拉取请求）模板留存四阶段命令、Commit SHA、测试 Evidence 和人工审查。
@@ -210,11 +210,12 @@ W0 冻结/更名，W1 Contracts，W2 Skills，W3 Patterns，W4 Dynamic Router，
 | Scope（授权范围）、Action（动作）、Approval（审批）契约 | 已有结构校验与跨记录绑定校验；结果不认证来源、不授权或派发 |
 | 派发、重放和 Confirmed Finding（已确认缺陷）门禁 | `can_dispatch()`、`can_replay()` 对所有风险/未知结果保持拒绝；可信证据验证器不可用，缺陷确认门禁保持阻断 |
 | OpenAPI 发现 | 从本地 OpenAPI 3 JSON 静态抽取声明操作及 JSON Pointer（JSON 指针）来源；不联网、不执行 API 请求 |
+| Web 快照发现与风险规划 | 可解析调用方提供的本地 HTML 快照，只产出同源候选、外部 Origin 阻断项、风险排序和有界 planned/blocked Experiment；不启动浏览器、不联网、不验证授权、不派发 |
 | Session（会话）、Journal（动作日志）、Checkpoint（检查点） | 有本地持久化、修订与摘要链校验；不认证事件来源，不对账预算，也不授权安全恢复 |
 | Candidate（候选记录）/Finding（缺陷记录）元数据 | 支持私有本地目录和不可变修订；不保存证据原件字节、不认证来源/审核人、不确认 Finding、不生成报告 |
 | Skills/Patterns | 11 个 Skill（技能包）、16 个 Pattern（缺陷模式）文件齐全，仍是候选资产；真实宿主安装和评测未完成 |
 | 50 Benchmark（基准评测） | 50 个案例仍为 planned（计划中），没有真实执行记录 |
-| API（应用程序接口）/Browser（浏览器）自主探索 | 只有本地 OpenAPI 静态发现；URL（统一资源定位符）/浏览器动态发现、应用程序接口/浏览器执行闭环未实现或验证 |
+| API（应用程序接口）/Browser（浏览器）自主探索 | 只有本地 OpenAPI 和离线 HTML 快照静态发现；URL/浏览器动态发现、授权门控、API/Browser 执行闭环未实现或验证 |
 | GitHub 工程状态 | PR #19 文档同步已合并；其合并后的同步检查点中，个人 fork 的 `main` 与 `develop` 均为 `132fbcf`；运行时代码基线仍为 PR #18 的 `9d83f5a` |
 | 单元代码覆盖 | 最新记录的 W1-02 验证覆盖 `bugmaster_core/` 与 `scripts/`：行覆盖为 3159/3159，分支覆盖为 1152/1152；这是该次代码验证记录，不代表业务功能门禁或发布门禁通过 |
 | 业务功能覆盖与核心三类用例 | 未达成：Feature Inventory（功能清单）未冻结、没有真实业务执行证据，核心用例矩阵为空 |

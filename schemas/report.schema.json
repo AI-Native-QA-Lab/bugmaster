@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugmaster.dev/schemas/report.schema.json",
+  "title": "BugMaster Report",
+  "description": "A localized, derived Session or individual Finding report. Rendering does not authenticate the source records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "reportId", "reportType", "locale", "generatedAt", "sourceRef", "title", "content", "redactionStatus", "redactions"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "reportId": {"type": "string", "pattern": "^RPT-[A-Z0-9][A-Z0-9-]{0,62}(?![\\s\\S])"},
+    "reportType": {"enum": ["session", "finding"]},
+    "locale": {"enum": ["en", "zh-CN"]},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "sourceRef": {"type": "object", "additionalProperties": false, "required": ["recordType", "recordId", "revision"], "properties": {"recordType": {"enum": ["session-summary", "finding"]}, "recordId": {"type": "string", "minLength": 1}, "revision": {"type": "integer", "minimum": 1}}},
+    "title": {"type": "string", "minLength": 1},
+    "content": {"type": "string", "minLength": 1},
+    "redactionStatus": {"enum": ["not_checked", "checked"]},
+    "redactions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["category", "count"], "properties": {"category": {"enum": ["credential", "token", "email", "phone", "personal-data", "other"]}, "count": {"type": "integer", "minimum": 1}}}}
+  }
+}

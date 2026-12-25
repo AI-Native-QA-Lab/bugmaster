@@ -1,0 +1,300 @@
+GOV-002 原始命令输出
+采集时间：2026-12-25 12:00:09 CST
+主机：Naos-New-MacBook-Pro.local
+系统：macOS 27.3（26C62）；Darwin 27.3.0 arm64
+git：git version 2.54.0 (Apple Git-157)；Python：Python 3.12.16
+WT=/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+MAIN=/Users/inaodeng/Code/bugmaster
+说明：以下为只读比对命令。采集时 GOV-001 新增的记录与证据已在工作树中，不属于 GOV-001 快照的 29 项存量；下文单独排除。
+
+## 一、两树状态（原始）
+$ git -C "$WT" status --porcelain=v1
+ M README.md
+ M README.zh-CN.md
+ M docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+ M docs/development/2026-11-25_W1_APPROVAL_EXECUTION_BINDING_TDD_ZH.md
+ M docs/development/2026-12-07_V01_COMPLETION_TDD_ZH.md
+ M docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md
+ M docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+ M docs/development/Q15_GITHUB_TASK_BACKLOG.csv
+ M docs/development/Q16_RELEASE_TASK_BACKLOG.csv
+ M docs/development/Q17_GITHUB_IMPORT_BACKLOG.csv
+ M docs/en/03-contracts.md
+ M docs/en/12-scope-surfaces-and-reporting.md
+ M docs/zh-CN/03-contracts.md
+ M docs/zh-CN/12-scope-surfaces-and-reporting.md
+ M schemas/README.md
+ M schemas/README.zh-CN.md
+ M schemas/feature-inventory.schema.json
+ M schemas/release-approval.schema.json
+ M schemas/scope-proposal.schema.json
+ M schemas/session-summary.schema.json
+ M tests/contracts/test_complete_contract_bundle.py
+ M tests/unit/test_script_tools.py
+?? bugmaster_core/risk_routing.py
+?? bugmaster_core/scope_discovery.py
+?? bugmaster_core/target_urls.py
+?? bugmaster_core/web_snapshot_cli.py
+?? docs/development/2026-12-25_I0_GOV-001_BASELINE_ZH.md
+?? docs/development/evidence/gov-001/
+?? scripts/discover_web_snapshot.py
+?? tests/unit/test_scope_discovery_and_routing.py
+?? tests/unit/test_web_snapshot_cli.py
+
+$ git -C "$MAIN" status --porcelain=v1
+ M README.md
+ M README.zh-CN.md
+ M docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+ M docs/development/CODEX_FULL_IMPLEMENTATION_PROMPT_ZH.md
+ M docs/development/IMPLEMENTATION_PROGRESS_ZH.md
+ M docs/development/IMPLEMENTATION_STATUS_ZH.md
+ M docs/en/12-scope-surfaces-and-reporting.md
+ M docs/zh-CN/12-scope-surfaces-and-reporting.md
+ M skills/discover-web-interaction-defects/SKILL.md
+ M skills/discover-web-interaction-defects/references/methodology.zh-CN.md
+?? docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+?? docs/en/13-browser-exploration-tool.md
+?? docs/zh-CN/13-browser-exploration-tool.md
+
+## 二、状态计数与“存量”过滤
+$ git -C "$WT" status --porcelain=v1 | awk '{print substr($0,1,2)}' | sort | uniq -c
+  22  M
+   9 ??
+
+$ git -C "$WT" status --porcelain=v1 | grep -v -E 'docs/development/2026-12-25_I0_GOV-001_BASELINE_ZH.md|docs/development/evidence/gov-001/' | awk '{print substr($0,1,2)}' | sort | uniq -c
+  22  M
+   7 ??
+
+$ git -C "$WT" status --porcelain=v1 | grep -v -E 'docs/development/2026-12-25_I0_GOV-001_BASELINE_ZH.md|docs/development/evidence/gov-001/' | wc -l
+      29
+
+$ git -C "$MAIN" status --porcelain=v1 | awk '{print substr($0,1,2)}' | sort | uniq -c
+  10  M
+   3 ??
+
+## 三、diff 统计（已跟踪）
+$ git -C "$WT" diff --numstat
+1	1	README.md
+1	1	README.zh-CN.md
+12	2	docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+6	2	docs/development/2026-11-25_W1_APPROVAL_EXECUTION_BINDING_TDD_ZH.md
+22	0	docs/development/2026-12-07_V01_COMPLETION_TDD_ZH.md
+3	2	docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md
+65	1	docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+160	28	docs/development/Q15_GITHUB_TASK_BACKLOG.csv
+6	6	docs/development/Q16_RELEASE_TASK_BACKLOG.csv
+32	32	docs/development/Q17_GITHUB_IMPORT_BACKLOG.csv
+4	4	docs/en/03-contracts.md
+3	3	docs/en/12-scope-surfaces-and-reporting.md
+4	4	docs/zh-CN/03-contracts.md
+3	3	docs/zh-CN/12-scope-surfaces-and-reporting.md
+3	3	schemas/README.md
+3	3	schemas/README.zh-CN.md
+65	47	schemas/feature-inventory.schema.json
+1	1	schemas/release-approval.schema.json
+12	1	schemas/scope-proposal.schema.json
+7	1	schemas/session-summary.schema.json
+35	0	tests/contracts/test_complete_contract_bundle.py
+16	0	tests/unit/test_script_tools.py
+
+$ git -C "$WT" diff --shortstat
+ 22 files changed, 464 insertions(+), 145 deletions(-)
+
+$ git -C "$MAIN" diff --numstat
+1	1	README.md
+1	1	README.zh-CN.md
+34	1	docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+6	0	docs/development/CODEX_FULL_IMPLEMENTATION_PROMPT_ZH.md
+19	2	docs/development/IMPLEMENTATION_PROGRESS_ZH.md
+6	2	docs/development/IMPLEMENTATION_STATUS_ZH.md
+2	0	docs/en/12-scope-surfaces-and-reporting.md
+2	0	docs/zh-CN/12-scope-surfaces-and-reporting.md
+12	9	skills/discover-web-interaction-defects/SKILL.md
+46	4	skills/discover-web-interaction-defects/references/methodology.zh-CN.md
+
+$ git -C "$MAIN" diff --shortstat
+ 10 files changed, 129 insertions(+), 20 deletions(-)
+
+## 四、未跟踪文件与行数
+$ git -C "$WT" ls-files --others --exclude-standard
+bugmaster_core/risk_routing.py
+bugmaster_core/scope_discovery.py
+bugmaster_core/target_urls.py
+bugmaster_core/web_snapshot_cli.py
+docs/development/2026-12-25_I0_GOV-001_BASELINE_ZH.md
+docs/development/evidence/gov-001/commands-output.txt
+scripts/discover_web_snapshot.py
+tests/unit/test_scope_discovery_and_routing.py
+tests/unit/test_web_snapshot_cli.py
+
+  345 lines  bugmaster_core/risk_routing.py
+  85 lines  bugmaster_core/scope_discovery.py
+  41 lines  bugmaster_core/target_urls.py
+  37 lines  bugmaster_core/web_snapshot_cli.py
+  107 lines  docs/development/2026-12-25_I0_GOV-001_BASELINE_ZH.md
+  285 lines  docs/development/evidence/gov-001/commands-output.txt
+  14 lines  scripts/discover_web_snapshot.py
+  501 lines  tests/unit/test_scope_discovery_and_routing.py
+  62 lines  tests/unit/test_web_snapshot_cli.py
+
+$ git -C "$MAIN" ls-files --others --exclude-standard
+docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+docs/en/13-browser-exploration-tool.md
+docs/zh-CN/13-browser-exploration-tool.md
+
+  273 lines  docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+  83 lines  docs/en/13-browser-exploration-tool.md
+  84 lines  docs/zh-CN/13-browser-exploration-tool.md
+
+## 五、暂存区、冲突、删除
+$ git -C "$WT" diff --cached --name-only | wc -l
+       0
+
+$ git -C "$MAIN" diff --cached --name-only | wc -l
+       0
+
+$ git -C "$WT" status --porcelain=v1 | grep -E '^(DD|AU|UD|UA|DU|AA|UU)' | wc -l
+       0
+
+$ git -C "$WT" diff --name-status | grep -c '^D' || true
+0
+
+$ git -C "$MAIN" diff --name-status | grep -c '^D' || true
+0
+
+$ git -C "$WT" diff --check; echo exit=$?
+exit=0
+
+$ git -C "$MAIN" diff --check; echo exit=$?
+exit=0
+
+## 六、工作区文件 SHA-256（存量 29 + 13）
+$ (develop 存量 22 修改 + 7 未跟踪)
+e4447e52056784a52dde3fe9a746dd1d28235ec0668332f118b7efb883322e6b  README.md
+77ca8a9d1d7bf4ba85920d3582b997add4e2f50e0b3d5e7354ba1e9969f16d5b  README.zh-CN.md
+cb28169df7399120ab5d1f87eca2c46e2e55e89de5d8e1001b8d2d75d849d640  docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+5e504d6d6a69222b467fb1fc7d9cdd458bcd420360d880e8aed8dbc3a99bf5de  docs/development/2026-11-25_W1_APPROVAL_EXECUTION_BINDING_TDD_ZH.md
+0d03010e078e4530fca1aeefc13d2c7254b4ef4f2a43269239c916500cc3df94  docs/development/2026-12-07_V01_COMPLETION_TDD_ZH.md
+d9f4016e5aa065c716586450fc22de43fe5c98ccb90ecb88185f6436dc336d1f  docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md
+613e6de449cf83b8dfd9870ad43aed08bdfa4f582ed3601faf4bb3171498b6f8  docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+12ae7a52787e92f26b3f7c791e07c65a5d246fcfe36402763812b31e8b9894df  docs/development/Q15_GITHUB_TASK_BACKLOG.csv
+8b7d24832bf148c2d69048751451f3243faa5ee6f73a19d75e0896efcfd98f82  docs/development/Q16_RELEASE_TASK_BACKLOG.csv
+09ce94c7096752a4d4afb084e9d99e671010d7941039bf71594e7dca3a8f8868  docs/development/Q17_GITHUB_IMPORT_BACKLOG.csv
+a8836e8e0561e04b342f32c6d85a656574b76a53d569563d43846512e5b9fdb9  docs/en/03-contracts.md
+415d77682630707483246c88280318b14144e2cbd1c9034595e849a1bb2c6c01  docs/en/12-scope-surfaces-and-reporting.md
+f3848ca53c3a858ab9e8429b0ad839f5f0757a9c7bc6f7c7bff4de9729f93c27  docs/zh-CN/03-contracts.md
+aaee2f4ba5e3a5f95227e7d3e52e42fa1ebc6d75031e34b614e3db3687aa61fe  docs/zh-CN/12-scope-surfaces-and-reporting.md
+c93778d445c824488e88ddb4bde6b14f22b60ed2f5266a4918c147ac16b605bf  schemas/README.md
+3ce562d3e0306d7b23253e04e360e9c369e7155be3680fa0b911e1a5a4cd374f  schemas/README.zh-CN.md
+67ef611dcf5adcb2889b16779fe899e8bc99945caf44d4e39c98cd0bd584ca82  schemas/feature-inventory.schema.json
+a1a69183c4da13c730e77b5bcdfbe174f75b73593f8076c5fa4f5b060fa31caf  schemas/release-approval.schema.json
+a3c1d2c36e0ae261e6f360097e6cb74b3ac3ed8e48bad28887839b8707ce970a  schemas/scope-proposal.schema.json
+ff3e54dab3a833da84875e7fe70ca298418614c408ddb24f79263cccd408587c  schemas/session-summary.schema.json
+072a1ea332cd1f998c1493abb92d37c88bcde8f7878206fb60abfc5a487f4df8  tests/contracts/test_complete_contract_bundle.py
+f2a303646cbdc5cc958256745a047596bbda0424f638269fc54d133847c42d77  tests/unit/test_script_tools.py
+1d3c6111eb4f7db843b62588b605d95a4c7904bf8b012d07f0922c8d5b4c264a  bugmaster_core/risk_routing.py
+b35757ec3ce9cb6aec4be9ab7c0f88a52571eff0fb75c1722cc8ad0ec804c3b7  bugmaster_core/scope_discovery.py
+0eaf2d4d59fe4cee5b05043afcdb915c919e28262298d650e5db8ec7b4f87215  bugmaster_core/target_urls.py
+5ebd848ef743b6a7c4412868d0a9e5ab804b29f55f248029bcac11d13fce4d2f  bugmaster_core/web_snapshot_cli.py
+7681b39446eb6189c2e41b881cd876debb5f294b44589b1eecb6e9652bfe9043  scripts/discover_web_snapshot.py
+b1905505d762a697c554b31ca6058c28e7cbdf53cc2904397f7daa7f8d852e40  tests/unit/test_scope_discovery_and_routing.py
+e4aa4f45622e34a976d9a38651d38a8e3a39a85af7cd3d4798b622a49e2f8519  tests/unit/test_web_snapshot_cli.py
+
+$ (旧主目录 10 修改 + 3 未跟踪)
+e82631331213ae5dd0a81a11bb1cca516d606679c711a04995b28cae22185dab  README.md
+913d185e00ee2254acefba4d370a1ed113fc011cc134fe69d03c7e0a23bf7ead  README.zh-CN.md
+b4f3138e0488dee9c17dfd402974350e73f468f22968937a86638a64618bab09  docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+f30585a9e2cbdf43e7b3577b8e2c75667886f388193d0902c59bd035bc9c6b08  docs/development/CODEX_FULL_IMPLEMENTATION_PROMPT_ZH.md
+8a7125d145ef08207a7360466fae1f284f2efa8277355bf124169026f4de2763  docs/development/IMPLEMENTATION_PROGRESS_ZH.md
+5092e1be682e922a6878946363b3f5bcc3773c8684feba075b442b671de156f6  docs/development/IMPLEMENTATION_STATUS_ZH.md
+6b5fdf59fea35c66214b81ade73964d54ee0f21398542d566a9bbe18ea99c316  docs/en/12-scope-surfaces-and-reporting.md
+0d2502369223b1cad1a69ffea6e9576503b9e7254e5902dbb032b0e9ef27cf59  docs/zh-CN/12-scope-surfaces-and-reporting.md
+79f31dfdb7065be9b33378a2de5dd1c74cdec914d65eb41deabd6f7171fdd050  skills/discover-web-interaction-defects/SKILL.md
+f420337b4c92cc98c670dd1881d0db879b46a7983460f6324f34078665382b51  skills/discover-web-interaction-defects/references/methodology.zh-CN.md
+fb5232467f92f0a2a1d391edb351bfc32e1cc01184379358ad1da700360d9329  docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+db220022284f5f93ef2869a163fcd9729998e004b321ad328c86ab86dc5b3641  docs/en/13-browser-exploration-tool.md
+9de24349fa9cb53528babd69293ada320336632b16ca1dec7039a8f57f6f8fa2  docs/zh-CN/13-browser-exploration-tool.md
+
+## 七、同路径交叉比对（6 个路径）
+$ diff -u "$MAIN/README.md" "$WT/README.md" | wc -l    # 两树工作区内容差异行数
+      27
+  develop SHA-256: e4447e52056784a52dde3fe9a746dd1d28235ec0668332f118b7efb883322e6b
+  main    SHA-256: e82631331213ae5dd0a81a11bb1cca516d606679c711a04995b28cae22185dab
+$ git -C "$WT" diff --numstat -- "README.md"
+1	1	README.md
+$ git -C "$MAIN" diff --numstat -- "README.md"
+1	1	README.md
+
+$ diff -u "$MAIN/README.zh-CN.md" "$WT/README.zh-CN.md" | wc -l    # 两树工作区内容差异行数
+      33
+  develop SHA-256: 77ca8a9d1d7bf4ba85920d3582b997add4e2f50e0b3d5e7354ba1e9969f16d5b
+  main    SHA-256: 913d185e00ee2254acefba4d370a1ed113fc011cc134fe69d03c7e0a23bf7ead
+$ git -C "$WT" diff --numstat -- "README.zh-CN.md"
+1	1	README.zh-CN.md
+$ git -C "$MAIN" diff --numstat -- "README.zh-CN.md"
+1	1	README.zh-CN.md
+
+$ diff -u "$MAIN/docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md" "$WT/docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md" | wc -l    # 两树工作区内容差异行数
+     131
+  develop SHA-256: 613e6de449cf83b8dfd9870ad43aed08bdfa4f582ed3601faf4bb3171498b6f8
+  main    SHA-256: b4f3138e0488dee9c17dfd402974350e73f468f22968937a86638a64618bab09
+$ git -C "$WT" diff --numstat -- "docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md"
+65	1	docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+$ git -C "$MAIN" diff --numstat -- "docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md"
+34	1	docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+
+$ diff -u "$MAIN/docs/en/12-scope-surfaces-and-reporting.md" "$WT/docs/en/12-scope-surfaces-and-reporting.md" | wc -l    # 两树工作区内容差异行数
+      26
+  develop SHA-256: 415d77682630707483246c88280318b14144e2cbd1c9034595e849a1bb2c6c01
+  main    SHA-256: 6b5fdf59fea35c66214b81ade73964d54ee0f21398542d566a9bbe18ea99c316
+$ git -C "$WT" diff --numstat -- "docs/en/12-scope-surfaces-and-reporting.md"
+3	3	docs/en/12-scope-surfaces-and-reporting.md
+$ git -C "$MAIN" diff --numstat -- "docs/en/12-scope-surfaces-and-reporting.md"
+2	0	docs/en/12-scope-surfaces-and-reporting.md
+
+$ diff -u "$MAIN/docs/zh-CN/12-scope-surfaces-and-reporting.md" "$WT/docs/zh-CN/12-scope-surfaces-and-reporting.md" | wc -l    # 两树工作区内容差异行数
+      26
+  develop SHA-256: aaee2f4ba5e3a5f95227e7d3e52e42fa1ebc6d75031e34b614e3db3687aa61fe
+  main    SHA-256: 0d2502369223b1cad1a69ffea6e9576503b9e7254e5902dbb032b0e9ef27cf59
+$ git -C "$WT" diff --numstat -- "docs/zh-CN/12-scope-surfaces-and-reporting.md"
+3	3	docs/zh-CN/12-scope-surfaces-and-reporting.md
+$ git -C "$MAIN" diff --numstat -- "docs/zh-CN/12-scope-surfaces-and-reporting.md"
+2	0	docs/zh-CN/12-scope-surfaces-and-reporting.md
+
+$ diff -u "$MAIN/docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md" "$WT/docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md" | wc -l    # 两树工作区内容差异行数
+     368
+  develop SHA-256: cb28169df7399120ab5d1f87eca2c46e2e55e89de5d8e1001b8d2d75d849d640
+  main    SHA-256: fb5232467f92f0a2a1d391edb351bfc32e1cc01184379358ad1da700360d9329
+$ git -C "$WT" diff --numstat -- "docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md"
+12	2	docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+$ git -C "$MAIN" diff --numstat -- "docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md"
+
+## 八、旧主目录独有内容在 develop 的检索结果（无输出即未找到）
+$ grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -- "Browser Exploration Tool Contract" "$WT"
+
+$ grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -- "Logical capabilities" "$WT"
+
+$ grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -- "浏览器探索工具契约" "$WT"
+
+$ grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -- "discover-web-interaction-defects — 浏览器探索说明" "$WT"
+
+$ grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -- "Candidate 与人工复核增量约束" "$WT"
+
+$ grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -- "最近沟通的差异化增量" "$WT"
+
+$ grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -- "最近沟通与当前实现对照" "$WT"
+
+## 九、13 文档在 develop 是否存在
+$ test -e "$WT/docs/en/13-browser-exploration-tool.md"; echo exists=$?
+exists=1
+
+$ test -e "$WT/docs/zh-CN/13-browser-exploration-tool.md"; echo exists=$?
+exists=1
+
+## 十、旧主目录工作区状态摘要与 GOV-001 快照对比
+$ git -C "$MAIN" status --porcelain=v1 | shasum -a 256
+b1f9e537f0b143c04bb5de6b4db220d5a22f1ade9fa72d5544f2e9f8ea8f897f  -
+
+GOV-001 记录中的快照值：b1f9e537f0b143c04bb5de6b4db220d5a22f1ade9fa72d5544f2e9f8ea8f897f
+
+## 结束

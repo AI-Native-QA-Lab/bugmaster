@@ -1,0 +1,285 @@
+GOV-001 原始命令输出
+采集时间：2026-12-25 11:54:01 CST
+主机：Naos-New-MacBook-Pro.local
+系统：macOS 27.3（26C62）；Darwin 27.3.0 arm64
+git：git version 2.54.0 (Apple Git-157)
+Python：Python 3.12.16
+WT=/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+MAIN=/Users/inaodeng/Code/bugmaster
+说明：以下均为只读 Git 命令；采集发生在写入 GOV-001 记录之前。
+
+## 树与 HEAD
+$ git -C "$WT" rev-parse --show-toplevel
+/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+
+$ git -C "$WT" symbolic-ref --short HEAD
+develop
+
+$ git -C "$WT" status -sb | head -1
+## develop...origin/develop [ahead 1]
+
+$ git -C "$WT" rev-parse HEAD develop main origin/main origin/develop
+bccec3761b58a41b4e8ffcd72452f528a7646019
+bccec3761b58a41b4e8ffcd72452f528a7646019
+5c640a21cb97b20229bce85ee33f4c4f4f0af836
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+
+$ git -C "$MAIN" rev-parse --show-toplevel
+/Users/inaodeng/Code/bugmaster
+
+$ git -C "$MAIN" rev-parse HEAD
+ac25f52029bfd2e05318efafdbcdd257f697b5bc
+
+$ git -C "$MAIN" status -sb | head -1
+## HEAD (no branch)
+
+## 提交元数据（%H / %P / %ci / %s）
+$ git -C "$WT" log -1 --format='%H%n%P%n%ci%n%s' bccec37
+bccec3761b58a41b4e8ffcd72452f528a7646019
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+2026-12-07 12:36:50 +0800
+feat: add first-class v0.1 contract schemas
+
+$ git -C "$WT" log -1 --format='%H%n%P%n%ci%n%s' b3c99aa
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+bdfdacf9b302a146053b5f8dfc0208d01ac93ac0 ddb6b73a97eedf1494170306d4d943acd8cf8898
+2026-12-07 12:06:31 +0800
+Merge pull request #23 from naodeng/develop
+
+$ git -C "$WT" log -1 --format='%H%n%P%n%ci%n%s' ac25f52
+ac25f52029bfd2e05318efafdbcdd257f697b5bc
+ef5bc1d37fc3775c6f38fc6ca0a1fde1326f4920
+2026-11-18 20:31:01 +0800
+docs: record successful coverage CI run
+
+$ git -C "$WT" log -1 --format='%H%n%P%n%ci%n%s' 5c640a2
+5c640a21cb97b20229bce85ee33f4c4f4f0af836
+f97ca8fb002f17e51986b91269a3df0556cd63a6 d6602dd77f24cc2f5ac8a2a59bde6d889e0e5e65
+2026-11-22 19:52:58 +0800
+Merge pull request #13: candidate assessment and Q15 governance
+
+$ git -C "$WT" log -1 --format='%H%n%P%n%ci%n%s' ddb6b73
+ddb6b73a97eedf1494170306d4d943acd8cf8898
+7aa92b19944244900ad2dec67862eebd66bae7ff
+2026-12-02 18:07:15 +0800
+docs: record feature reference review fix
+
+## 工作树清单
+$ git -C "$WT" worktree list --porcelain
+worktree /Users/inaodeng/Code/bugmaster
+HEAD ac25f52029bfd2e05318efafdbcdd257f697b5bc
+detached
+
+worktree /private/tmp/bugmaster-final-clean
+HEAD 5c640a21cb97b20229bce85ee33f4c4f4f0af836
+detached
+prunable gitdir file points to non-existent location
+
+worktree /private/tmp/bugmaster-pr10-6af
+HEAD 6af9c7ef18050c8b7155efe91418f3c188fdd8d2
+detached
+prunable gitdir file points to non-existent location
+
+worktree /private/tmp/bugmaster-pr10-91d
+HEAD 91d7613727a03566519e051c25f0435e0a19aac9
+detached
+prunable gitdir file points to non-existent location
+
+worktree /private/tmp/bugmaster-pr8
+HEAD 58a601aa1dfa9639b38d9f9c6b0a62d9dbee2a4d
+detached
+prunable gitdir file points to non-existent location
+
+worktree /private/tmp/bugmaster-pr8-21ed
+HEAD 21ed1b9281566bb28c72f1708d40ad84cd6dce3e
+detached
+prunable gitdir file points to non-existent location
+
+worktree /private/tmp/bugmaster-pr8-907
+HEAD 907f03ef017ac438f2f0dd82732789ce59257cbe
+detached
+prunable gitdir file points to non-existent location
+
+worktree /private/tmp/bugmaster-pr9-69b
+HEAD 69b72003237e281f81a99f45c358f90478e63239
+detached
+prunable gitdir file points to non-existent location
+
+worktree /private/tmp/bugmaster-pr9-be7
+HEAD be7884511d034d85358f6c3d4599796b37b8a092
+detached
+prunable gitdir file points to non-existent location
+
+worktree /Users/inaodeng/.codex/worktrees/session-contract/bugmaster
+HEAD 7d5a73eacf2d703d4744d5079b978c453448703c
+detached
+
+worktree /Users/inaodeng/.codex/worktrees/session-revision-store/bugmaster
+HEAD 5c640a21cb97b20229bce85ee33f4c4f4f0af836
+detached
+
+worktree /Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+HEAD bccec3761b58a41b4e8ffcd72452f528a7646019
+branch refs/heads/develop
+
+worktree /Users/inaodeng/.codex/worktrees/w7-evidence-oracle/bugmaster
+HEAD 1cbda3762261a968199a00e1696608da9978b6ed
+detached
+
+
+$ git -C "$WT" worktree list --porcelain | grep -c '^worktree '
+13
+
+$ git -C "$WT" worktree list --porcelain | grep -c '^prunable '
+8
+
+## 远端引用（实时查询，未 fetch）
+$ git -C "$WT" ls-remote origin refs/heads/main refs/heads/develop refs/pull/23/head
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0	refs/heads/develop
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0	refs/heads/main
+ddb6b73a97eedf1494170306d4d943acd8cf8898	refs/pull/23/head
+
+## 祖先与 ahead/behind
+$ git -C "$WT" merge-base --is-ancestor ac25f52 b3c99aa; echo exit=$?
+exit=0
+
+$ git -C "$WT" merge-base --is-ancestor b3c99aa bccec37; echo exit=$?
+exit=0
+
+$ git -C "$WT" merge-base --is-ancestor ac25f52 bccec37; echo exit=$?
+exit=0
+
+$ git -C "$WT" merge-base --is-ancestor ddb6b73 b3c99aa; echo exit=$?
+exit=0
+
+$ git -C "$WT" rev-parse 'bccec37^'
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+
+$ git -C "$WT" rev-list --left-right --count origin/develop...develop
+0	1
+
+$ git -C "$WT" rev-list --left-right --count origin/main...develop
+0	1
+
+$ git -C "$WT" rev-list --left-right --count main...origin/main
+0	74
+
+## b3c99aa..bccec37 提交内容
+$ git -C "$WT" diff --name-status b3c99aa..bccec37
+A	docs/development/2026-12-07_V01_COMPLETION_TDD_ZH.md
+M	docs/en/03-contracts.md
+M	docs/zh-CN/03-contracts.md
+M	schemas/README.md
+M	schemas/README.zh-CN.md
+A	schemas/evidence-manifest.schema.json
+A	schemas/experiment.schema.json
+A	schemas/regression-recommendation.schema.json
+A	schemas/release-approval.schema.json
+A	schemas/release-manifest.schema.json
+A	schemas/report.schema.json
+A	schemas/scope-proposal.schema.json
+A	schemas/session-summary.schema.json
+A	schemas/test-surface.schema.json
+A	tests/contracts/test_complete_contract_bundle.py
+
+## 既有 stash（未应用、未弹出）
+$ git -C "$WT" stash list --format='%gd %H %s'
+stash@{0} ae54aab0eec3e45a17c83f0e44c40f0df5fa9310 On develop: bugmaster-develop-pre-main-sync
+stash@{1} 1dba8eea0c2459fe95a69211814e96bc8953d9d4 On (no branch): preserve separate Q15 policy edits during rebase
+
+## develop 工作树状态（采集时，写入记录前）
+$ git -C "$WT" status --porcelain=v1
+ M README.md
+ M README.zh-CN.md
+ M docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+ M docs/development/2026-11-25_W1_APPROVAL_EXECUTION_BINDING_TDD_ZH.md
+ M docs/development/2026-12-07_V01_COMPLETION_TDD_ZH.md
+ M docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md
+ M docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+ M docs/development/Q15_GITHUB_TASK_BACKLOG.csv
+ M docs/development/Q16_RELEASE_TASK_BACKLOG.csv
+ M docs/development/Q17_GITHUB_IMPORT_BACKLOG.csv
+ M docs/en/03-contracts.md
+ M docs/en/12-scope-surfaces-and-reporting.md
+ M docs/zh-CN/03-contracts.md
+ M docs/zh-CN/12-scope-surfaces-and-reporting.md
+ M schemas/README.md
+ M schemas/README.zh-CN.md
+ M schemas/feature-inventory.schema.json
+ M schemas/release-approval.schema.json
+ M schemas/scope-proposal.schema.json
+ M schemas/session-summary.schema.json
+ M tests/contracts/test_complete_contract_bundle.py
+ M tests/unit/test_script_tools.py
+?? bugmaster_core/risk_routing.py
+?? bugmaster_core/scope_discovery.py
+?? bugmaster_core/target_urls.py
+?? bugmaster_core/web_snapshot_cli.py
+?? scripts/discover_web_snapshot.py
+?? tests/unit/test_scope_discovery_and_routing.py
+?? tests/unit/test_web_snapshot_cli.py
+
+$ git -C "$WT" status --porcelain=v1 | awk '{print substr($0,1,2)}' | sort | uniq -c
+  22  M
+   7 ??
+
+$ git -C "$WT" diff --shortstat
+ 22 files changed, 464 insertions(+), 145 deletions(-)
+
+$ git -C "$WT" diff --cached --name-only | wc -l
+       0
+
+$ git -C "$WT" ls-files --others --exclude-standard
+bugmaster_core/risk_routing.py
+bugmaster_core/scope_discovery.py
+bugmaster_core/target_urls.py
+bugmaster_core/web_snapshot_cli.py
+scripts/discover_web_snapshot.py
+tests/unit/test_scope_discovery_and_routing.py
+tests/unit/test_web_snapshot_cli.py
+
+$ git -C "$WT" status --porcelain=v1 | shasum -a 256
+1e16fea88ce0cb8f59f2325292d699750c1f14b77efd9e2f62f6eea713c7a294  -
+
+$ git -C "$WT" diff --check; echo exit=$?
+exit=0
+
+## 旧主目录工作树状态（采集时）
+$ git -C "$MAIN" status --porcelain=v1
+ M README.md
+ M README.zh-CN.md
+ M docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md
+ M docs/development/CODEX_FULL_IMPLEMENTATION_PROMPT_ZH.md
+ M docs/development/IMPLEMENTATION_PROGRESS_ZH.md
+ M docs/development/IMPLEMENTATION_STATUS_ZH.md
+ M docs/en/12-scope-surfaces-and-reporting.md
+ M docs/zh-CN/12-scope-surfaces-and-reporting.md
+ M skills/discover-web-interaction-defects/SKILL.md
+ M skills/discover-web-interaction-defects/references/methodology.zh-CN.md
+?? docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+?? docs/en/13-browser-exploration-tool.md
+?? docs/zh-CN/13-browser-exploration-tool.md
+
+$ git -C "$MAIN" status --porcelain=v1 | awk '{print substr($0,1,2)}' | sort | uniq -c
+  10  M
+   3 ??
+
+$ git -C "$MAIN" diff --shortstat
+ 10 files changed, 129 insertions(+), 20 deletions(-)
+
+$ git -C "$MAIN" diff --cached --name-only | wc -l
+       0
+
+$ git -C "$MAIN" ls-files --others --exclude-standard
+docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md
+docs/en/13-browser-exploration-tool.md
+docs/zh-CN/13-browser-exploration-tool.md
+
+$ git -C "$MAIN" status --porcelain=v1 | shasum -a 256
+b1f9e537f0b143c04bb5de6b4db220d5a22f1ade9fa72d5544f2e9f8ea8f897f  -
+
+$ git -C "$MAIN" diff --check; echo exit=$?
+exit=0
+
+## 结束

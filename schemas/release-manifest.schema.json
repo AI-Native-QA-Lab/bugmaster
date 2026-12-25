@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugmaster.dev/schemas/release-manifest.schema.json",
+  "title": "BugMaster Release Manifest",
+  "description": "An immutable release candidate. Approval records are detached and sign this exact manifest and artifact set to avoid a digest cycle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "releaseId", "releaseVersion", "sourceCommit", "createdAt", "artifactSetSha256", "artifacts", "build", "approvalRefs"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "releaseId": {"type": "string", "pattern": "^REL-[A-Z0-9][A-Z0-9-]{0,62}(?![\\s\\S])"},
+    "releaseVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?![\\s\\S])"},
+    "sourceCommit": {"type": "string", "pattern": "^[a-f0-9]{40}(?![\\s\\S])"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "artifactSetSha256": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"},
+    "artifacts": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "byteLength"], "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"}, "byteLength": {"type": "integer", "minimum": 0}}}},
+    "build": {"type": "object", "additionalProperties": false, "required": ["builder", "runRef", "reproducible"], "properties": {"builder": {"type": "string", "minLength": 1}, "runRef": {"type": "string", "minLength": 1}, "reproducible": {"type": "boolean"}}},
+    "approvalRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  }
+}

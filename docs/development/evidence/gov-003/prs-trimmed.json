@@ -1,0 +1,598 @@
+[
+ {
+  "number": 1,
+  "title": "fix: use exact coverage totals in CI",
+  "body": "## Summary\n\n**W11 / GATE-U100 · R2.** Coverage CI now reads the Coverage JSON fields that exist and rejects an empty denominator.\n\n```diff\n- compare a missing percentage field\n+ require num_statements > 0 and covered_lines == num_statements\n```\n\n## Evidence\n\n- **Before:** Actions Run [44300382541](https://github.com/naodeng/bugmaster/actions/runs/44300382541) failed with `KeyError: percent_covered_lines`.\n- **After:** regression contract rejects 0/0 and incomplete coverage; Actions Run [44486194925](https://github.com/naodeng/bugmaster/actions/runs/44486194925) passed.\n- Chinese TDD record: [CI coverage assertion](https://github.com/naodeng/bugmaster/blob/codex/fix-coverage-json-key/docs/development/2026-11-18_CI_COVERAGE_ASSERTION_TDD_ZH.md).\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** CI gate\n\nQ15 requires an independent Quality Reviewer before merge.",
+  "state": "MERGED",
+  "mergedAt": "2026-11-19T09:39:51Z",
+  "mergeCommit": {
+   "oid": "2544e042de307c4a6ae2b2765c5aa825c42c8a95"
+  },
+  "headRefOid": "d3d9e3291829343d9a2759b80f72c97b611c1e2b",
+  "headRefName": "codex/fix-coverage-json-key",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/1",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-19T08:16:31Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44486194925/job/135430144331",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-19T08:16:21Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "title": "feat: add versioned session schema",
+  "body": "## Summary\n\n**W1 / W6 · F-RECOVERY · TDD-CON-014 · R2.** Adds the versioned Session document contract for lifecycle state, Scope history, approval and checkpoint references, Journal identity, and action-budget counters.\n\n```text\nSession document\n  identity + lifecycle\n  Scope history\n  approval/checkpoint references\n  Journal ID + action budget\n```\n\nThe schema validates structure only; it does not authenticate approvals or authorize recovery.\n\n## Evidence\n\n- **Before:** Session contract tests failed because `schemas/session.schema.json` was absent.\n- **After:** Actions Run [44486207106](https://github.com/naodeng/bugmaster/actions/runs/44486207106) passed.\n- Chinese TDD record: [Session schema](https://github.com/naodeng/bugmaster/blob/codex/session-schema/docs/development/2026-11-19_SESSION_SCHEMA_TDD_ZH.md).\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** data contract\n\nQ15 requires an independent Quality Reviewer before merge.",
+  "state": "MERGED",
+  "mergedAt": "2026-11-19T09:40:27Z",
+  "mergeCommit": {
+   "oid": "49547b6c0f2f6d58a8e5443af0804de155426f85"
+  },
+  "headRefOid": "be3ebeeeb1ea6e168c3df41ab93bf737eb853c26",
+  "headRefName": "codex/session-schema",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/2",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-19T08:16:52Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44486207106/job/135430184318",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-19T08:16:27Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 3,
+  "title": "feat: persist immutable Session revisions",
+  "body": "## 摘要\n\n**W6-01 · F-RECOVERY · TDD-ACT-004 · R3。** SessionStore 以不可变 revision 保存 Session 状态，使用 session.head 绑定已提交版本与完整历史摘要；读写固定目录描述符并由每个 Session 独立的 POSIX 锁串行化。\n\n## TDD 与修复\n\n- **RED → GREEN → REFACTOR：** 覆盖目录替换与软链接、历史篡改、追加及首次创建中断、锁缺失/竞争、fsync 重试、路径别名、长历史内存占用、损坏 JSON 与临时文件恢复；所有行为保持失败关闭。\n- GitHub Linux 覆盖率先发现额外 revision 防护测试受 scandir 枚举顺序影响。固定测试枚举顺序后仍断言额外 revision 导致恢复拒绝；未更改生产行为或降低覆盖率门槛。\n- **本地验证：** 全单测 156/156、合同 75/75；bugmaster_core 行覆盖 1,045/1,045（100%）、分支覆盖 406/406（100%）；git diff --check PASS。\n- **GitHub Actions：** [Run 44537417048](https://github.com/naodeng/bugmaster/actions/runs/44537417048) 对 head 7ec614afe2e8b463b9e1384501944db75f34b96e 成功；单测、合同、100% 行覆盖、Catalog、Benchmark 结构及品牌步骤全通过。\n- **Release gate：** 整体仍为 No-Go，缺少冻结 Feature Inventory、>60% 真实业务覆盖及核心 Happy/Negative/Edge 执行证据。本 PR 不声称 Release GO。\n- **中文开发记录：** [Session revision store TDD 记录](docs/development/2026-11-19_SESSION_REVISION_STORE_TDD_ZH.md)；[实施状态](docs/development/IMPLEMENTATION_STATUS_ZH.md)；[实施进度](docs/development/IMPLEMENTATION_PROGRESS_ZH.md)。\n\n## 复审\n\n- GitHub CodeX 常规 review 在代码与测试 head 583ee36b549bf4792d19c1a495f2455611e0a50b 未发现重大问题；最终 head 只追加工程状态文档。\n- 独立 CodeX Security Reviewer 与 Engineering Reviewer 分别对同一代码与测试 head 复核，均无待修复发现。\n- PR 当前无未解决的 inline review threads。\n\n## 范围限制\n\n此切片不提供外部签名，不能证明整个存储目录未被整体回滚；Approval 真实性、Session 与 Journal 对账、Windows 行为及 Release 级业务覆盖仍未验证。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-19T13:53:20Z",
+  "mergeCommit": {
+   "oid": "1368b1adc06361b10c6ca1f5448e0a708492e593"
+  },
+  "headRefOid": "7ec614afe2e8b463b9e1384501944db75f34b96e",
+  "headRefName": "codex/session-revision-store",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/3",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-19T13:50:36Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44537417048/job/135606421875",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-19T13:50:15Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 4,
+  "title": "feat: 持久化不可变 Checkpoint",
+  "body": "## 摘要\n\n**W6-01 · F-RECOVERY · TDD-ACT-005 · R3。** CheckpointStore 按 Checkpoint ID 持久化不可变、通过 Schema 校验的结构记录，并与 SessionStore 共用单 Session 锁。本切片不验证被引用 revision、授权、预算或恢复安全。\n\n## RED → GREEN → REFACTOR\n\n- 针对软链接父目录、FIFO 锁/记录、目录替换、缺失锁、超限 JSON 及目录权限变化补充失败用例，并在修复前复现。\n- Checkpoint 记录使用目录描述符相对操作；读取拒绝损坏/非规范数据和不安全权限。Checkpoint 目录改为 `0755` 后，读取失败关闭。\n- 创建输入在 JSON 归一化前检查 4 MiB 上限；读取流在追加前检查累计上限。\n- 新增 `tests/security/` 专项套件，并在 CI 中独立执行；GATE-U100 覆盖率仍只由单元套件计算。\n\n## 本地验证\n\n- 单元：197/197 PASS；`bugmaster_core` 行 1,214/1,214（100%），分支 448/448（100%）。\n- 契约：77/77 PASS；R3 安全测试：1/1 PASS。\n- Catalog、Benchmark manifest 结构、品牌扫描和 `git diff --check`：PASS。\n- Release quality gate：**No-Go**，真实业务覆盖、冻结义务清单及核心 Happy/Negative/Edge 证据未达标。\n- 独立 CodeX Security、Spec 与 Standards 复核完成；发现项均已修复，无待解决本地发现。\n\n## GitHub Actions 与审查\n\n- 代码候选 `685a96724a1f6c6feaeb976deb1233129d7a73ce` 的 [Run 44661819969](https://github.com/naodeng/bugmaster/actions/runs/44661819969) 全部通过。\n- 最终 PR head `2215bc9d907e645fcd3c851671a067f380d1dab6`（仅更新验证记录）对应的 [Run 44662457674](https://github.com/naodeng/bugmaster/actions/runs/44662457674) 全部通过。\n- 两条未解决的 symlink-ancestor 与 FIFO-lock inline review threads 已回复并解决。\n\n## 记录与范围\n\nPR 已切换到 `main`，base `1368b1adc06361b10c6ca1f5448e0a708492e593`。\n中文 TDD 记录：[Checkpoint 持久化](docs/development/2026-11-19_CHECKPOINT_STORE_TDD_ZH.md)。\n范围、进度与剩余限制：[实施进度](docs/development/IMPLEMENTATION_PROGRESS_ZH.md)、[实施状态](docs/development/IMPLEMENTATION_STATUS_ZH.md)。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-20T02:42:10Z",
+  "mergeCommit": {
+   "oid": "6c5d5196786be52efbfedae74745068ea008d59e"
+  },
+  "headRefOid": "2215bc9d907e645fcd3c851671a067f380d1dab6",
+  "headRefName": "codex/checkpoint-store",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/4",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-20T02:40:43Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44662457674/job/136043698827",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-20T02:40:24Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 5,
+  "title": "feat: 验证 Checkpoint Journal 前缀锚点",
+  "body": "## 摘要\n\n**W6-02 · F-RECOVERY · TDD-ACT-006 · R3。** 增加只读 `ActionJournal.matches_prefix(sequence, head_hash)`，完整校验本地 Journal 后再核对 Checkpoint 前缀锚点。\n\n## 复审修复\n\n- 拒绝歧义 JSON、软链接、硬链接、FIFO 与非普通文件；日志或父目录已观察后被删除/替换时失败关闭。\n- 固定整条父目录身份链；锁等待后、读取后及追加 `fsync` 后重新核对当前路径、父目录和日志 inode。\n- 每个实例首次追加前同步完整目录链，同步失败后允许重试；解锁异常也保证关闭文件描述符。\n- 保留 LF JSONL 与 Schema 整数语义，不把本地哈希链解释为事件来源或外部事实证明。\n\n## 验证\n\n- 代码修复提交：`923f76fb876bc10822cb4c6c6135863cbc0f9f04`；中文验证记录提交：`c974a889845657240ea25e6b54e7d19020581d76`。PR 已以当前 `main` 为 base。\n- RED → GREEN：新增文件/目录替换、硬链接和目录同步回归先复现失败，修复后通过。\n- ActionJournal 单测 71/71；全单测 239/239；契约 77/77；R3 安全测试 1/1。\n- `bugmaster_core/` 行覆盖 1,393/1,393、分支 508/508（100%/100%，仅 GATE-U100 初始样例范围）。\n- Catalog、Benchmark manifest 结构、品牌扫描、`git diff --check`：PASS。Release quality gate 仍为 **No-Go**：真实业务覆盖、冻结义务清单及核心 Happy/Negative/Edge 执行证据不足。\n- GitHub Actions：代码提交 [Run 44671017598](https://github.com/naodeng/bugmaster/actions/runs/44671017598) 与当前 PR head [Run 44690535886](https://github.com/naodeng/bugmaster/actions/runs/44690535886) 均通过；单元、契约、安全、覆盖、Catalog、Benchmark 结构和品牌步骤全绿。\n- CodeX 常规 review 在代码提交 `923f76f` 上完成，无重大问题；独立 Security Reviewer 对相同代码无 P1/P2。最终 `c974a88` 仅追加验证记录，代码未变。\n\n详细中文 TDD 与验证记录：[Journal 前缀核验](docs/development/2026-11-19_JOURNAL_PREFIX_MATCH_TDD_ZH.md)。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-20T06:51:23Z",
+  "mergeCommit": {
+   "oid": "59945424f5528645afd7ba725801dfe769f48591"
+  },
+  "headRefOid": "c974a889845657240ea25e6b54e7d19020581d76",
+  "headRefName": "codex/journal-prefix-checkpoint",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/5",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-20T06:49:56Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44690535886/job/136134984957",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-20T06:49:35Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 6,
+  "title": "feat: 校验 Checkpoint 跨存储引用",
+  "body": "## 范围\n\n**W6-02 · F-RECOVERY · TDD-ACT-007 · R3。** 新增 `CheckpointReferenceValidator`，校验已存储 Checkpoint 与 Session revision、Scope history、最新 Session checkpoint 登记及 ActionJournal 前缀之间的本地引用关系。\n\n本切片仅校验本地结构引用，不验证事件来源或外部事实，不做当前授权与预算对账，也不授权或执行恢复；不代表 Safe Resume 或 BLK-03 已完成。\n\n## 复审修复\n\n- Checkpoint 与锚定/最新 Session revision 使用同一共享锁和同一组目录描述符读取，阻止目录替换造成跨快照混读。\n- 按 JSON Schema 整数语义规范化整值浮点 `sessionRevision`。\n- 通过 CheckpointStore 的安全锁入口检查安全打开能力；缺少能力时失败关闭。\n- 独立 CodeX Security Reviewer 对代码提交 `a5af48f18b9fdded9b1515bf007f58cf4386442b` 静态复审未发现 P1/P2；GitHub `@codex security review` 对同一代码 head 返回无重大问题的复审回执。\n- GitHub CodeX code review 对最终 PR head `390338d8a2004d66f91196a7dffc67d6740341fa` 完成，无发现；没有未解决 review threads。\n\n## 验证\n\n- 修复后代码 head Actions [Run 44695141474](https://github.com/naodeng/bugmaster/actions/runs/44695141474) 全部通过。\n- 当前 PR head `390338d8a2004d66f91196a7dffc67d6740341fa` 的 Actions [Run 44697609761](https://github.com/naodeng/bugmaster/actions/runs/44697609761) 全部通过：257 单测、78 契约测试、1 安全测试、覆盖率行门禁、Catalog、Benchmark 结构和品牌检查。\n- 本地 `bugmaster_core` 行覆盖 1,437/1,437、分支覆盖 532/532（100%/100%），仅为 GATE-U100 初始样例范围；Benchmark 只验证结构，50 个场景未执行。\n- Release 门禁仍为 **No-Go**：功能义务清单、>60% 真实业务覆盖及核心 Happy/Negative/Edge 证据不满足。\n\nTDD 记录：[Checkpoint 跨存储引用验证](https://github.com/naodeng/bugmaster/blob/codex/checkpoint-reference-validation/docs/development/2026-11-19_CHECKPOINT_REFERENCE_VALIDATION_TDD_ZH.md)。\n\n## 合并风险\n\n**Door：** two-way  \n**Blast Radius：** recovery state  \nQ15 的独立安全复审已由上述 CodeX reviewer 角色完成；GitHub review submission 列表为空，不代表人工审批或产品 Release 批准。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-20T07:54:33Z",
+  "mergeCommit": {
+   "oid": "c67af41c6aa2e74688bb289fb2ec6d3355fc861e"
+  },
+  "headRefOid": "390338d8a2004d66f91196a7dffc67d6740341fa",
+  "headRefName": "codex/checkpoint-reference-validation",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/6",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-20T07:48:21Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44697609761/job/136158021172",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-20T07:47:56Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 7,
+  "title": "W6-02：绑定 ActionJournal 的稳定身份",
+  "body": "## Summary\n\n**W6-02 · F-RECOVERY · TDD-ACT-008 · R3。** Event Schema 升至 v1.1，每条 Action Journal Event 都绑定 `sessionId` 与必需的稳定 `journalId`。Checkpoint 引用校验在同一 Session 存储快照内比较最新 Session 声明的 Journal ID 与调用方配置的 Journal 对象 ID。\n\nPR #7 已基于 PR #6 merge commit `c67af41c6aa2e74688bb289fb2ec6d3355fc861e` 集成到 `main`。最新证据文档提交为 `35822c77ce0a109e8aa85d71b7973c0627e7473c`，修复后的代码提交为 `62002573e6f319b85a71719a3275e538efafa2f4`。JSONL 仍拒绝重复键，安全路径打开/目录快照/追加前完整验证均保留。Journal 路径仍由调用方选择；本实现不证明 ID 到路径的真实性、事件来源或 Safe Resume。v1.0 日志无迁移支持，重开和追加均拒绝且不改写文件。\n\n## RED\n\n详见[中文 TDD 记录](https://github.com/naodeng/bugmaster/blob/35822c77ce0a109e8aa85d71b7973c0627e7473c/docs/development/2026-11-19_JOURNAL_ID_BINDING_TDD_ZH.md)。环境为 macOS/POSIX、Python 3.12。原 PR #7 实现 SHA `81144137601b2a93a1e26293a25930bbe5b90bf1` 上，重复 `journalId`、软链接权限修改、跨目录快照、非法 UTF-8 Session ID 和 v1.0 追加回归均按预期失败；Schema 身份版本断言在 PR #6 merge SHA `c67af41c6aa2e74688bb289fb2ec6d3355fc861e` 上发现 Event 仍是 v1.0。TDD 记录含逐项测试 ID、可复现命令和失败输出。\n\n## GREEN\n\n修复保留 PR #5/6 的重复 JSON 键拒绝、无链接文件打开、锁后文件/目录身份复核、先完整校验后修改权限，以及 Checkpoint/Session 单快照读取。Event v1.1 现要求非空 Journal ID；构造阶段验证 Session/Journal 身份可 UTF-8 编码；显式 ID 只读，Unicode ID 写入后可重开；v1.0 重开与追加测试都断言文件内容/权限不变。\n\n## REFACTOR\n\n修正 Session 与 Journal 的身份检查顺序，并统一使用 PR #6 的目录描述符快照。没有把调用方选择的路径表述为已验证的身份映射；中英文契约及中文状态文档说明身份绑定与可信恢复的边界。\n\n## VERIFY\n\n- 单元：268/268 PASS；ActionJournal 定向：80/80；Checkpoint 引用：20/20。\n- 契约：79/79 PASS；Event Schema：3/3；Checkpoint Schema：11/11。\n- R3 安全测试：1/1 PASS。\n- `bugmaster_core` 行覆盖 1457/1457（100%），分支覆盖 540/540（100%）；只是 GATE-U100 初始样例范围，不代表全项目生产代码覆盖。\n- Catalog、Benchmark 清单结构、品牌扫描和差异空白检查 PASS；Benchmark 场景未执行。\n- Release 门禁 **No-Go**：业务清单未冻结、真实业务覆盖不足 60%、核心 Happy/Negative/Edge 执行证据缺失。\n- 代码提交 `6200257` 的 [Actions Run 44748455778](https://github.com/naodeng/bugmaster/actions/runs/44748455778) 全步骤通过。此前 `b1c2492` 的 Run `44747906615` 因 blob 组装时测试文件被截断而未能导入测试，已由 `6200257` 修复并复验。\n- 本地 CodeX Standards、Spec、Security 独立角色复审均通过；独立 Security Reviewer 对代码候选未发现 P1/P2。GitHub Code Review 已对最终 PR head `35822c7` 完成复审且未报告重大问题；另已发起 GitHub `@codex security review`，连接器未返回独立 Security 状态。模型审查不等同人工发布签署。\n\n## 合并风险\n\n**变更方向：** 单向（v1.0 日志拒绝，无迁移）\n\n**影响范围：** 本地 Journal 格式及 Session/Journal 身份校验\n\n本 PR 不宣称完整恢复、安全发布、真实 API/Browser 或 50 个 Benchmark 已验证。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-20T14:05:30Z",
+  "mergeCommit": {
+   "oid": "c7fcfca24856eeb981389785d09bb4b84ca4bce4"
+  },
+  "headRefOid": "35822c77ce0a109e8aa85d71b7973c0627e7473c",
+  "headRefName": "codex/journal-id-binding",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/7",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-20T13:58:53Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44749044396/job/136331815238",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-20T13:58:33Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 8,
+  "title": "W6-03：按稳定身份解析 ActionJournal 路径",
+  "body": "## 摘要\n\n**W6-03 · F-RECOVERY · TDD-ACT-009 · R3。** 将 ActionJournal 按 Session/Journal 稳定身份解析，并修复持久发布恢复；本次补齐 public `open()` 的 Session–Journal 身份绑定，并在 PR #8 自身关闭自述字段 gate。\n\n- `initialize()` 与 `open()` 都在 Session 锁定快照内核对持久化 `journalId`；不匹配即失败关闭。\n- 固定可信 root fd 后打开 Journal；只读 `open()` 不创建 Session 存储路径。\n- 没有可信 Scope/Approval、Evidence 或 reconciliation verifier 时，dispatch、confirmed Finding 和 replay 均失败关闭。\n- 不同 Journal ID 的初始化与公开打开均有真实临时文件系统负例。\n\n## TDD 与验证\n\n中文开发记录：[Journal path resolution 与恢复修复记录](https://github.com/naodeng/bugmaster/blob/codex/journal-path-resolution/docs/development/2026-11-19_JOURNAL_PATH_RESOLUTION_TDD_ZH.md)。\n\n- 原 Session–Journal 修复：代码 `77d3a9c`，记录 `21ed1b9`。\n- 本次 review remediation：代码/测试 `ea526e6`；完整中文证据记录 head `907f03e`。\n- RED：公开 `open()` mismatch 1 项失败；自述 dispatch/Finding/replay gate 单测 3 项、契约 3 项按预期失败。\n- macOS Darwin / Python 3.12.16：单元 412/412、契约 81/81、安全 1/1 PASS；生产语句 2,154/2,154、分支 766/766，分别统计且均 100%。\n- 原生 macOS ACL、Catalog、Benchmark manifest 结构、品牌扫描及 `git diff --check` PASS；50 个 Benchmark 场景未执行。\n- [Actions Run 44988617777](https://github.com/naodeng/bugmaster/actions/runs/44988617777) 在 head `907f03e` 上成功。\n\n## 发布与审批\n\nRelease 仍为 **NO-GO**：Feature Inventory 未冻结、真实业务覆盖未超过 60%，核心 Happy/Negative/Edge 和 50 个 Benchmark 执行证据缺失。\n\n独立真人报告中的 F-1/F-2 已修复。报告当前结论是 REQUEST CHANGES，GitHub 尚无修复后正式 Q15 APPROVE；不将报告或 CI 记为签署。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-22T07:38:35Z",
+  "mergeCommit": {
+   "oid": "fee142d300019c8f931588e81d227c73ea810a42"
+  },
+  "headRefOid": "907f03ef017ac438f2f0dd82732789ce59257cbe",
+  "headRefName": "codex/journal-path-resolution",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/8",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-22T05:15:52Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44988617777/job/137104561248",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-22T05:15:32Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 9,
+  "title": "W6-04：阻断未经可信核验的 Action 重放",
+  "body": "## 摘要\n\n**W6-04 · F-RECOVERY · TDD-ACT-010 · R3。** 未接入可信 Scope/Approval、Evidence 与 reconciliation verifier 前，dispatch、confirmed Finding 和 replay 均失败关闭；调用方自报字段不能授权副作用。\n\n- `can_dispatch()`、`can_replay()` 恒拒绝，`eligible_confirmed()` 在可信 Evidence verifier 不可用时恒带阻断原因。\n- 当前 PR #9 基线已自动跟随 PR #8 head `907f03ef017ac438f2f0dd82732789ce59257cbe`，继承公开 `ActionJournalStore.open()` 的 Session `journalId` 绑定和 PR #8 自身 fail-closed gate。\n- 合同负例覆盖 R0/R1 自述 scope、全自述 evidence、全自述 reconciliation/authorization。\n\n## RED → GREEN → VERIFY\n\n中文开发记录：[Replay gate fail-closed TDD](https://github.com/naodeng/bugmaster/blob/codex/replay-gate-fail-closed/docs/development/2026-11-19_REPLAY_GATE_FAIL_CLOSED_TDD_ZH.md)。\n\n- PR #9 当前 head：`be7884511d034d85358f6c3d4599796b37b8a092`；接入 PR #8 新基线的 merge commit：`4dac5546ce2533442ce8c8afb24b4084e4e3dc38`。\n- macOS Darwin / Python 3.12.16：单元 412/412、契约 82/82、安全 1/1 PASS；生产语句 2,154/2,154、分支 766/766，均 100%。\n- 原生 macOS ACL 用例、Catalog、Benchmark manifest 结构、品牌扫描及 `git diff --check` PASS；Benchmark 场景未执行。\n- [Actions Run 44988819859](https://github.com/naodeng/bugmaster/actions/runs/44988819859) 在 head `be78845` 上成功。\n\n## 发布与审批\n\nRelease 仍为 **NO-GO**：Feature Inventory、超过 60% 的真实业务覆盖、核心 Happy/Negative/Edge 和 50 个 Benchmark 执行证据未齐备。\n\n独立真人报告指出的 F-1/F-2 已由 PR #8 修复，PR #9 的 V-1 自身增量保持 fail-closed。报告当前是 REQUEST CHANGES；修复后正式 Q15 APPROVE 尚未记录。V-2 至 V-6 仍作为未证实的平台证据/威胁模型事项，不声称已全部解决。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-22T07:51:29Z",
+  "mergeCommit": {
+   "oid": "1498b04ed13a914cf58a6482ff4c2a23b3ff81de"
+  },
+  "headRefOid": "be7884511d034d85358f6c3d4599796b37b8a092",
+  "headRefName": "codex/replay-gate-fail-closed",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/9",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-22T05:18:46Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44988819859/job/137105180594",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-22T05:18:20Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 10,
+  "title": "W6-05：枚举待对账 Action 并验证本地存储崩溃恢复",
+  "body": "## 目标与范围\n\n- Workstream：W6 安全恢复；义务：`F-RECOVERY` / `TDD-ACT-011`（W6-05），风险等级 R3。\n- 在 PR #9 当前 head `be7884511d034d85358f6c3d4599796b37b8a092` 上提供只读的待对账 Action 枚举与进程崩溃验证。\n- 继承 PR #8 的 Session–Journal 绑定和 fail-closed gates；枚举不核验外部事实、不授权恢复、不允许重放未知副作用。\n\n## TDD 与验证\n\n中文开发记录：[Action reconciliation enumeration TDD](https://github.com/naodeng/bugmaster/blob/codex/recovery-observation/docs/development/2026-11-19_ACTION_RECONCILIATION_ENUMERATION_TDD_ZH.md)。\n\n- 最新整合提交：`0ab902673f1e4734b1509db2bfafa1a5960d0777`；复核覆盖提交：`4aaafd4eb32cfeb09de73133a10f5aeba811e667`；证据文档 head：`6af9c7ef18050c8b7155efe91418f3c188fdd8d2`。\n- 补测 store-backed Journal 在 dispatched fsync 后进程退出、零字节 Journal 枚举，以及失败 R0/R1 Action 的枚举差异；新增 store-backed 子进程场景通过公开 `ActionJournalStore.open()` 恢复。\n- macOS Darwin / Python 3.12.16：崩溃恢复定向 15/15、全单元 437/437、契约 82/82、安全 1/1 PASS；生产语句 2,159/2,159、分支 768/768，均 100%。\n- 原生 macOS ACL、Catalog、Benchmark manifest 结构、品牌扫描及 `git diff --check` PASS；50 个 Benchmark 场景未执行。\n- [Actions Run 44989084262](https://github.com/naodeng/bugmaster/actions/runs/44989084262) 在 head `6af9c7e` 上成功。\n\n## 发布与审批\n\nRelease Gate 仍为 **NO-GO**：Feature Inventory 未冻结、真实业务覆盖未超过 60%，核心 Happy/Negative/Edge 和 50 个 Benchmark 执行证据缺失。\n\n空 Journal 测试只记录当前空历史语义；同 UID 截断仍属于已声明威胁模型，没有声称其被检测或防护。独立真人报告当前为 REQUEST CHANGES，修复后正式 Q15 APPROVE 尚未记录。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-22T07:51:42Z",
+  "mergeCommit": {
+   "oid": "1f974bcf414e114e03d231f0d66ae6ee1443a302"
+  },
+  "headRefOid": "6af9c7ef18050c8b7155efe91418f3c188fdd8d2",
+  "headRefName": "codex/recovery-observation",
+  "baseRefName": "codex/replay-gate-fail-closed",
+  "url": "https://github.com/naodeng/bugmaster/pull/10",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-22T05:22:45Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/44989084262/job/137105981414",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-22T05:21:55Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 11,
+  "title": "W6-05：枚举待对账 Action 并验证本地崩溃恢复",
+  "body": "## 范围\n\n**W6 安全恢复 · F-RECOVERY · TDD-ACT-011 · R3。**\n\n- 增加只读 `ActionJournal.actions_needing_reconciliation()`，返回本地 Journal 中仍需对账的 Action ID。\n- 加入 Journal、SessionStore、CheckpointStore 的应用进程崩溃注入覆盖。\n- 不核验外部事实、不认证对账声明、不授权恢复或重放。\n\n开发记录：[Action reconciliation enumeration TDD](https://github.com/naodeng/bugmaster/blob/fd6de30728d341dc6a42970b64ed6153b80b367a/docs/development/2026-11-19_ACTION_RECONCILIATION_ENUMERATION_TDD_ZH.md)。\n\n## Q15 扫描（head `fd6de30728d341dc6a42970b64ed6153b80b367a`）\n\n- Codex 代码扫描（Spec / Standards 角色）：没有剩余可执行发现；store-backed 崩溃夹具已使用版本化 Session Schema 和有效 Session 数据。\n- Codex 安全扫描：没有新增发现。待对账枚举只返回本地诊断状态；dispatch 仍在锁下复核，replay 和 Confirmed Finding 门禁仍 fail-closed。\n- 残余边界：同 UID 截断/替换仍可能抹去本地 Journal 历史；进程退出注入不代表断电或文件系统故障验证。\n- GitHub Actions [Run 45006695401](https://github.com/naodeng/bugmaster/actions/runs/45006695401)：单元、契约、安全、行覆盖门禁、Catalog、Benchmark manifest 与品牌步骤全部通过。\n- 本地 store-backed 崩溃定向测试：1/1 PASS；所有测试与扫描对应上述准确 head。\n\n## Q15 / Q16\n\n项目所有者于 2026-11-22 将 Q15 修订为 D：每个 PR 做 Codex 代码扫描，R2/R3 另做安全扫描；所有者查看结果后手动合并，不要求独立真人 Q15 签署。Q16 的公开发布双人授权不变。Release Gate 仍为 No-Go：业务覆盖、真实 Benchmark、双宿主和核心场景证据未完成。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-22T09:18:10Z",
+  "mergeCommit": {
+   "oid": "f97ca8fb002f17e51986b91269a3df0556cd63a6"
+  },
+  "headRefOid": "fd6de30728d341dc6a42970b64ed6153b80b367a",
+  "headRefName": "codex/recovery-observation",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/11",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-22T09:16:40Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45006695401/job/137159759583",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-22T09:16:01Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 12,
+  "title": "superseded: fail closed on unverified candidate rejection",
+  "body": "## 关闭说明\n\n此 PR 的 `develop` head 包含未合入 `main` 的 PR #10 历史，因此不直接合并。全部目标文件差异已从最新 `main` 重建到干净分支 `codex/bugmaster-final-clean`；同时修复了本 PR 的两条 CodeX review findings（候选自有证据冲突识别、counter-evidence review-event 引用验证），以及最终 Spec 扫描发现的评分 enum 类型和 review 记录形状校验问题。\n\n替代 PR 会在准确 head 的 Actions、Standards、Spec 和 Security 检查通过后合并。",
+  "state": "CLOSED",
+  "mergedAt": null,
+  "mergeCommit": null,
+  "headRefOid": "513c107d4d51aa8b8359261ab340d4f1c3383c00",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/12",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-22T10:56:17Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45014768396/job/137184612536",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-22T10:55:31Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 13,
+  "title": "feat: add candidate assessment and Q15 governance",
+  "body": "## 摘要\n\n- 增加本地 Candidate Assessment Schema、暂定筛选、Review Event 和质量评分；可信 Host verifier 集成前不输出自动 `rejected`。\n- Confirmed Gate 拒绝任何 Candidate Assessment，所有候选结论仍是暂定结果。\n- 按所有者决策更新 Q15：每个 PR 做 Codex 代码扫描，R2/R3 额外做安全扫描；所有者查看后手动合并，不要求独立真人 Q15 签署。Q16 公开发布仍需两名不同人员。\n- 修复原 PR 评论与最终 Spec 复扫发现：证据冲突/绑定、显式 null 证据引用、非字符串 decision、无效 Review Event header，以及重复 Candidate 的顶层与嵌套 Oracle 不一致。\n- 从 `main@f97ca8fb002f17e51986b91269a3df0556cd63a6` 重建干净分支，未带入 PR #10 的未合并历史。\n\n**Workstream / Feature：** W3 / W7 / W9 / W11；`F-FINDING`、`F-DEDUP`、`F-BENCHMARK`。  \n**最终 PR head：** `d6602dd77f24cc2f5ac8a2a59bde6d889e0e5e65`。\n\n## RED → GREEN → REFACTOR → VERIFY\n\n- **RED / GREEN：** [TDD 记录](https://github.com/naodeng/bugmaster/blob/d6602dd77f24cc2f5ac8a2a59bde6d889e0e5e65/docs/development/2026-11-22_CANDIDATE_ASSESSMENT_TDD_ZH.md)列出代码修复的定向 RED/GREEN、命令、提交和本地验证，并明确早期未保留的 RED 日志属于历史摘要。远端 Actions / CodeX 扫描按已验证提交快照记录；本 PR 描述绑定当前最新 head。\n- **GREEN：** Python 3.12.16；单元 488/488、契约 96/96、安全测试 1/1 PASS。\n- **覆盖率：** 受维护范围行覆盖 2384/2384，分支覆盖 880/880。\n- **其他本地检查：** Catalog、Benchmark Manifest 结构、Branding、`git diff --check` PASS。正式 Benchmark 场景未执行。\n- **GitHub Actions：** [Run #113](https://github.com/naodeng/bugmaster/actions/runs/45019266106) 对准确 head `d6602dd` 全部通过。\n\n## CodeX 扫描\n\n- **Spec / 代码复扫：** PASS；准确 head `d6602dd`，此前发现均已修复，无新阻断项。\n- **Security Reviewer：** PASS；准确 head `d6602dd`，无已确认漏洞。\n- 已修复的显式 null evidence inline comment 已在 GitHub 标记 resolved。\n\n## 范围与发布状态\n\nCandidate Assessment 不替代 Host Evidence Gate，任何候选结果不能通过 Confirmed Gate。业务功能覆盖、50 个真实 Benchmark、双宿主集成与 Q16 发布授权仍未完成；Release 保持 No-Go。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-22T11:52:59Z",
+  "mergeCommit": {
+   "oid": "5c640a21cb97b20229bce85ee33f4c4f4f0af836"
+  },
+  "headRefOid": "d6602dd77f24cc2f5ac8a2a59bde6d889e0e5e65",
+  "headRefName": "codex/bugmaster-final-clean",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/13",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-22T11:51:05Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45019266106/job/137198317604",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-22T11:50:22Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 14,
+  "title": "feat: W7 Oracle（预期行为判定依据）与 Evidence（证据）本地绑定校验",
+  "body": "## 目的\n按 W7 推进 fail-closed（失败时保持阻断）的来源证明数据层：在本地校验 Oracle（预期行为判定依据）与 Evidence（证据）的结构、摘要和精确绑定关系；不启用缺陷确认门禁。\n\n## 变更\n- 新增 Oracle（预期行为判定依据）和 Evidence（证据）的 JSON Schema（JSON 数据结构规则）及 Python 交叉校验。\n- 为本地 Action Journal（动作日志）增加只读结果引用校验；哈希链只证明本地记录完整性，不证明来源真实性。\n- 校验结果固定标记为来源真实性未验证、缺陷门禁阻断；不增加来源认证、浏览器/API（应用程序接口）执行、持久化或自动拒绝逻辑。\n- 更新中英文契约、Schema（数据结构规则）说明及开发进度；中文专业英文术语均补充中文解释。\n\n## 验证与审查记录\n- [W7 TDD（测试驱动开发）与代码/安全审查记录](https://github.com/naodeng/bugmaster/blob/codex/w7-evidence-oracle-provenance/docs/development/2026-11-23_W7_ORACLE_EVIDENCE_PROVENANCE_TDD_ZH.md)；[工程实施进度矩阵](https://github.com/naodeng/bugmaster/blob/codex/w7-evidence-oracle-provenance/docs/development/IMPLEMENTATION_PROGRESS_ZH.md)。\n- 单元测试：523/523 PASS（通过）；契约测试：105/105 PASS（通过）；安全测试：1/1 PASS（通过）。\n- 语句覆盖率：2535/2535（100%）；分支覆盖率：930/930（100%）。\n- [GitHub Actions（自动化检查）运行 #116](https://github.com/naodeng/bugmaster/actions/runs/45107658770) 全部通过，包含单元、契约、安全测试、覆盖率、目录、基准清单结构及品牌校验。\n- Codex code review（代码审查）：未发现可操作缺陷；Codex security review（安全审查）：静态审查未发现遗留绕过问题。\n- 远端分支基于 PR #13 合并提交，含 2 个提交、15 个变更文件，未落后于 main；远端文件树与本地工作树内容一致。\n\n## 边界与后续\n- 本次不宣称独立真人安全审查、真实 API/浏览器测试、已执行 50 个基准案例或可发布。\n- 发布质量门禁仍为 No-Go（未满足发布条件）：功能清单与核心功能执行证据仍未满足项目阈值。\n- 需要来源认证、动作授权或缺陷确认的后续实现，应先与项目所有者讨论其独立真人安全审查要求。\n- 按项目约定，本 PR 等项目所有者确认后手动合并；不自动合并。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-23T03:53:55Z",
+  "mergeCommit": {
+   "oid": "e594946ca4d823c044897c000c1975a7301631c7"
+  },
+  "headRefOid": "6556c0164a28d595ab83ddf4d0ea8773ea2b1548",
+  "headRefName": "codex/w7-evidence-oracle-provenance",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/14",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-23T03:44:28Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45107658770/job/137472527171",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-23T03:43:36Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 15,
+  "title": "feat: persist Candidate/Finding metadata under W7",
+  "body": "## 范围\n\n- 工作流：W1（数据契约）/ W7（缺陷记录）；Feature/Obligation（功能/义务）ID：`F-FINDING`。\n- 增加 Candidate（候选记录）与 Finding（缺陷记录）的结构契约和私有本地元数据持久化。\n- 只保存元数据与证据引用；不存原始 Evidence Blob（证据原件字节），不认证证据来源或审核人身份，不接入 Confirmed Gate（缺陷确认门禁），不实现报告或可信适配器。\n- 基于 PR #14 合并提交 `e594946ca4d823c044897c000c1975a7301631c7`；当前功能分支相对 `main` 领先 8 个提交、落后 0 个提交。\n\n## RED（先失败）\n\n五个仅含测试的预实现提交：`c3587362442c1724edf0a8c8f60bbadc2f6569a6`、`c2feb86dd03168b918f3cda342706fdfd5f6df18`、`492d0c62c45cd4b55a235264db6d0c0d2551affd`、`aea86607a7f3662912efa76bc15d377197ad40b4`、`d2d3ecd2bf119ffc79fbe9d272c4634c070a9d19`。旧代码基线回放在 Candidate/Finding Schema（数据结构规则）缺失、元数据存储模块缺失、非规范 ID 与尾换行被接受等行为上复现失败。测试数、失败输出摘录及回放限制见[中文 RED 证据说明](https://github.com/naodeng/bugmaster/blob/codex/w7-finding-metadata-store/docs/development/evidence/w7-candidate-finding-red/%E8%AF%81%E6%8D%AE%E8%AF%B4%E6%98%8E.md)。\n\n## GREEN（通过）\n\n实现提交：[`1a86eeabffad401df3f5e1f484c856e548a10360`](https://github.com/naodeng/bugmaster/commit/1a86eeabffad401df3f5e1f484c856e548a10360)。存储通过私有目录、POSIX（类 Unix 操作系统接口）文件锁、不可变修订、摘要链和预期版本检查管理 Candidate/Finding 元数据，并拒绝越权状态。数据模型、限制和安全边界见[中文 TDD 开发记录](https://github.com/naodeng/bugmaster/blob/codex/w7-finding-metadata-store/docs/development/2026-11-23_W7_CANDIDATE_FINDING_METADATA_TDD_ZH.md)。\n\n## REFACTOR（整理）\n\n统一规范 ID 校验、跨版本审核事件与证据绑定、重复目标约束；同步更新中英文契约、Schema（数据结构规则）说明及测试指南。\n\n## VERIFY（验证）\n\n- 单元测试：PASS（通过，615/615）。\n- 契约测试：PASS（通过，129/129）。\n- 安全测试：PASS（通过，1/1）。\n- 生产代码行/分支覆盖率：PASS（通过，100% / 100%；3057/3057 语句、1096/1096 分支）。\n- 品牌与目录检查：PASS；Benchmark（基准评测）清单结构检查 PASS，50 个场景未执行。\n- Codex Q15（逐 PR 代码扫描）：PASS（通过），Codex CLI 0.171.0 未发现可执行缺陷。Codex 聚焦安全审查：PASS（通过），未发现新阻断项。\n- Release（正式发布）质量门禁：NO-GO（暂不发布，预期）；真实业务覆盖、真实基准执行、双宿主验证与发布授权仍未完成。\n- GitHub Actions（自动化检查）运行 #118 与最新 PR head 的运行 #119 均已通过；[运行 #119](https://github.com/naodeng/bugmaster/actions/runs/45181079650)。\n\n## 安全边界与项目所有者确认\n\n摘要链不防止拥有整个存储根目录权限的本地用户重算摘要或回滚；Windows 未验证；扩展 ACL（访问控制列表）的直接检查限于 macOS。自由文本仍可放入原始或 Base64（文本编码格式）证据内容，调用方须避免这样做。来源/审核人认证、R2/R3 动作授权和 Confirmed Gate 集成未包含在本 PR；若后续开发触及这些边界，应先单独讨论所需真人安全审查范围。\n\nCodex 已完成代码与安全审查；项目所有者请最终确认并手动合并。本 PR 不会自动合并。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-24T01:50:05Z",
+  "mergeCommit": {
+   "oid": "d578c61e9ed6b28bad236b2f5c33524df98805bb"
+  },
+  "headRefOid": "5d327d5427ff69fe6d2618318d31af564d3cde10",
+  "headRefName": "codex/w7-finding-metadata-store",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/15",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-23T13:10:08Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45181079650/job/137714738354",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-23T13:09:18Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 16,
+  "title": "feat: 校验 Scope、Action 与 Approval 契约绑定",
+  "body": "## Summary\n\nW1-02 / F-AUTH，R2 契约校验范围：\n\n```text\nScope + Action + Approval\n  -> JSON Schema / 日期时间格式校验\n  -> 跨记录引用与字段绑定\n  -> { bindingConsistent, reasonCodes }\n```\n\n- 新增 `validate_contract_bindings()`，只报告记录一致性，不验证来源真实性、不授权、不派发。\n- 修正 Action/Approval 方法名契约；拒绝方法名和 SHA-256 摘要中的 CR、LF、U+2028、U+2029；严格校验 Action.createdAt 与 Approval 时间字段。\n- `can_dispatch()` 保持对所有风险等级拒绝。\n- 设计与开发记录：[W1-02 设计](docs/superpowers/specs/2026-11-24-w1-approval-execution-contracts-design.md)、[TDD 记录](docs/development/2026-11-25_W1_APPROVAL_EXECUTION_BINDING_TDD_ZH.md)。\n\n## Evidence\n\n- **RED：** 新增测试先复现 Action/Approval 方法 token 不一致；Schema 对 digest 末尾 LF 放行；日期时间 Schema 校验器接受尾随 LF、严格解析器拒绝的差异。\n- **GREEN / VERIFY：** 单元测试 639/639；契约测试 134/134；安全测试 1/1；`bugmaster_core` 与 `scripts` 行覆盖 3159/3159、分支覆盖 1152/1152（均 100%）。\n- 品牌检查、Catalog/Registry 检查及 Benchmark 清单结构检查通过；Benchmark 场景未执行。\n- 发布门禁：**NO-GO（预期）**，功能清单未冻结、真实功能覆盖未超过 60%，核心功能缺少 Happy/Negative/Edge 执行证据；此 PR 不代表产品可发布。\n- Q15 Codex 代码复核：无可执行缺陷。只读 Codex 安全复核：无代码安全发现；复核发现的文档计数歧义已更正。复核针对基线 `4e82d7f` 上的最终实现差异，包含于实现提交 `069b1a7d30cf8cc461dbeee988758c5b1991ed1f`。当前 PR head `705a694c6bb56ffae90e050dc2047bc459001595` 是后续仅更新进度/TDD 交接状态的文档提交，不含代码变更。\n- 安全复核是 AI 源码复核，不是独立真人审查。此切片不接入可信授权或派发；若未来网关需要独立真人安全复核，将先单独讨论。\n- 项目所有者审阅后手动合并；不启用自动合并。Q16 不适用（非公开 Release）。\n\n## Merge Danger\n\n**Door:** Two-way\n\n可通过回滚恢复此前 Schema 与校验行为。\n\n**Blast Radius:** Contract validation（契约校验）\n",
+  "state": "MERGED",
+  "mergedAt": "2026-11-25T06:09:24Z",
+  "mergeCommit": {
+   "oid": "718bc673db47f6a1008fdb37e8a793c69f0ab65f"
+  },
+  "headRefOid": "705a694c6bb56ffae90e050dc2047bc459001595",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/16",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-25T04:27:54Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45546851322/job/138978425312",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-25T04:27:04Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 17,
+  "title": "docs: 完善浏览器探索工具与真人审核边界调研",
+  "body": "## Summary\n\n`docs/development/`\n```text\n2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md  # 真人审核边界、浏览器工具对比与隔离试验方案\nIMPLEMENTATION_PROGRESS_ZH.md                               # 同步 W10-02 文档调研状态和后续依赖\n```\n\n完善 Q15/Q16 与独立真人审查边界，补充浏览器候选工具能力、证据采集、隔离和停止条件。Browser Use 说明固定到审查日官方源码提交，并区分 `--mcp` 与 `--cli-mcp`、登录凭据和任意脚本的信任边界；未接入或运行任何浏览器工具。\n\n## Evidence\n\n- **Codex 代码审查：PASS** — 对准确提交 `27831e5` 完成独立 Spec 与 Standards 双轴审查，无剩余发现。\n- **Codex 安全审查：PASS（文档范围）** — 本 PR 只改文档，不改代码或配置；核对了脚本执行、登录密钥、域名规则与 Q15/Q16 边界。结论是聚焦审查结果，不是完整安全审计或独立真人签署。\n- **文档检查：PASS** — `git diff --check 718bc67..27831e5`；两份文档的本地 Markdown 链接均存在。\n- **运行验证：NOT_RUN** — 仅文档变更；未安装或运行第三方浏览器工具，也未执行双宿主或浏览器用例。\n\n## Merge Danger\n\n**Door:** Two-way\n\n可通过回退文档提交恢复。只影响开发调研与进度说明。\n\n**Blast Radius:** Low\n\n请项目所有者审阅后手动合并；不自动合并。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-25T07:32:29Z",
+  "mergeCommit": {
+   "oid": "78d774654a3f8cf3075424016da674984107a17b"
+  },
+  "headRefOid": "27831e51b796a42379a47d3ec1b99efef42cb216",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/17",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-25T07:28:23Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45568311953/job/139048470922",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-25T07:27:46Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 18,
+  "title": "docs: 更新 W5 宿主审批边界与进度",
+  "body": "## Summary\n\n`docs/development/`\n├── `2026-11-25_W5_CODEX_HOST_APPROVAL_BOUNDARY_RESEARCH_ZH.md` — 记录 Codex 宿主审批的信任边界、普通第三方插件限制及未验证项\n└── `IMPLEMENTATION_PROGRESS_ZH.md` — 同步 PR #17 合并状态，并记录 W5-01 保持全风险拒绝\n\n不改变派发实现：`can_dispatch()` 仍对所有风险等级拒绝。当前官方源码显示，`userVerification` 路由受宿主自有 Apps 服务来源限制；当前安装的 Desktop 协议和界面仍未实测。\n\n## Evidence\n\n- **Before:** 进度文档仍把“打开 PR #17”列为下一步。\n- **After:** PR #17 已合并，远端 `main` 和 `develop` 同步于 `78d7746`；当前提交仅领先 `main` 一个提交，未落后。\n- **Codex 代码审查：PASS（文档范围）** — 两个文档文件；未修改源码、配置或运行逻辑。\n- **Codex 安全审查：PASS（文档范围）** — 保持 fail-closed（失败时阻断），未把普通 MCP 审批或设备签名描述为 BugMaster 授权；Desktop 实际版本明确标记为未验证。\n- **文档差异检查：PASS** — `git diff --cached --check`。\n- **代码测试：NOT_RUN（未运行）** — 仅文档变更。\n- 未声称完成独立真人安全审查或 Q16 双人发布授权。\n\n## Merge Danger\n\n**Door:** Two-way\n\n文档更新可通过回退提交恢复，不改变运行时行为。\n\n**Blast Radius:** Low\n\n请项目所有者审阅后手动合并；不自动合并。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-25T08:49:30Z",
+  "mergeCommit": {
+   "oid": "9d83f5a7d69d1ddbfa996b441f616b19df6ffb2c"
+  },
+  "headRefOid": "36c85a9f1a0d0fb19fcbcf8ed7c9244cb6c0865f",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/18",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-25T08:44:23Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45578775232/job/139083234221",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-25T08:43:25Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 19,
+  "title": "docs: 同步 W5 边界与当前实施状态",
+  "body": "## Summary\n\n`docs/development/`\n├── `BUGMASTER_IMPLEMENTATION_PLAN_ZH.md` — 加入 W5 授权来源前提、停止条件和真人审查讨论边界\n├── `IMPLEMENTATION_PROGRESS_ZH.md` — 更新 PR #18 合并基线与实现快照\n├── `BUGMASTER_FINAL_MASTER_SPEC_ZH.md` — 对齐 Schema、门禁、持久化和质量状态\n├── `DEVELOPMENT_PLAYBOOK_ZH.md` — 修正实施计划入口并补充中文术语\n└── `2026-11-25_POST_PR18_PLAN_ALIGNMENT_REVIEW_ZH.md` — 记录当前目标与实现差距\n\n## Evidence\n\n- **Before:** 进度矩阵仍以 PR #17 / `78d7746` 为最新状态；实施计划没有记下 W5 宿主授权来源的阻断条件；开发手册链接到不存在的 `BACKLOG_ZH.md`。\n- **After:** 文档统一到 PR #18 合并提交 `9d83f5a`；明确 `can_dispatch()` 仍拒绝所有风险，W5-01 未解决前暂停依赖它的 W5-02/W6-01。\n- **Codex 自动代码审查：PASS（通过）** — 对提交 `4a6ae72` 完成，无发现或未解决意见。\n- **Codex 安全边界审查：PASS（通过，文档范围）** — 本地完整性和字段一致性未被描述为来源真实性或授权；没有独立真人审查签署声明。GitHub 自动审查未触发单独的安全扫描；本 PR 不改变 R2/R3 运行时行为。\n- **GitHub Actions：PASS（通过）** — `unit-and-contract` 工作流的单元、契约、安全、覆盖率、目录、基准结构和品牌检查均通过。\n- **本地代码测试：NOT_RUN（未运行）** — 本地仅执行文档空白和相对链接检查；上述代码测试由 PR 的 GitHub Actions 自动运行。\n- **文档检查：PASS（通过）** — `git diff --check` 与五份文档的相对链接检查通过。\n- **独立真人安全审查：NOT_RUN（未进行）** — 本 PR 仅更新文档，没有要求独立真人签署；如后续具体变更确实需要该审查，将单独与项目所有者讨论。\n\n## Merge Danger\n\n**Door:** Two-way\n\n文档变更可通过回退提交恢复，不改变运行时行为。\n\n**Blast Radius:** Low\n\n请项目所有者审阅后手动合并；不自动合并。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-25T09:48:12Z",
+  "mergeCommit": {
+   "oid": "132fbcf10b301e920031366b722776f218273194"
+  },
+  "headRefOid": "4a6ae729dc5463135df06f8df269d0f10f5dbbbd",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/19",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-25T09:47:19Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45588552763/job/139116352242",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-25T09:46:19Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 20,
+  "title": "docs: 修正 PR #19 合并后的状态基线",
+  "body": "## Summary\n\n`docs/development/`\n├── `IMPLEMENTATION_PROGRESS_ZH.md` — 区分 PR #19 仓库合并头与 PR #18 运行时代码基线\n├── `BUGMASTER_FINAL_MASTER_SPEC_ZH.md` — 同步 GitHub 状态表并把 PR #19 的同步点标记为历史核对\n└── `2026-11-25_POST_PR18_PLAN_ALIGNMENT_REVIEW_ZH.md` — 记录 PR #19 合并与 develop 快进结果\n\n## Evidence\n\n- **Before:** PR #19 合并后，进度文档仍称 PR #18 的 `9d83f5a` 是当前分支头，并写着没有开放 PR。\n- **After:** 记录 PR #19 文档合并提交 `132fbcf`，以及运行时代码基线仍为 `9d83f5a`；同步提交记录为 PR #19 合并后的历史检查点。\n- **Codex 自动代码审查：PASS（通过）** — 对最终提交 `c0a49ac` 完成，无发现或未解决意见。\n- **Codex 安全边界审查：PASS（通过，文档范围）** — 不涉及安全策略或授权行为，既有全风险拒绝保持不变。GitHub 自动审查没有单独的安全扫描条目；本次只改状态文档。\n- **GitHub Actions：PASS（通过）** — `unit-and-contract` 工作流第 131 次运行成功，单元、契约、安全、覆盖率、目录、基准结构和品牌检查均通过。\n- **本地代码测试：NOT_RUN（未运行）** — 仅执行文档检查；代码测试由 GitHub Actions 自动运行。\n- **文档检查：PASS（通过）** — `git diff --check`、相对链接和旧状态残留检查均通过。\n- **独立真人安全审查：NOT_RUN（未进行）** — 本 PR 仅更正文档状态；如后续具体变更确实需要该审查，将单独与项目所有者讨论。\n\n## Merge Danger\n\n**Door:** Two-way\n\n仅更正文档快照，可通过回退提交恢复；没有运行时影响。\n\n**Blast Radius:** Low\n\n请项目所有者审阅后手动合并；不自动合并。",
+  "state": "MERGED",
+  "mergedAt": "2026-11-25T10:08:48Z",
+  "mergeCommit": {
+   "oid": "42f9b5db5a2085fb6ce4e8c1f2db4582389179ef"
+  },
+  "headRefOid": "c0a49ac57f875a4ab38f0e04312217e447031f7d",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/20",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-11-25T10:00:05Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/45590571576/job/139123401639",
+    "name": "unit-and-contract",
+    "startedAt": "2026-11-25T09:59:07Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 21,
+  "title": "W1-03：增加封闭 Schema 注册表与引用完整性校验",
+  "body": "## 摘要\n\nW1-03 提供封闭的本地 JSON Schema（数据结构规则）注册表，供契约绑定和 Candidate/Finding（候选记录/缺陷记录）元数据存储共用。只解析仓库内已注册 Schema；未知外部引用失败关闭，不发起网络取回。\n\n本 PR 不认证来源或审核人，不增加动作授权/派发，不保存证据原件，不接入浏览器运行时，也不解除 Confirmed Gate（缺陷确认门禁）。\n\n## Review 修复\n\n针对三轮 Codex Review（代码审查）发现的五条 P2 意见完成修复：\n\n- URI（统一资源标识符）等价别名解析后的相对引用可继续命中本地资源。\n- 实际引用的目标及其传递引用在加载期递归检查；访问集合终止循环。\n- 嵌套相对 `$id` 在注册前归一化为有效绝对 URI，避免注册表遍历重复拼接或覆盖资源。\n- JSON Pointer（JSON 指针）穿过嵌套 `$id` 后，沿用实际解析出的 URI 基准检查目标引用。\n- 指针直接命中普通 `default`（默认值）数据对象时，不把对象自身 `$id` 当成运行时资源边界；加载期闭包与运行时使用相同基准，并继续注册目标内的 Schema 子资源。\n\n全仓代码复核另外发现并在提交 `859ab827945f691e64081308704ca33797c6a840` 修复：\n\n- 独立 Skill（技能）包构建器先校验输出路径和 Pattern（模式）闭包，再在临时目录构建；构建成功后才替换目标，避免误删仓库源码或在构建失败时丢失旧包。\n- GitHub Actions（自动化工作流）中的 checkout 和 setup-python 动作固定到完整提交 SHA（提交哈希）。\n\n五条 GitHub 行内审查线程已解决。旧提交上的 URI 解析错误类型修复记录见 `8ad7683ce0b9e17d1f93c0e7e32e33262b988c2f`。\n\n## 验证\n\n### 本地验证\n\n- Python 3.12 全量单测：713 项通过；契约测试：134/134；安全测试：1/1。\n- 覆盖率：3510/3510 语句与 1286/1286 分支，均为 100%，无排除项。\n- 目录、基准清单结构、品牌检查均通过；基准清单结构通过不代表执行了 50 个基准场景。\n- Python 3.9.6 在代码提交 `2b73655` 上的定向脚本测试 46/46、独立包契约测试 1/1；之后只补入一条跨平台覆盖单测。\n- Codex 代码审查无可执行缺陷；Q15 Codex 自动化静态安全扫描无可执行发现。新增的跨平台覆盖单测也经代码审查，无发现。\n\n### GitHub Actions（GitHub 自动化工作流）\n\n- 运行 #143 曾失败：Linux 未覆盖 `scripts/build_standalone.py:43` 的非 Linux 分支；已通过仅增加的模拟平台单测修复，生产代码未变。\n- 运行 #144（ID `46581134834`）在 Ubuntu 26.04 / Python 3.12.16 全部通过：713 项单测（其中 4 项按条件跳过）、134 项契约测试、1 项安全测试、100% 行和分支覆盖率，以及目录、基准清单结构和品牌检查。\n- 当前 PR 头 `858d6058cc4fcb22dd26e7348739cfec31afddba` 的运行 #145 也全部通过。\n\n### 剩余范围与审查边界\n\n- 50 个基准场景未执行；功能清单未冻结、业务执行覆盖未超过 60%、核心场景缺少实际执行证据，Release Gate（发布门禁）仍为 NO-GO（暂不发布）。\n- Codex 安全扫描属于自动化静态代码审查，不等于独立真人安全审查或完整渗透测试。PR 保持开放，由项目负责人最终确认并手动合并。\n- Windows Python 3.12 以下会因无法检测目录联接而失败关闭；POSIX 文件名中包含字面反斜杠时不能保证在 Windows 上往返还原。Linux 挂载信息枚举已在 Ubuntu CI 中执行；嵌套挂载拒绝行为由单元测试模拟，没有创建真实挂载。\n\n## 合并风险\n\n**可回退性：** 双向（two-way）\n\n**影响范围：** Schema 加载与契约校验、独立 Skill 包构建、GitHub Actions 动作版本固定。\n\n回滚成本较低；本 PR 不改变风险授权或动作派发边界。",
+  "state": "MERGED",
+  "mergedAt": "2026-12-01T06:50:44Z",
+  "mergeCommit": {
+   "oid": "b8f77bce62040336649bb56b1448fc06b94af978"
+  },
+  "headRefOid": "858d6058cc4fcb22dd26e7348739cfec31afddba",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/21",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-12-01T05:19:44Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/46581838177/job/142418052039",
+    "name": "unit-and-contract",
+    "startedAt": "2026-12-01T05:17:19Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 22,
+  "title": "W1-03：修复 Schema 引用基址与覆盖率门禁校验",
+  "body": "# BugMaster PR（开发过程请使用中文）\n\n## 需求与范围\n- Workstream / Feature ID：W1-03 / `TDD-CON-012..020`\n- 变更等级：R2（封闭 Schema 注册表与引用校验）\n- 关联方案：`docs/superpowers/specs/2026-11-25-w1-reference-integrity-compatibility-design.md`\n- 仅涉及本地 Schema（数据结构规则）引用闭包、运行时 URI（统一资源标识符）基址及 85% 单测行覆盖率门禁；不开放动作派发、不变更记录格式、不涉及公开发布。\n\n## 强 TDD 证据\n- **RED**：TDD 记录列出指针别名、重叠 JSON Pointer（JSON 指针）、条件子规则和动态锚点基址的失败用例；覆盖率报告用例在修复前复现 100/1 被放行、负数/零分母未拒绝和字符串类型错误；CI 合约测试也复现 100/1 与布尔计数被放行。\n- **GREEN**：`ca8793b` 修复指针副本复用和运行时引用基址；`1050630` 校验覆盖率报告结构、整数计数和 `0 <= covered_lines <= num_statements`，并同步 CI。\n- **REFACTOR**：本地门禁与 CI 采用同一计数边界；未增加依赖。\n- **完整命令、RED/GREEN 日志、决策和环境**：[W1-03 TDD 记录](docs/development/2026-11-25_W1_SCHEMA_REFERENCE_REGISTRY_TDD_ZH.md)。\n\n## 覆盖和质量\n- 本机单测：732/732 PASS；契约测试：134/134 PASS；安全测试：1/1 PASS。\n- 本机单测行覆盖率：3578/3584（99.83%）；分支覆盖率：1328/1332（99.70%），分开报告；85% 行覆盖门槛通过。\n- GitHub Actions [运行 147](https://github.com/naodeng/bugmaster/actions/runs/46793633815)：SUCCESS；单测 732 项、4 项跳过、无失败；契约 134/134、安全 1/1、覆盖率门禁及其余 CI 检查通过。\n- 目录校验与品牌检查 PASS。基准清单结构校验 PASS；50 个基准场景未执行。\n- 业务功能覆盖和核心成功/失败/边界场景：本 PR 不声称达标；当前全局业务质量门禁为 NO-GO（功能义务清单未冻结，功能执行证据不足，核心场景证据缺失）。这不是发布批准。\n- 无效覆盖计数、URI 别名、指针重叠、有效/无效实例均有回归用例；没有降低分母或新增排除。\n\n## Q15 扫描与合并\n- Codex 代码审查：准确 head `10506302c72ef5cb9179f1894c2b609b7ae10162`，相对 `b8f77bce62040336649bb56b1448fc06b94af978`；无可操作正确性问题。静态审查未运行测试。\n- Codex 聚焦安全审查：相同准确 head；无可操作安全发现。静态审查未运行测试。\n- 代码审查在 `ca8793b` 发现覆盖计数校验 P2；已在 `1050630` 修复，并对最终 head 复审通过。\n- 按已确认的 Q15 边界，不宣称独立真人安全审查。项目所有者查看 PR 与扫描结果后手动确认、合并；未启用自动合并。\n- Q16 公开发布授权：不适用；本 PR 不发布产品。",
+  "state": "MERGED",
+  "mergedAt": "2026-12-02T06:23:08Z",
+  "mergeCommit": {
+   "oid": "bdfdacf9b302a146053b5f8dfc0208d01ac93ac0"
+  },
+  "headRefOid": "10506302c72ef5cb9179f1894c2b609b7ae10162",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/22",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-12-02T02:17:21Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/46793633815/job/143162123478",
+    "name": "unit-and-contract",
+    "startedAt": "2026-12-02T02:15:24Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ },
+ {
+  "number": 23,
+  "title": "W0-02：对齐跨契约校验与 Session 生命周期",
+  "body": "## Summary\n\n```text\nCandidate Assessment\n  require canonical Oracle v1 fields\n  bind oracleRef + targetRef + featureRef\n  apply the same Oracle checks before duplicate shortcut\nSessionStore\n  require initial status = created\n  enforce allowed transitions on append and persisted history reads\nQuality gate\n  require 100% maintained unit line coverage\n  report branch coverage separately\n```\n\n这项 W0-02（TDD-CON-002）契约修复支持 F-DEDUP 与 F-RECOVERY，不表示这些业务功能已完成或覆盖率已达标。Q1–Q17 和 v0.1 发布范围未变。细节与 TDD 偏差见 [W0-02 跨契约审查记录](docs/development/2026-12-02_W0_CROSS_CONTRACT_REVIEW_ZH.md)。\n\n## Evidence\n\n- **Before:** Oracle 评估期待 Schema 未定义的字段；duplicate_of 可跳过 Oracle 绑定；Session 历史没有状态转换校验；本地和 CI 行覆盖门槛仍为 85%。RED 失败证据与一项 CandidateStore 测试的 RED 顺序偏差记录在审查文档中。\n- **After:** Python 3.12 全量测试：755/755 unit、137/137 contract、1/1 security；bugmaster_core + scripts 行覆盖 3608/3608（100%），分支覆盖 1346/1346（100%）。CandidateAssessment 针对回归 72/72 通过；最新 GitHub Actions unit-and-contract 对 ddb6b73 通过。\n- **Q15 code:** 对最终 PR diff bdfdacf9b302a146053b5f8dfc0208d01ac93ac0..ddb6b73a97eedf1494170306d4d943acd8cf8898 做双轴代码复核，无可操作发现。复核子进程的 MetadataStore 测试因其运行环境缺少已编译的 rpds 模块未能执行；同一工作树上的独立全量测试已通过。\n- **Q15 security (R3):** 对相同最终 diff 的只读安全复核无可操作发现；此前发现的 optional featureRef 缺失/空白校验问题已由 7aa92b1 修复。未运行安全探测、浏览器或外部目标。\n- **Release gate:** 当前仍为预期 NO-GO：Feature Inventory 未冻结、业务覆盖未超过 60%、核心功能缺少真实 Happy/Negative/Edge 执行证据，50 个 Benchmark 场景未执行。\n\n## Merge Danger\n\n**Door:** Two-way\n\n可用 revert 撤回代码变更。严格 Session 转换校验会让不符合新表的旧历史读取 fail-closed；本地工作树没有 .bugmaster Session 数据，也不会自动迁移历史。\n\n**Blast Radius:** Metadata\n\n## 需求与范围\n\n- Workstream / Issue / Feature IDs：W0 / W0-02 / TDD-CON-002 / F-DEDUP、F-RECOVERY（契约支持，不代表业务功能完成）\n- 变更等级：R3\n- 关联需求与 Oracle：既有 Oracle v1 Schema、Candidate 去重身份绑定、Session 生命周期契约；Q1–Q17 不变\n\n## 强 TDD 证据（顺序不可交换）\n\n- [x] **RED**：先行回归测试及失败输出见审查记录；CandidateStore 嵌入字段绑定测试首次实现时漏跑 RED，后续基线回放得到 2/2 FAIL，再实现后 2/2 PASS。该顺序偏差已披露。\n- [x] **GREEN**：定向与全量测试通过，命令和结果见审查记录。\n- [x] **REFACTOR**：双语契约、Schema README、权威路径及状态语义已对齐；回归通过。\n- [x] **VERIFY**：实现提交 e3f86cc826ce6267164e5656e6b909860ea60fd3；P2 修复提交 7aa92b19944244900ad2dec67862eebd66bae7ff；PR 最新头 ddb6b73a97eedf1494170306d4d943acd8cf8898 的完整差异已完成 Q15 code/security review。\n\n## 覆盖和质量\n\n- 单元行覆盖率：100%（3608/3608）；分支覆盖率：100%（1346/1346），单独报告；没有覆盖豁免。\n- 业务功能已验证 / 全量义务：尚未达到 >60% 发布门槛；当前 inventory 未冻结。\n- 核心 Happy/Negative/Edge Case IDs 与执行证据：尚无真实执行证据；产品保持 Release No-Go。\n- 失效、失败路径及假阳性检查：Oracle/身份绑定无效时保持 needs_review；非法 Session 迁移拒绝写入或导致历史读取 fail-closed。\n- 覆盖范围 / 豁免：无；按当前工程规范将维护范围内单元行覆盖门槛统一为 100%。\n\n## Q15 扫描与合并\n\n- Codex 代码扫描：最终 PR diff bdfdacf9...ddb6b73，无可操作发现；扫描进程中的 MetadataStore 子集因缺少已编译 rpds 模块未能执行，独立全量测试通过。\n- Codex 安全扫描（R3）：同一最终 PR diff 无可操作发现。\n- 发现项：中途代码复核发现 optional featureRef 缺失/空白时会产生 Schema-invalid assessment，已通过 RED/GREEN 在 7aa92b1 修复；最终复核无可操作发现。CandidateStore RED 顺序偏差仍按 TDD 记录披露。\n- 项目所有者查看最终扫描结果并手动合并：待项目所有者审阅；CI 已通过；未启用自动合并。\n- Q16 发布授权：不适用，本 PR 不发布 Release。",
+  "state": "MERGED",
+  "mergedAt": "2026-12-07T04:06:32Z",
+  "mergeCommit": {
+   "oid": "b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0"
+  },
+  "headRefOid": "ddb6b73a97eedf1494170306d4d943acd8cf8898",
+  "headRefName": "develop",
+  "baseRefName": "main",
+  "url": "https://github.com/naodeng/bugmaster/pull/23",
+  "statusCheckRollup": [
+   {
+    "__typename": "CheckRun",
+    "completedAt": "2026-12-02T10:10:47Z",
+    "conclusion": "SUCCESS",
+    "detailsUrl": "https://github.com/naodeng/bugmaster/actions/runs/46857972213/job/143379375945",
+    "name": "unit-and-contract",
+    "startedAt": "2026-12-02T10:07:42Z",
+    "status": "COMPLETED",
+    "workflowName": "BugMaster contract and unit feedback"
+   }
+  ]
+ }
+]

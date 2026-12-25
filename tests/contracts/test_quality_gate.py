@@ -30,18 +30,18 @@ class GateContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp); ledger=p/'features.json'; matrix=p/'cases.json'
             fs=[{'id':str(i),'applicable':True,'status':'validated' if i<3 else 'planned','evidenceRefs':['e'] if i<3 else [],'oracleRef':'o' if i<3 else None,'critical':False} for i in range(5)]
-            ledger.write_text(json.dumps({'frozen':True,'features':fs}));matrix.write_text(json.dumps({'cases':[]}))
+            ledger.write_text(json.dumps({'version':'0.1','frozen':True,'features':fs}));matrix.write_text(json.dumps({'version':'0.1','cases':[]}))
             self.assertIn('functional-coverage-not-above-60-percent',validate_functional(ledger,matrix))
-            fs[3]['status']='validated';fs[3]['evidenceRefs']=['e'];fs[3]['oracleRef']='o';ledger.write_text(json.dumps({'frozen':True,'features':fs}))
+            fs[3]['status']='validated';fs[3]['evidenceRefs']=['e'];fs[3]['oracleRef']='o';ledger.write_text(json.dumps({'version':'0.1','frozen':True,'features':fs}))
             self.assertNotIn('functional-coverage-not-above-60-percent',validate_functional(ledger,matrix))
     def test_core_requires_three_real_cases(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);ledger=p/'features.json';matrix=p/'cases.json'
-            ledger.write_text(json.dumps({'frozen':True,'features':[{'id':'F','applicable':True,'status':'validated','evidenceRefs':['a'],'oracleRef':'o','critical':True}]}))
+            ledger.write_text(json.dumps({'version':'0.1','frozen':True,'features':[{'id':'F','applicable':True,'critical':True,'status':'validated','evidenceRefs':['a'],'oracleRef':'o'}]}))
             matrix.write_text(json.dumps({'cases':[]}))
             self.assertIn('missing-core-edge:F',validate_functional(ledger,matrix))
-            cases=[{'caseId':k,'featureId':'F','kind':k,'result':'passed','evidenceRef':'E'+k,'oracleRef':'O'} for k in ('happy','negative','edge')]
-            matrix.write_text(json.dumps({'cases':cases}))
+            cases=[{'caseId':k,'featureId':'F','kind':k,'result':'passed','evidenceRef':'E'+k,'oracleRef':'o'} for k in ('happy','negative','edge')]
+            matrix.write_text(json.dumps({'version':'0.1','cases':cases}))
             self.assertEqual(validate_functional(ledger,matrix),[])
 
 class WorkflowCoverageGateTests(unittest.TestCase):
