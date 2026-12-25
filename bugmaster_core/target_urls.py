@@ -44,7 +44,7 @@ def canonical_http_url(value):
         else "{}:{}".format(hostname, port)
     )
     path = parsed.path or "/"
-    if _has_dot_segment(path):
+    if _has_dot_segment(path) or "\\" in path:
         raise ValueError("target-url-invalid")
     origin = urlunsplit((scheme, netloc, "", "", ""))
     target = urlunsplit((scheme, netloc, path, "", ""))

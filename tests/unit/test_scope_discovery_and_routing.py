@@ -723,6 +723,46 @@ class TargetUrlTests(unittest.TestCase):
                 budget={"maxActions": 1, "maxDurationSeconds": 1},
             )
 
+    def test_canonical_url_and_planner_reject_backslash_targets(self):
+        for value in (
+            "https://orders.example.test/api/..\\admin",
+            "https://orders.example.test/api\\admin",
+        ):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    canonical_http_url(value)
+        with self.assertRaises(ValueError):
+            build_experiment_plan(
+                {**FEATURE, "targetRef": "https://orders.example.test/api/..\\admin"},
+                PATTERN, ORACLE,
+                {"targets": [{**IN_SCOPE_TARGET, "targetRef": "https://orders.example.test/api"}], "allowedRisks": ["R0", "R2"], "actionBudget": {"maxActions": 1}},
+                session_id="S", test_surface_ref="TS-API-ORDERS",
+                created_at="2026-12-07T09:00:00Z",
+                budget={"maxActions": 1, "maxDurationSeconds": 1},
+            )
+
+    def test_api_scope_without_target_ref_keeps_resolved_target_address_for_blocked_decision(self):
+        feature_without_target = dict(FEATURE)
+        feature_without_target.pop("targetRef")
+        feature_without_target["path"] = "/orders"
+        scope = {
+            "targets": [
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/api"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://a.test/api/orders", "decision": "pending_authorization", "reason": "pending"},
+            ],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            feature_without_target, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("target-pending-authorization", result["stopReasons"])
+        self.assertEqual(result["experiment"]["steps"][0]["targetRef"], "https://a.test/api/orders")
+
 
 if __name__ == "__main__":
     unittest.main()

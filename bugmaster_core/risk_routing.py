@@ -106,9 +106,9 @@ def _scope_target(target_scope, feature, feature_path):
                 )
                 bases[target_url] = target
             if not bases:
-                return None, target_scope, "target-scope-not-found"
+                return None, target_scope, "target-scope-not-found", None
             if len(bases) != 1:
-                return None, target_scope, "target-scope-ambiguous"
+                return None, target_scope, "target-scope-ambiguous", None
             base_url = next(iter(bases))
             base_origin, _ = canonical_http_url(base_url)
             final_path = urlsplit(base_url).path.rstrip("/") + feature_path
@@ -127,8 +127,8 @@ def _scope_target(target_scope, feature, feature_path):
             most_specific = max(match[0] for match in governing)
             best_matches = [target for specificity, target in governing if specificity == most_specific]
             if len(best_matches) != 1:
-                return None, target_scope, "target-scope-ambiguous"
-            return best_matches[0], target_scope, None
+                return None, target_scope, "target-scope-ambiguous", None
+            return best_matches[0], target_scope, None, base_url
         declared_origin = None
         declared_path = None
         if declared is not None:
@@ -153,13 +153,13 @@ def _scope_target(target_scope, feature, feature_path):
             if _path_is_within_scope(target_path, expected_path):
                 matches.append((len(target_path), target))
         if not matches:
-            return None, target_scope, "target-scope-not-found"
+            return None, target_scope, "target-scope-not-found", None
         most_specific = max(match[0] for match in matches)
         best_matches = [target for specificity, target in matches if specificity == most_specific]
         if len(best_matches) != 1:
-            return None, target_scope, "target-scope-ambiguous"
-        return best_matches[0], target_scope, None
-    return target_scope, target_scope, None
+            return None, target_scope, "target-scope-ambiguous", None
+        return best_matches[0], target_scope, None, None
+    return target_scope, target_scope, None, None
 
 
 def _feature_path(feature):
@@ -180,7 +180,7 @@ def _feature_path(feature):
     return path
 
 
-def _feature_target(feature, scope_target, feature_path):
+def _feature_target(feature, scope_target, feature_path, base_url=None):
     scope_origin, scope_url = canonical_http_url(
         _required_text(scope_target, "targetRef", "scope-target-missing")
     )
@@ -189,7 +189,7 @@ def _feature_target(feature, scope_target, feature_path):
     if surface == "web" and declared is None:
         raise ValueError("feature-target-missing")
     if declared is None:
-        declared_url = scope_url
+        declared_url = base_url or scope_url
     else:
         declared_origin, declared_url = canonical_http_url(declared)
         if declared_origin != scope_origin:
@@ -265,7 +265,7 @@ def build_experiment_plan(
     if surface not in {"api", "web"}:
         raise ValueError("feature-surface-unsupported")
     feature_path = _feature_path(feature)
-    target_scope, scope_controls, scope_selection_reason = _scope_target(
+    target_scope, scope_controls, scope_selection_reason, api_base_url = _scope_target(
         target_scope, feature, feature_path
     )
     if target_scope is None:
@@ -275,7 +275,7 @@ def build_experiment_plan(
             "experiment": None,
         }
     target_ref, target_matches_scope, path_matches_feature = _feature_target(
-        feature, target_scope, feature_path
+        feature, target_scope, feature_path, api_base_url
     )
     mutates = method in _MUTATING_METHODS or (surface == "web" and method == "POST")
     risk = "R3" if method == "TRACE" else "R2" if mutates else "R1"
