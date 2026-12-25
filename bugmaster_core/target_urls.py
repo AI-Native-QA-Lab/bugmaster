@@ -1,6 +1,13 @@
 """Canonicalize HTTP targets without resolving, fetching, or authorizing them."""
 
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
+
+
+def _has_dot_segment(path):
+    for segment in path.split("/"):
+        if unquote(segment) in (".", ".."):
+            return True
+    return False
 
 
 def canonical_http_url(value):
@@ -36,6 +43,9 @@ def canonical_http_url(value):
         if port is None or port == default_port
         else "{}:{}".format(hostname, port)
     )
+    path = parsed.path or "/"
+    if _has_dot_segment(path):
+        raise ValueError("target-url-invalid")
     origin = urlunsplit((scheme, netloc, "", "", ""))
-    target = urlunsplit((scheme, netloc, parsed.path or "/", "", ""))
+    target = urlunsplit((scheme, netloc, path, "", ""))
     return origin, target

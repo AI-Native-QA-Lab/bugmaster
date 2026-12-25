@@ -11,12 +11,19 @@ class _EntryPointParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.entries = []
+        self.base_href = None
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        if tag.lower() == "a" and "href" in attributes:
+        tag_lower = tag.lower()
+        if tag_lower == "base":
+            href = attributes.get("href")
+            if self.base_href is None and isinstance(href, str) and href.strip():
+                self.base_href = href.strip()
+            return
+        if tag_lower == "a" and "href" in attributes:
             self.entries.append(("GET", attributes["href"], "dom-anchor", False))
-        elif tag.lower() == "form":
+        elif tag_lower == "form":
             method = (attributes.get("method") or "GET").strip().upper()
             if method not in {"GET", "POST"}:
                 method = "POST"
@@ -37,6 +44,13 @@ def discover_web_features(html, source_ref, page_url):
     parser.feed(html)
     parser.close()
 
+    base_url = canonical_page
+    if parser.base_href:
+        try:
+            base_url = canonical_http_url(urljoin(canonical_page, parser.base_href))[1]
+        except ValueError:
+            base_url = canonical_page
+
     features_by_key = {}
     blocked_origins = set()
     for method, reference, observation_kind, mutates in parser.entries:
@@ -47,7 +61,7 @@ def discover_web_features(html, source_ref, page_url):
                 continue
             reference = canonical_page
         try:
-            candidate = urljoin(canonical_page, reference.strip())
+            candidate = urljoin(base_url, reference.strip())
             candidate_origin, target_ref = canonical_http_url(candidate)
         except ValueError:
             continue

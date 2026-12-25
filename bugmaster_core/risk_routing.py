@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from urllib.parse import urlsplit
 
 from bugmaster_core.schema_registry import get_schema_validator
-from bugmaster_core.target_urls import canonical_http_url
+from bugmaster_core.target_urls import _has_dot_segment, canonical_http_url
 
 
 _RISK_WEIGHTS = {
@@ -140,6 +140,7 @@ def _feature_path(feature):
         or "#" in path
         or "\\" in path
         or any(char.isspace() for char in path)
+        or _has_dot_segment(path)
     ):
         raise ValueError("feature-path-invalid")
     return path

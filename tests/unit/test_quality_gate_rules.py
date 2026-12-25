@@ -258,7 +258,9 @@ class QualityGateRuleTests(unittest.TestCase):
         self.assertIn("functional-coverage-not-above-60-percent", empty)
         not_list = self.reasons(ledger("features"), matrix([]))
         self.assertIn("unfrozen-or-empty-feature-inventory", not_list)
+        self.assertReason(not_list, "invalid-feature-inventory")
         non_list_cases = self.reasons(ledger([feature()]), matrix("cases"))
+        self.assertReason(non_list_cases, "invalid-case-matrix")
         self.assertReason(non_list_cases, "missing-core-happy")
         critical_hidden = self.reasons(
             ledger([feature(applicable=False, critical=True)]), matrix(three_cases())
@@ -283,6 +285,19 @@ class QualityGateRuleTests(unittest.TestCase):
         non_critical = feature(critical=False)
         self.assertEqual(
             self.reasons(ledger([non_critical]), matrix([])), []
+        )
+
+    def test_malformed_inventory_and_matrix_are_rejected_even_without_critical(self):
+        validated_non_critical = feature(critical=False)
+        for bad_matrix in ("cases", {"cases": {}}, None, 3):
+            with self.subTest(matrix=bad_matrix):
+                reasons = self.reasons(ledger([validated_non_critical]), bad_matrix)
+                self.assertReason(reasons, "invalid-case-matrix")
+        self.assertReason(
+            self.reasons("features", matrix([])), "invalid-feature-inventory"
+        )
+        self.assertReason(
+            self.reasons(["features"], matrix([])), "invalid-feature-inventory"
         )
 
 

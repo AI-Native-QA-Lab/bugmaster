@@ -496,6 +496,68 @@ class TargetUrlTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     canonical_http_url(value)
 
+    def test_canonical_url_rejects_dot_segment_paths(self):
+        for value in (
+            "https://orders.example.test/api/../admin",
+            "https://orders.example.test/api/%2e%2e/admin",
+            "https://orders.example.test/api/%2E%2E/admin",
+        ):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    canonical_http_url(value)
+
+    def test_feature_path_rejects_dot_segments(self):
+        for path in ("/api/../admin", "/api/%2e%2e/admin", "/./orders", "/api/."):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    build_experiment_plan(
+                        {**FEATURE, "path": path}, PATTERN, ORACLE, IN_SCOPE_TARGET,
+                        session_id="S", test_surface_ref="TS-API-ORDERS",
+                        created_at="2026-12-07T09:00:00Z",
+                        budget={"maxActions": 1, "maxDurationSeconds": 1},
+                    )
+
+    def test_ignores_an_external_base_and_blocks_that_origin(self):
+        inventory = discover_web_features(
+            '<base href="https://other.example.test/base/"><a href="/admin">Admin</a>',
+            "snapshot:base", "https://orders.example.test/",
+        )
+        self.assertEqual(inventory["features"], [])
+        self.assertEqual(inventory["blockedTargets"], [
+            {"origin": "https://other.example.test", "reason": "external-origin-requires-authorization"}
+        ])
+
+    def test_base_href_resolves_relative_links_inside_the_document(self):
+        inventory = discover_web_features(
+            '<base href="/sub/"><a href="orders">Orders</a>',
+            "snapshot:base", "https://orders.example.test/",
+        )
+        self.assertEqual(len(inventory["features"]), 1)
+        self.assertEqual(inventory["features"][0]["targetRef"], "https://orders.example.test/sub/orders")
+
+    def test_form_without_action_still_uses_the_page_url_even_with_a_base(self):
+        inventory = discover_web_features(
+            '<base href="https://other.example.test/"><form>',
+            "snapshot:base", "https://orders.example.test/",
+        )
+        self.assertEqual(len(inventory["features"]), 1)
+        self.assertEqual(inventory["features"][0]["targetRef"], "https://orders.example.test/")
+
+    def test_invalid_or_absent_base_falls_back_to_the_page_url(self):
+        for html in (
+            '<base href="https://[broken"><a href="/orders">Orders</a>',
+            '<base><a href="/orders">Orders</a>',
+            '<base href=""><a href="/orders">Orders</a>',
+        ):
+            with self.subTest(html=html):
+                inventory = discover_web_features(
+                    html, "snapshot:base-fallback", "https://orders.example.test/"
+                )
+                self.assertEqual(
+                    [feature["targetRef"] for feature in inventory["features"]],
+                    ["https://orders.example.test/orders"],
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

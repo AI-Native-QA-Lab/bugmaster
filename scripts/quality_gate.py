@@ -32,12 +32,20 @@ def _nonblank(value):
 def validate_functional(ledger, matrix):
     reasons=[]
     data=json.loads(pathlib.Path(ledger).read_text(encoding='utf-8'))
+    if not isinstance(data,dict):
+        reasons.append('invalid-feature-inventory')
+        data={}
     matrix_data=json.loads(pathlib.Path(matrix).read_text(encoding='utf-8'))
+    if not isinstance(matrix_data,dict):
+        reasons.append('invalid-case-matrix')
+        matrix_data={}
     features=data.get('features',[])
     if not isinstance(features,list):
+        reasons.append('invalid-feature-inventory')
         features=[]
     cases=matrix_data.get('cases',[])
     if not isinstance(cases,list):
+        reasons.append('invalid-case-matrix')
         cases=[]
     if data.get('frozen') is not True or not features:
         reasons.append('unfrozen-or-empty-feature-inventory')

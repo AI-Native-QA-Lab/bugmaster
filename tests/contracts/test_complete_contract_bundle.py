@@ -257,6 +257,22 @@ class CompleteContractBundleTests(unittest.TestCase):
         }
         self.assertTrue(validator.is_valid(candidate))
 
+    def test_session_summary_action_references_must_be_non_blank(self):
+        invalid = deepcopy(CONTRACT_EXAMPLES["session-summary.schema.json"])
+        invalid["features"][0]["executionStatus"] = "explored"
+        invalid["features"][0]["actionRefs"] = [" "]
+        self.assertFalse(
+            get_schema_validator("session-summary.schema.json").is_valid(invalid)
+        )
+
+    def test_verified_evidence_attestation_reference_must_be_non_blank(self):
+        invalid = deepcopy(CONTRACT_EXAMPLES["evidence-manifest.schema.json"])
+        invalid["artifacts"][0]["authenticityStatus"] = "verified"
+        invalid["artifacts"][0]["attestationRef"] = " "
+        self.assertFalse(
+            get_schema_validator("evidence-manifest.schema.json").is_valid(invalid)
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
