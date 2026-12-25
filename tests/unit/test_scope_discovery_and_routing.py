@@ -763,6 +763,20 @@ class TargetUrlTests(unittest.TestCase):
         self.assertIn("target-pending-authorization", result["stopReasons"])
         self.assertEqual(result["experiment"]["steps"][0]["targetRef"], "https://a.test/api/orders")
 
+    def test_api_scope_without_target_ref_matches_between_full_scope_and_single_target(self):
+        feature_without_target = dict(FEATURE)
+        feature_without_target.pop("targetRef")
+        feature_without_target["path"] = "/orders"
+        target = {"targetRef": "https://orders.example.test/api", "surface": "api", "decision": "in_scope", "approvalRef": "APPROVAL-1"}
+        full_scope = {"targets": [target], "allowedRisks": ["R0", "R2"], "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1}}
+        args = dict(session_id="S", test_surface_ref="TS-API-ORDERS", created_at="2026-12-07T09:00:00Z", budget={"maxActions": 1, "maxDurationSeconds": 1})
+        detailed = build_experiment_plan(feature_without_target, PATTERN, ORACLE, full_scope, **args)
+        single = build_experiment_plan(feature_without_target, PATTERN, ORACLE, target, **args)
+        self.assertEqual(detailed["status"], "planned")
+        self.assertEqual(single["status"], "planned")
+        self.assertEqual(detailed["experiment"]["steps"][0]["targetRef"], "https://orders.example.test/api/orders")
+        self.assertEqual(single["experiment"]["steps"][0]["targetRef"], detailed["experiment"]["steps"][0]["targetRef"])
+
 
 if __name__ == "__main__":
     unittest.main()
