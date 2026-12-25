@@ -119,7 +119,7 @@ def validate_functional(ledger, matrix):
             continue
         fid=f.get('id')
         for kind in ('happy','negative','edge'):
-            matches=[c for c in cases if isinstance(c,dict) and c.get('featureId')==fid and c.get('kind')==kind and c.get('result')=='passed' and _nonblank(c.get('caseId')) and _nonblank(c.get('evidenceRef')) and _nonblank(c.get('oracleRef'))]
+            matches=[c for c in cases if isinstance(c,dict) and c.get('featureId')==fid and c.get('kind')==kind and c.get('result')=='passed' and _nonblank(c.get('caseId')) and _nonblank(c.get('evidenceRef')) and _nonblank(c.get('oracleRef')) and c.get('oracleRef')==f.get('oracleRef')]
             if not matches:
                 reasons.append(f'missing-core-{kind}:{fid}')
     return reasons

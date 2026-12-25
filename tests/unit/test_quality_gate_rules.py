@@ -222,6 +222,7 @@ class QualityGateRuleTests(unittest.TestCase):
         mismatch[0]["oracleRef"] = "oracle-OTHER"
         reasons = self.reasons(ledger([feature()]), matrix(mismatch))
         self.assertReason(reasons, "mismatched-oracle-reference")
+        self.assertReason(reasons, "missing-core-happy")
         changed_oracle = self.reasons(
             ledger([feature(oracleRef="oracle-NEW")]), matrix(three_cases())
         )
