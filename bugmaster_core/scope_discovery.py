@@ -18,7 +18,7 @@ class _EntryPointParser(HTMLParser):
         tag_lower = tag.lower()
         if tag_lower == "base":
             href = attributes.get("href")
-            if self.base_href is None and isinstance(href, str) and href.strip():
+            if self.base_href is None and isinstance(href, str) and href.strip() and "\\" not in href:
                 self.base_href = href.strip()
             return
         if tag_lower == "a" and "href" in attributes:
@@ -60,6 +60,8 @@ def discover_web_features(html, source_ref, page_url):
             if observation_kind != "dom-form":
                 continue
             reference = canonical_page
+        if isinstance(reference, str) and "\\" in reference:
+            continue
         try:
             candidate = urljoin(base_url, reference.strip())
             candidate_origin, target_ref = canonical_http_url(candidate)

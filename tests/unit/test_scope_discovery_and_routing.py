@@ -558,6 +558,55 @@ class TargetUrlTests(unittest.TestCase):
                     ["https://orders.example.test/orders"],
                 )
 
+    def test_api_scope_with_a_specific_path_matches_the_feature_target_ref(self):
+        scope = {
+            "targets": [{**IN_SCOPE_TARGET, "targetRef": "https://orders.example.test/orders"}],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            FEATURE, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertEqual(result["status"], "planned")
+
+    def test_api_scope_specific_exclusion_is_not_overridden_by_a_broader_target(self):
+        scope = {
+            "targets": [
+                {**IN_SCOPE_TARGET, "targetRef": "https://orders.example.test"},
+                {**IN_SCOPE_TARGET, "targetRef": "https://orders.example.test/orders", "decision": "out_of_scope", "reason": "excluded"},
+            ],
+            "allowedRisks": ["R0", "R2"],
+            "actionBudget": {"maxActions": 1, "maxDurationSeconds": 1},
+        }
+        result = build_experiment_plan(
+            FEATURE, PATTERN, ORACLE, scope,
+            session_id="S", test_surface_ref="TS-API-ORDERS",
+            created_at="2026-12-07T09:00:00Z",
+            budget={"maxActions": 1, "maxDurationSeconds": 1},
+        )
+        self.assertIn("target-out-of-scope", result["stopReasons"])
+
+    def test_backslash_reference_is_not_recorded_as_a_same_origin_feature(self):
+        inventory = discover_web_features(
+            '<a href="/\\other.example.test/secret">Secret</a>',
+            "snapshot:backslash", "https://orders.example.test/",
+        )
+        self.assertEqual(inventory["features"], [])
+        self.assertEqual(inventory["blockedTargets"], [])
+
+    def test_base_href_with_a_backslash_is_ignored(self):
+        inventory = discover_web_features(
+            '<base href="/\\base/"><a href="orders">Orders</a>',
+            "snapshot:base-backslash", "https://orders.example.test/",
+        )
+        self.assertEqual(
+            [feature["targetRef"] for feature in inventory["features"]],
+            ["https://orders.example.test/orders"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -99,7 +99,7 @@ def _scope_target(target_scope, feature, feature_path):
         if declared is not None:
             declared_origin, declared_url = canonical_http_url(declared)
             expected_path = (
-                declared_url.rstrip("/") + feature_path
+                urlsplit(declared_url).path.rstrip("/") + feature_path
                 if feature.get("surface") == "api"
                 else urlsplit(declared_url).path
             )
