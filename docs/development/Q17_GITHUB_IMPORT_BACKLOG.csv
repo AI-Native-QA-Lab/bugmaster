@@ -1,0 +1,45 @@
+﻿Key,Title,Kind,Risk,Depends,Acceptance
+EPIC-W0,[W0] Architecture and decisions,Epic,R2,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W1,[W1] Schemas and contracts,Epic,R3,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W2,[W2] Portable Skills,Epic,R2,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W3,[W3] Pattern Catalog,Epic,R2,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W4,[W4] Hybrid Routing,Epic,R2,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W5,[W5] Tool and Approval Gateway,Epic,R3,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W6,[W6] Session and recovery,Epic,R3,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W7,[W7] Evidence and Finding,Epic,R3,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W8,[W8] Regression recommendations,Epic,R2,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W9,[W9] Benchmark and Ground Truth,Epic,R3,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W10,[W10] Codex/Claude Code,Epic,R3,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+EPIC-W11,[W11] Release governance,Epic,R3,,See docs/zh-CN/04-implementation.md and Q15 governance; release remains No-Go
+W0-01,冻结架构决策与标识,Task,R2,,I0 · PR #13（合并提交 5c640a2）包含 Q1–Q17 冻结决策与 ADR-015；目录校验于 2026-12-01 通过；Q15 与持续集成证据见进度矩阵
+W0-02,跨契约状态机和路径复核,Task,R3,W0-01,I0 · Oracle v1 封闭字段结构；Candidate 身份、目标、功能绑定及跨版本不可变约束；RFC 3339 时间格式与 Schema 整数语义一致；Session 转换表和 fail-closed 历史读取；append_review_event 的可选 featureRef fail-closed 校验；权威路径/字段差异已记录。全量单测 755、契约 137、安全 1，行/分支覆盖均 100%；Q15 在 PR head 05a5326 发现的 P2 已由 7aa92b19944244900ad2dec67862eebd66bae7ff 按 RED/GREEN 修复，完整 PR diff 修复后扫描结果见 PR #23。PR #23 已合入 b3c99aa，最终 CI 另核；TDD 顺序偏差见审查记录
+W0-03,跟踪七项阻断验证,Task,R2,W0-01,I0 · BLK-01..07 owners and outcomes
+W1-01,核心契约和负例,Task,R2,W0-02,I1 · Schema negative and positive runs
+W1-02,审批与执行契约校验器,Task,R3,W1-01,I1 · PR #16 已合并（提交 718bc673）；GitHub Actions（自动化工作流）#122 通过；详见 2026-11-25_W1_APPROVAL_EXECUTION_BINDING_TDD_ZH.md
+W1-03,引用完整性与兼容性契约,Task,R2,W1-01,I1 · PR #21 和 #22 已合并；CI #145 和 #147 通过；最终提交头的 Q15 安全扫描证据仍未完全核实
+W2-01,11项标准技能及双语说明,Task,R2,W1-01,I5 · Complete Skills and examples
+W2-02,独立依赖闭包构建,Task,R2,"W2-01,W3-01",I5 · Independent clean install
+W3-01,16条规则与分类,Task,R2,W1-01,"I2 · 16 unique IDs, source and oracle"
+W3-02,规则来源、别名与生命周期,Task,R2,W3-01,I5 · Canonical BP-API-002; alias tests
+W4-01,三值规则解析,Task,R2,"W1-01,W3-01",I2 · Stable candidates and exclusions
+W4-02,语义重排、预算及新假设,Task,R2,W4-01,"I4 · Valid decisions, fallbacks"
+W5-01,强制审批与动作网关,Task,R3,W1-02,I3 · BLK-02 negative scenarios
+W5-02,受控API和浏览器适配,Task,R3,W5-01,I3 · BLK-06 redirects and tools
+W6-01,动作日志、会话和断点,Task,R3,W5-01,I3 · Write-ahead intent and single writer
+W6-02,安全恢复及故障注入,Task,R3,W6-01,I3 · BLK-03 no unsafe replay
+W7-01,业务判据与证据来源验证,Task,R3,W6-01,I4 · BLK-04 fake evidence rejected
+W7-02,缺陷修订、报告及证据包,Task,R3,W7-01,"I4 · Immutable findings, redacted export"
+W8-01,回归建议契约与渲染,Task,R2,W7-02,I4 · Recommendation only; no code writes
+W9-01,订单参考环境和故障变体,Task,R2,"W1-01,W5-01",I4 · Reference tests distinguish variants
+W9-02,50个场景和独立真值,Task,R3,W9-01,I6 · BLK-05 answers inaccessible
+W9-03,四组对照及指标报告,Task,R2,"W9-02,W10-02",I6 · Reproducible records and denominators
+W10-01,双宿主独立安装,Task,R2,"W2-02,W3-02",I6 · BLK-01 logs and hashes
+W10-02,浏览器工具比较及双宿主执行,Task,R3,"W5-02,W7-02,W9-02","I6 · First compare Codex Computer Use, ego-browser, agent-browser, Playwright CLI/MCP and alternatives; document local-first, evidence, isolation and permission trade-offs; then run dual-host Browser/permission cases with real run IDs. No new BugMaster Skill or Agent Runtime"
+W11-01,开发反馈与发布门禁分离,Task,R3,W0-03,I1 · Fork isolation; protected release
+W11-02,VS-01复核与完整候选演练,Task,R3,"W2-02,W3-02,W4-02,W5-02,W6-02,W7-02,W8-01,W9-03,W10-02,W10-01,W11-01",I7 · BLK-07 complete scope and evidence
+W11-03,发布清单、许可、双语与回滚,Task,R3,"W11-02,Q16-05",I7 · No-Go unless every gate passed
+Q16-01,冻结发布授权契约,Task,R3,W11-02,"I7 · ADR-016, distinct human signoffs · 两名不同真人绑定同一提交和清单摘要"
+Q16-02,验证清单和签署,Task,R3,Q16-01,"I7 · RELAUTH-003..006,016 · 任何缺项、替换或无效授权均拒绝"
+Q16-03,验证发布环境和标签保护,Task,R3,Q16-01,"I7 · RELAUTH-001,002,008,010,014 · 未授权发布及自审被阻断"
+Q16-04,验证制品来源及最小权限,Task,R3,"Q16-02,Q16-03","I7 · RELAUTH-005..007,012,015 · 发布权限最小且制品可独立验证"
+Q16-05,演练失败发布与不可变回滚,Task,R3,Q16-04,I7 · RELAUTH-011..013 · 旧版本不可变，故障演练可复核

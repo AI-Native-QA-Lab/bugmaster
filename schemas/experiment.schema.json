@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugmaster.dev/schemas/experiment.schema.json",
+  "title": "BugMaster Experiment Plan",
+  "description": "A bounded experiment proposal. A planned step is not an approval or a dispatched action.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "experimentId", "sessionId", "featureRef", "patternId", "testSurfaceRef", "oracleRef", "hypothesis", "steps", "budget", "status", "createdAt"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "experimentId": {"type": "string", "pattern": "^EXP-[A-Z0-9][A-Z0-9-]{0,62}(?![\\s\\S])"},
+    "sessionId": {"type": "string", "minLength": 1},
+    "featureRef": {"type": "string", "minLength": 1},
+    "patternId": {"type": "string", "pattern": "^BP-[A-Z]+-[0-9]{3}(?![\\s\\S])"},
+    "testSurfaceRef": {"type": "string", "pattern": "^TS-[A-Z0-9][A-Z0-9-]{0,62}(?![\\s\\S])"},
+    "oracleRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["oracleId", "revision", "sha256"],
+      "properties": {
+        "oracleId": {"type": "string", "minLength": 1},
+        "revision": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"}
+      }
+    },
+    "hypothesis": {"type": "string", "minLength": 1},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action", "targetRef", "risk", "mutates", "expectedObservation"],
+        "properties": {
+          "action": {"type": "string", "minLength": 1},
+          "targetRef": {"type": "string", "minLength": 1},
+          "risk": {"enum": ["R0", "R1", "R2", "R3"]},
+          "mutates": {"type": "boolean"},
+          "expectedObservation": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxActions", "maxDurationSeconds"],
+      "properties": {
+        "maxActions": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "maxDurationSeconds": {"type": "integer", "minimum": 1, "maximum": 86400}
+      }
+    },
+    "status": {"enum": ["planned", "running", "completed", "blocked"]},
+    "createdAt": {"type": "string", "format": "date-time"}
+  }
+}

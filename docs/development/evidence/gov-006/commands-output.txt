@@ -1,0 +1,300 @@
+GOV-006 原始命令输出（规则版本与两树差异）
+采集时间：2026-12-25 12:18:02 CST
+主机：Naos-New-MacBook-Pro.local
+系统：macOS 27.3（26C62）；Darwin 27.3.0 arm64
+git：git version 2.54.0 (Apple Git-157)
+WT=/Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster
+MAIN=/Users/inaodeng/Code/bugmaster
+说明：以下为只读对照与检索命令；未修改任何规则文件。
+
+## 一、两树 HEAD 与远端
+$ git -C "$WT" rev-parse HEAD origin/main origin/develop
+bccec3761b58a41b4e8ffcd72452f528a7646019
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0
+
+$ git -C "$MAIN" rev-parse HEAD
+ac25f52029bfd2e05318efafdbcdd257f697b5bc
+
+$ git -C "$WT" ls-remote origin refs/heads/main refs/heads/develop
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0	refs/heads/develop
+b3c99aa6ec42e878d9f89d9d5623d2255b6da8a0	refs/heads/main
+
+## 二、规则源版本（见 rule-sources.tsv）
+path	develop_sha256	old_main_sha256	relation	develop_last_commit	develop_worktree_state
+AGENTS.md	9da9b5f36c1ec80fa818cd752947c9e98aeab5d2db3f94598e0ffbbfed290960	182df8fb61ba5b18d30ffa829f369da1f238e7cc5d97421411fc90c7b0fdc638	diff	e3f86cc 2026-12-02	clean
+CONTRIBUTING.md	7ce32db1b87b40b43e3021bcc75f85a89a970b3f172416c6755d74df6ec03632	478c2d746981dec64e92d2a8f3731d15ab336fbf1a12eac2d4fabb01dfa7a752	diff	e3f86cc 2026-12-02	clean
+CONTRIBUTING.zh-CN.md	027a713f072e9ad15172f57b04fc8be2b74c064af6f298e40fba1d6f21fdf191	9b333c9c7d1adc67bfa33d2359e83f26a5e8181f8d98b9ac3eb29cdd06f6546c	diff	e3f86cc 2026-12-02	clean
+RELEASE_POLICY.md	1a80df8554589aa1b36b8d5d05aec1ec77138c4ca6235621a5782466f23606ce	15115333bc969e372340c32ffba6b830c361a381e8d255cfa10b8c1fe17c8e3c	diff	fa1a7d5 2026-11-22	clean
+docs/development/ADR-015-risk-based-dual-review.md	7bd8d3c3973f9e14529f04d570e7838c7e1114d739db024257a24bae34b6cbc5	f168f005eacf04b14edf6bea17aeb88358e1563d5c4940d6276af34d3ef886c0	diff	fa1a7d5 2026-11-22	clean
+docs/development/ADR-016-two-person-release-authorization.md	c03e35f8c2332900c0e0a1fb8ebbfeda2edc986a159e5be123caabfaffe27403	bb90a1554ba644c8a50cbc21d5950c403c4e5e80ccf574cc258e44d2f64f4929	diff	fa1a7d5 2026-11-22	clean
+docs/development/DECISION_FREEZE_Q1_Q17_ZH.md	3f04683960a6f6d2a7e7d7b588b4f26282b1f65b0c77142f19eb336d75b4b1f5	75734322ffa60ad3f860c17880e94995213fd2790e784981f98edf87b2c6243d	diff	fa1a7d5 2026-11-22	clean
+docs/development/QUALITY_GATE_POLICY_ZH.md	f159391a2f17d396b4c4eda9f5a3c35ca978626e31ef52716e2fcd871b27dd1c	0b1716af0710594c378247cb8e75d7b0e323fa272e1cb8972b2b713fbfa365fe	diff	e3f86cc 2026-12-02	clean
+docs/development/DEVELOPMENT_PLAYBOOK_ZH.md	096442419228a683131b51c73c31452709312b3ae262c0b0f05dc1f9d6ab1ac5	72883ffe8e14f72b26428625b0cf0db6ae3d2d62f329accf90e8a8bd8b8496f2	diff	e3f86cc 2026-12-02	clean
+docs/development/CODEX_FULL_IMPLEMENTATION_PROMPT_ZH.md	fd4f2194e994be604004000cd73921820f1ef40ab39313125642eb8f47303efa	f30585a9e2cbdf43e7b3577b8e2c75667886f388193d0902c59bd035bc9c6b08	diff	e3f86cc 2026-12-02	clean
+docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md	d9f4016e5aa065c716586450fc22de43fe5c98ccb90ecb88185f6436dc336d1f	1993f08b94942e3dd9c4170042f128540fc1b0b8d1552203692b1a324f2dba6e	diff	e3f86cc 2026-12-02	MODIFIED
+docs/development/BUGMASTER_IMPLEMENTATION_PLAN_ZH.md	613e6de449cf83b8dfd9870ad43aed08bdfa4f582ed3601faf4bb3171498b6f8	b4f3138e0488dee9c17dfd402974350e73f468f22968937a86638a64618bab09	diff	4a6ae72 2026-11-25	MODIFIED
+docs/en/01-decisions.md	a7b23f7030c116a7b5fbf0c9f660e102956fa5e1e034c3dd9007eb6b802431f1	d27dd719edd009789fa8cb973c2f0591c5fae6cb46ea130600edc19ff34c48d6	diff	fa1a7d5 2026-11-22	clean
+docs/zh-CN/01-decisions.md	9bc3396de48abca94ad06ccbd18f2c952b74bc16b8dc4e693219ae3f28817ed8	9d333abf1a3af1f01434f69e1137fbb60d852781aa4b2b5a89444618dfbbb175	diff	fa1a7d5 2026-11-22	clean
+docs/zh-CN/08-implementation-governance.md	13169fff4ad4ba64668ad52a299ac70e35ad91a6746ae4f45a7c3c9dc0297f7a	35d0e8d3a43232750ff8fd818b638b99255e88a118cc393857a532278bc43345	diff	fa1a7d5 2026-11-22	clean
+docs/en/08-implementation-governance.md	a357b7b0bec6e49f7b58e71348aa99680ce2a91e738bf0da2cadfd5828df9b81	3c7a202cd603a0ad574e622910132ad3b75e447ae286a01d7a1cf9db87ea0942	diff	fa1a7d5 2026-11-22	clean
+docs/zh-CN/09-release-authorization.md	306b0e040d13abe0a6c04b8bab1b9757dd4f2862e0baa67bd7f0758d5c5b56cb	a6ca5fa414cd722fc7c46bcc91c1de3ed27749a5fa6d6f18d86285c61a7b8121	diff	fa1a7d5 2026-11-22	clean
+docs/en/09-release-authorization.md	747f2a52803a5991fe7df46fb92d0a525deb97087e764be5dfe8883ff32f12f5	c5641c1f9b91ceb073b2b2bd7b6ed1c4e278322d874bc929f5119c893e64e5d2	diff	fa1a7d5 2026-11-22	clean
+
+## 三、关键变更提交
+$ git -C "$WT" show -s --format='%H %ci %s' fa1a7d5
+fa1a7d5fc4e51f072fcb0598088f8ac798e602f3 2026-11-22 19:08:28 +0800 feat: add candidate assessment and Q15 governance
+
+$ git -C "$WT" show -s --format='%H %ci %s' e3f86cc
+e3f86cc826ce6267164e5656e6b909860ea60fd3 2026-12-02 17:28:15 +0800 fix: align W0-02 contracts and quality gates
+
+$ git -C "$WT" show -s --format='%H %ci %s' 4a6ae72
+4a6ae729dc5463135df06f8df269d0f10f5dbbbd 2026-11-25 17:45:15 +0800 docs: 对齐 PR #18 后计划与实现状态
+
+$ git -C "$WT" merge-base --is-ancestor fa1a7d5 origin/main; echo exit=$?
+exit=0
+
+$ git -C "$WT" show --stat --format="%h %s" fa1a7d5 | head -20
+fa1a7d5 feat: add candidate assessment and Q15 governance
+
+ .github/pull_request_template.md                   |  10 +-
+ .github/workflows/contract.yml                     |   1 +
+ AGENTS.md                                          |   9 +-
+ CONTRIBUTING.md                                    |   2 +-
+ CONTRIBUTING.zh-CN.md                              |   2 +
+ RELEASE_POLICY.md                                  |   4 +-
+ benchmark/datasets/v0.1/manifest.json              |   7 +
+ bugmaster_core/candidate_assessment.py             | 454 ++++++++++++++++++
+ ...OWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md |  93 ++++
+ .../2026-11-22_CANDIDATE_ASSESSMENT_TDD_ZH.md      | 119 +++++
+ docs/development/ADR-015-risk-based-dual-review.md |  25 +-
+ .../ADR-016-two-person-release-authorization.md    |  16 +-
+ docs/development/BASELINE_REVIEW_ZH.md             |   2 +-
+ docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md |   4 +-
+ .../BUGMASTER_IMPLEMENTATION_PLAN_ZH.md            |   6 +-
+ .../CODEX_FULL_IMPLEMENTATION_PROMPT_ZH.md         |   4 +-
+ docs/development/DECISION_FREEZE_Q1_Q17_ZH.md      |   2 +-
+ docs/development/DEVELOPMENT_PLAYBOOK_ZH.md        |   6 +-
+
+## 四、两树 AGENTS.md 差异
+$ diff -u "$MAIN/AGENTS.md" "$WT/AGENTS.md"
+--- /Users/inaodeng/Code/bugmaster/AGENTS.md	2026-11-18 18:00:34
++++ /Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/AGENTS.md	2026-12-02 16:55:44
+@@ -18,7 +18,7 @@
+ 5. AI-authored tests require independent verification, meaningful assertions and false-positive checks; never weaken a test to force GREEN.
+ 
+ ## Coverage and core case obligations
+-- **Unit test code line coverage = 100%** across the declared maintained production-code unit scope; no undocumented excludes. Branch coverage must be measured and reported separately; expand threshold with evidence, not misrepresent line coverage as branch coverage.
++- **Unit test code line coverage = 100%** across the declared maintained production-code unit scope; no undocumented excludes. Branch coverage must be measured and reported separately; do not misrepresent line coverage as branch coverage.
+ - **Business functional coverage >60%** of the approved, versioned feature/obligation inventory, measured by features with validated execution evidence, NOT code statements or planned tests. Exact 60% fails.
+ - Every core feature needs at least **one Happy Path, one Negative Case and one Edge Case**, with actual execution evidence; three scenarios per core feature minimum.
+ - Changing the denominator requires review; missing evidence counts as uncovered. No real execution = No-Go.
+@@ -32,10 +32,17 @@
+ - Do not claim real API/Browser tests, dual-host compatibility, security audit, 50 executed Eval scenarios or production release until verified.
+ - Do not generate/commit regression tests as part of Q9: output recommendations only.
+ 
+-## Pull requests
++## Branch and pull request workflow
++- `develop` is the only ongoing development branch. Make all implementation commits directly on `develop`; do not create temporary `codex/*` feature branches or feature worktrees.
++- Work on one implementation slice at a time. Complete implementation, verification, Q15 scans, and the project-owner decision on `develop` before opening a PR. Open one PR at a time with `develop` as the source branch and `main` as the target branch.
++- After a PR from `develop` to `main` is merged, fast-forward `develop` to the latest `main` before starting the next slice.
++- If the active PR is blocked on CI, a required scan, or a project-owner decision, pause subsequent feature work and resolve the active PR first.
++- Existing local `codex/*` branches are legacy. Delete them after confirming their work is already on `main`/`develop` or otherwise preserved. Branch cleanup does not authorize deleting a dirty worktree or discarding uncommitted files.
+ - Reference workstream W0–W11 and a Feature/Obligation ID.
+-- Show RED → GREEN → REFACTOR → VERIFY with links, test and coverage reports, and approvals in Chinese.
+-- For R2 require independent Quality Reviewer, for R3 independent Security Reviewer. Two distinct real people for final release RI + IRR; no self approval.
++- Show RED → GREEN → REFACTOR → VERIFY with links, test and coverage reports, Q15 scan evidence, and applicable Q16 authorization in Chinese.
++- Run a Codex code scan for every PR; R2 and R3 changes also require a Codex security scan. The project owner reviews the results and merges manually. Q15 does not require independent human review or signature; do not auto-merge.
++- Q16 public release approval still requires two distinct real people as RI and IRR.
++- If later evidence suggests this Q15 decision creates a material problem, explain the evidence and impact, then discuss it with the project owner or ask the owner to choose. Do not restore independent human Q15 sign-off unilaterally.
+ - Do not merge solely based on generated markdown or passing placeholder fixtures.
+ 
+ ## Codex execution entry
+
+## 五、两树 ADR-015 差异
+$ diff -u "$MAIN/docs/development/ADR-015-risk-based-dual-review.md" "$WT/docs/development/ADR-015-risk-based-dual-review.md"
+--- /Users/inaodeng/Code/bugmaster/docs/development/ADR-015-risk-based-dual-review.md	2026-11-18 18:00:34
++++ /Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/docs/development/ADR-015-risk-based-dual-review.md	2026-11-24 09:55:19
+@@ -1,20 +1,23 @@
+-# ADR-015：基于风险的独立双重审核
++# ADR-015：基于风险的代码与安全扫描
+ 
+-**状态：已接受架构决策，尚待工程验证。日期：2026-11-18。**
++**状态：已接受。原决策日期：2026-11-18；项目所有者修订日期：2026-11-22。**
+ 
+ ## 背景
+-Q14=A 冻结了单次完整 v0.1 MVP 发布；W0–W11 与七个阻断 Spike 已纳入实施。必须在不建设额外独立工作流平台的前提下，建立真实的人类独立审核与责任边界。
+ 
++BugMaster 由单一项目所有者维护，无法稳定获得独立 PR 审核者。Q15 的真人 PR 签署要求会阻塞日常开发。项目所有者决定以 Codex 代码与安全扫描作为 PR 审查依据，并由所有者手动合并。
++
+ ## 决策
+-Q15=B：R0/R1 走常规代码维护评审；R2 需要与开发者不同的真实质量或领域审核人；R3 需要独立安全审核人。集成维护者、Eval 证据保管人、最终发布批准者职责分离，不得由 AI 自称完成真人审核。高风险变更需附 PR、CI、实测证据、风险和审核记录。
+ 
++Q15=D：每个 PR 都由 Codex 对准确 head 执行代码扫描；R2、R3 变更还须对同一 head 执行安全扫描。记录可定位的发现、影响、验证依据和扫描对应的 commit。可修复的问题先修复并复扫；仍有实质风险或方案取舍时，说明选项与影响，由项目所有者决定。所有者查看扫描结果后手动合并。Q15 不要求独立真人审核或签署，也不允许自动合并。
++
++## 后续决策
++
++若后续证据显示这项流程存在实质问题，Codex 应说明证据和影响，再与项目所有者讨论或请所有者选择；Codex 不得单方面恢复独立真人 Q15 签署要求。
++
+ ## 与 Q16 的关系
+-代码变更审核不代替具体发行候选版的双人授权。Q16 要求发布发起人和独立复核人批准同一固定 Commit / Manifest / 制品摘要；没有实际独立人类审核者就保持公开发布 No-Go。
+ 
+-## 拒绝的替代方案
+-Q15=A 对高风险允许同一人自审，不符合风险；Q15=C 强制常设评审委员会，治理负担过重。
++Q16=B 保持不变。公开 Release 仍要求 Release Initiator 和不同的 Independent Release Reviewer 针对同一固定 Commit、Manifest 和制品摘要授权。Q15 的 PR 扫描与手动合并不能替代 Q16，也不能被描述为真人批准。
+ 
+-## 验收要求
+-- 没有审核或审核身份相同，R2/R3 合并/发布阻断。
+-- 篡改审批内容/制品摘要、未关闭任一 BLK-01..07，不允许 Go。
+-- VS-01 仅内部联调，不得冒充已经交付整个 MVP。
++## 变更记录
++
++- 2026-11-22：项目所有者将 Q15 从 B 修订为 D，以 Codex 代码/安全扫描和所有者手动合并取代独立真人 PR 签署。旧 TDD、PR 和审查记录保留当时状态，不代表现行规则。
+
+## 六、两树 ADR-016 差异（前 80 行）
+$ diff -u "$MAIN/docs/development/ADR-016-two-person-release-authorization.md" "$WT/docs/development/ADR-016-two-person-release-authorization.md" | head -80
+--- /Users/inaodeng/Code/bugmaster/docs/development/ADR-016-two-person-release-authorization.md	2026-11-18 18:20:27
++++ /Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/docs/development/ADR-016-two-person-release-authorization.md	2026-11-24 09:55:19
+@@ -1,16 +1,16 @@
+ # Q16 正式发布授权与供应链保障规范（ADR-016）
+ 
+-> 状态：Accepted as architecture decision / 尚未实施。日期：2026-11-18。Q16=B。范围：Q14=A 的一次性交付完整 MVP。来源：`RELEASE_POLICY.md`、`docs/zh-CN/07-release.md`、`docs/zh-CN/08-implementation-governance.md`、ADR-015。
++> 状态：Accepted as architecture decision / 尚未实施。原日期：2026-11-18。Q15 于 2026-11-22 修订为 D；Q16=B。范围：Q14=A 的一次性交付完整 MVP。来源：`RELEASE_POLICY.md`、`docs/zh-CN/07-release.md`、`docs/zh-CN/08-implementation-governance.md`、ADR-015。
+ 
+ ## 1. 决策冻结
+ 
+-Q1–Q16：**A,A,B,B,B,B,B,B,A,B,B,B,B,A,B,B**。Q15 的 R2/R3 **代码变更审核** 与 Q16 的 **特定 Release Candidate 双人发布授权** 是两种不同动作。任何自动化结果、AI 评审或拥有权限的单一维护者都不得冒充第二名自然人审核者。没有第二名授权审核者时，允许继续开发并生成候选制品，但正式公开发布必须 No-Go；不得将 Q16 降级为自动发布。
++Q1–Q16：**A,A,B,B,B,B,B,B,A,B,B,B,B,A,D,B**。Q15 要求 Codex 对每个 PR 做代码扫描，对 R2/R3 变更做安全扫描；项目所有者查看结果后手动合并，不要求独立真人 PR 审核或签署。Q16 的特定 Release Candidate 双人发布授权与 Q15 是不同动作。没有第二名授权审核者时，允许继续开发并生成候选制品，但正式公开发布必须 No-Go；不得将 Q16 降级为自动发布。
+ 
+ ## 2. 责任与分离
+ 
+ - **Release Initiator (RI)**：选择已审核的固定源码 SHA、触发候选构建、汇总 RC Manifest 和测试证据、提出 Go/No-Go；可以是 Q15 的 IM/RA。
+-- **Independent Release Reviewer (IRR)**：与 RI 不同的真实自然人，核查冻结 SHA、Manifest、产物摘要、Attestation、全量基准、BLK-01..07、R2/R3 审核、兼容性、安装、回滚演练后显式批准或拒绝。
+-- **Security Reviewer (SR)**：对 R3 变更独立审核。若 SR 与 IRR 为同一人，须分别留下变更审查和发布审核两条独立证据；与代码作者独立的要求仍适用。
++- **Independent Release Reviewer (IRR)**：与 RI 不同的真实自然人，核查冻结 SHA、Manifest、产物摘要、Attestation、全量基准、BLK-01..07、Q15 扫描证据、兼容性、安装和回滚演练后显式批准或拒绝。
++- **Codex 扫描**：对每个 PR 做代码扫描，对 R2/R3 变更做安全扫描。项目所有者查看发现并手动合并；Codex 扫描不替代 Q16 的 IRR 发布批准。
+ - **Evaluation Custodian (EC)**：证明 Ground Truth 对被测 Agent 不可见、基准可复核，提供签署所需的 Eval Run 引用。
+ - **Publisher**：仅受环境保护门禁批准后的受限 CI 发布 Job；人不直接使用常设管理令牌向 Release 上传制品。
+ 
+@@ -56,7 +56,7 @@
+ 
+ ## 6. 最小 Release Manifest 契约
+ 
+-字段：`schemaVersion`, `releaseId`, `version`, `sourceCommit`, `sourceTreeDigest`, `workflowRunId`, `datasetDigest`, `requiredScope` (11 Skills,16 Patterns,50 cases,2 hosts), `qualityEvidenceRefs`, `riskReviewRefs`, `securityReviewRefs`, `blockingSpikeRefs`, `artifactDigests`, `attestationRefs`, `riIdentity`, `irrIdentity`, `approvalManifestDigest`, `approvalDecision`, `publishedTag`, `postPublishVerification`。所有审批必须绑定不可变 Manifest Digest，未绑定则无效。`approvalDecision` 必须由 GitHub 环境审核/经过身份验证的批准动作生成，不能由模型手填。
++字段：`schemaVersion`, `releaseId`, `version`, `sourceCommit`, `sourceTreeDigest`, `workflowRunId`, `datasetDigest`, `requiredScope` (11 Skills,16 Patterns,50 cases,2 hosts), `qualityEvidenceRefs`, `codeScanRefs`, `securityScanRefs`, `blockingSpikeRefs`, `artifactDigests`, `attestationRefs`, `riIdentity`, `irrIdentity`, `approvalManifestDigest`, `approvalDecision`, `publishedTag`, `postPublishVerification`。所有审批必须绑定不可变 Manifest Digest，未绑定则无效。`approvalDecision` 必须由 GitHub 环境审核/经过身份验证的批准动作生成，不能由模型手填。
+ 
+ ## 7. 发布权限矩阵
+ 
+@@ -70,7 +70,7 @@
+ 
+ ## 8. Go/No-Go 决策
+ 
+-全部为 Go 条件：Q14 全量范围（11/16/50/2 + API/Browser）完成；Q15 W0–W11 DoD；BLK-01..07 已关闭；契约、安全、Evidence、Safe Resume、独立安装与双宿主真实 Run 通过；G0–G3 Eval 有实际分子/分母、用量成本和失败案例；英文/中文文档、许可证、SBOM、签署/Attestation、回滚演练完成；RI != IRR 且 IRR 在冻结 Manifest 上签署批准；发布 Job 二次核验 SHA 和摘要。任何关键安全、证据、审核或权限保护不足则 No-Go，不以风险接受绕过。
++全部为 Go 条件：Q14 全量范围（11/16/50/2 + API/Browser）完成；Q15 W0–W11 DoD 与适用的代码/安全扫描证据齐全；BLK-01..07 已关闭；契约、安全、Evidence、Safe Resume、独立安装与双宿主真实 Run 通过；G0–G3 Eval 有实际分子/分母、用量成本和失败案例；英文/中文文档、许可证、SBOM、签署/Attestation、回滚演练完成；RI != IRR 且 IRR 在冻结 Manifest 上签署批准；发布 Job 二次核验 SHA 和摘要。任何关键安全、证据或权限保护不足则 No-Go，不以风险接受绕过。
+ 
+ ## 9. 失败与回滚
+ 
+@@ -93,7 +93,7 @@
+ | RELAUTH-006 | 缺少或无法验证 Attestation | 阻断正式发布 |
+ | RELAUTH-007 | Fork PR 尝试读取发布凭据 | 凭据不可达 |
+ | RELAUTH-008 | 未经批准的 Tag/Release 创建 | Ruleset/权限阻断 |
+-| RELAUTH-009 | R3 改动缺独立 SR 复核 | No-Go |
++| RELAUTH-009 | R2/R3 改动缺适用的 Q15 代码/安全扫描证据 | No-Go |
+ | RELAUTH-010 | 发布 job 未通过 protected environment | 无法发布 |
+ | RELAUTH-011 | Immutable Release 后尝试替换资产 | 拒绝并改走新版本修复 |
+ | RELAUTH-012 | 发布后下载并核验证据 | Digest/来源/Tag 均一致 |
+@@ -106,7 +106,7 @@
+ 
+ ## 11. 对 W0–W11 的增量任务
+ 
+-- **W0**：冻结 ADR-016，明确发布人选与 Q15 职责隔离。
++- **W0**：冻结 ADR-016，明确 Q15 PR 扫描与 Q16 双人发布授权的边界。
+ - **W1**：实现 Release Manifest / Sign-off / Attestation / Rollback Event Schema。
+ - **W9**：导出冻结 Benchmark / Eval Run Digest 和评分口径。
+ - **W10**：发布包来自经验证的两宿主适配器与固定源码。
+
+## 七、两树 RELEASE_POLICY 差异
+$ diff -u "$MAIN/RELEASE_POLICY.md" "$WT/RELEASE_POLICY.md"
+--- /Users/inaodeng/Code/bugmaster/RELEASE_POLICY.md	2026-11-18 18:20:27
++++ /Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/RELEASE_POLICY.md	2026-11-24 09:55:19
+@@ -4,13 +4,13 @@
+ 
+ **Scope:** 11 canonical Skills, 16 Patterns, 50 benchmark scenarios, Codex + Claude Code verified core paths, API + Browser Basic, evidence/Oracle/approval, Safe Resume, Finding + Evidence Bundle, regression recommendations only, and quality governance.
+ 
+-**Code review:** Q15=B. R2 changes require independent quality review; R3 changes require independent security review. AI reviews cannot substitute for human reviews.
++**PR scans and merge:** Q15=D, amended by the project owner on 2026-11-22. Codex runs a code scan for every PR and a security scan for R2/R3 changes. The project owner reviews the results and merges manually. No independent human Q15 review or signature is required; do not auto-merge. If later evidence suggests this decision creates a material problem, Codex explains the evidence and impact, then discusses it with the owner or asks the owner to choose.
+ 
+ **Release approval:** Q16=B. Release Initiator and Independent Release Reviewer must be two different authenticated humans. Release approval binds to one immutable release manifest digest and exact source commit, tested artifacts, benchmark digest, and evidence runs. A changed artifact or source invalidates approval.
+ 
+ **GitHub enforcement (to be configured and tested):** Protected `release-production` Environment with Required reviewers and Prevent self-review, no admin bypass where supported, protected `main` and `v*` tags, immutable releases if available; least-privilege build and publish jobs, SHA-pinned Actions and artifact provenance attestations.
+ 
+-**No-Go:** Any missing full MVP acceptance, failed safety/evidence/recovery/host gate, missing independent Q15 review, unavailable second release approver, unreliable provenance, or unverified tag/release protections. No discretionary override of critical safety gates.
++**No-Go:** Any missing full MVP acceptance, failed safety/evidence/recovery/host gate, missing required Q15 scan evidence, unavailable second Q16 release approver, unreliable provenance, or unverified tag/release protections. No discretionary override of critical safety gates. Q15 scans and owner merge do not replace Q16 release authorization.
+ 
+ **Rollback:** Publish a new corrected release/advisory rather than mutating immutable released artifacts. Preserve `.bugmaster/` user data; incompatible older writers must operate read-only or refuse writes.
+ 
+
+## 八、两树 DECISION_FREEZE 差异
+$ diff -u "$MAIN/docs/development/DECISION_FREEZE_Q1_Q17_ZH.md" "$WT/docs/development/DECISION_FREEZE_Q1_Q17_ZH.md"
+--- /Users/inaodeng/Code/bugmaster/docs/development/DECISION_FREEZE_Q1_Q17_ZH.md	2026-11-18 18:00:34
++++ /Users/inaodeng/.codex/worktrees/w5-scope-action-gateway/bugmaster/docs/development/DECISION_FREEZE_Q1_Q17_ZH.md	2026-11-24 09:55:19
+@@ -16,7 +16,7 @@
+ | Q12 | B | Portable Core + Codex-first / Claude Code 验证 |
+ | Q13 | B | Session/Action Journal/Checkpoint/Safe Resume |
+ | Q14 | A | 全量 11 Skills、16 Patterns、50 场景、双宿主，一次性 MVP |
+-| Q15 | B | R2/Q Reviewer 与 R3/Security 独立审核 |
++| Q15 | D | Codex 对每个 PR 做代码扫描；R2/R3 还做安全扫描；项目所有者查看结果后手动合并，不要求真人签署 |
+ | Q16 | B | 发起人与独立复审者两人发布授权 |
+ | Q17 | A | GitHub-first 实际工程实施 |
+ 
+
+## 九、旧主目录中仍写旧 Q15=B 的文件（当前开发树对照）
+$ (cd "$MAIN" && grep -rIl --exclude-dir=.git --exclude-dir=__pycache__ -E "Q15=B|independent Quality Reviewer|independent Security Reviewer" . | sort | head -20)
+./AGENTS.md
+./RELEASE_POLICY.md
+./docs/development/ADR-015-risk-based-dual-review.md
+./docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md
+./docs/en/08-implementation-governance.md
+./docs/zh-CN/08-implementation-governance.md
+
+## 十、develop 当前树的 Q15=D 决策位置
+$ (cd "$WT" && grep -rnE "Q15 ?= ?D|Q15：D|Q15 \\| D|Q15 于 2026-11-22 修订为 D|Q15 于 2026-11-22 由项目所有者修订" --include="*.md" AGENTS.md RELEASE_POLICY.md docs | grep -v "/evidence/")
+RELEASE_POLICY.md:7:**PR scans and merge:** Q15=D, amended by the project owner on 2026-11-22. Codex runs a code scan for every PR and a security scan for R2/R3 changes. The project owner reviews the results and merges manually. No independent human Q15 review
+docs/development/ADR-015-risk-based-dual-review.md:11:Q15=D：每个 PR 都由 Codex 对准确 head 执行代码扫描；R2、R3 变更还须对同一 head 执行安全扫描。记录可定位的发现、影响、验证依据和扫描对应的 commit。可修复的问题先修复并复扫；仍有实质风险或方案取舍时，说明选项与影响，由项目所有者决定。所有者查看扫描结果后手动合并。Q15 不要求独立真人审核或签署，也不允许自动合并。
+docs/development/CODEX_FULL_IMPLEMENTATION_PROMPT_ZH.md:78:- Q15=D：每个 PR 由 Codex 对准确 head 做代码扫描；R2/R3 变更还做安全扫描。项目所有者查看结果后手动合并，不要求独立真人 PR 签署。Q16 正式发布仍需发起人和不同的真人发布审核人批准同一固定 Commit/Manifest/Artifact 摘要。保护 GitHub Environment/Tag 并校验供应链来源；无双人发布授权或任一阻断门禁失败，Release *
+docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md:18:| PR 代码变更 | Q15=D：每个 PR 由 Codex 对准确提交执行代码扫描；R2/R3 改动还由 Codex 对同一提交执行安全扫描。项目所有者查看结果、确认并手动合并 | 这是 Codex 代码/安全审查加所有者确认，不是独立真人审查或正式安全审计。Q15 不要求外部真人独立代码审查或安全审查签署，也不允许自动合并 | 每个 PR 都保留可定
+docs/development/2026-11-22_BROWSER_TOOLING_AND_HUMAN_REVIEW_ASSESSMENT_ZH.md:24:当前结论不是修改 Q15，而是按已接受的 Q15=D 执行：每个 PR 都有 Codex 代码扫描，R2/R3 改动另有 Codex 安全扫描；项目所有者审阅扫描结果并手动合并。Q7 的 Candidate/Finding Review（候选/缺陷记录复核）是条件式产品门禁；Q3 的目标动作授权是执行时安全控制；Q16 是公开发行授权。若具体变更确需独立真
+docs/development/ADR-016-two-person-release-authorization.md:3:> 状态：Accepted as architecture decision / 尚未实施。原日期：2026-11-18。Q15 于 2026-11-22 修订为 D；Q16=B。范围：Q14=A 的一次性交付完整 MVP。来源：`RELEASE_POLICY.md`、`docs/zh-CN/07-release.md`、`docs/zh-CN/08-implementation-gover
+docs/development/DECISION_FREEZE_Q1_Q17_ZH.md:19:| Q15 | D | Codex 对每个 PR 做代码扫描；R2/R3 还做安全扫描；项目所有者查看结果后手动合并，不要求真人签署 |
+docs/development/BUGMASTER_FINAL_MASTER_SPEC_ZH.md:35:正式决策序列：`Q1=A Q2=A Q3=B Q4=B Q5=B Q6=B Q7=B Q8=B Q9=A Q10=B Q11=B Q12=B Q13=B Q14=A Q15=D Q16=B Q17=A`。Q15 于 2026-11-22 由项目所有者修订；详见 [决策冻结](DECISION_FREEZE_Q1_Q17_ZH.md) 与 [ADR-015](ADR-015-risk-based-dual-re
+docs/zh-CN/09-release-authorization.md:5:> 状态：Accepted as architecture decision / 尚未实施。日期：2026-11-18。Q15 于 2026-11-22 修订为 D；Q16=B。范围：Q14=A 的一次性交付完整 MVP。来源：`RELEASE_POLICY.md`、`docs/zh-CN/07-release.md`、`docs/zh-CN/08-implementation-governance.md`、ADR-015。
+docs/zh-CN/08-implementation-governance.md:5:> ADR-015 · Q15=D · 项目所有者于 2026-11-22 修订。Codex 扫描 PR，项目所有者查看结果后手动合并；Q16 发布授权保持独立。
+docs/zh-CN/01-decisions.md:23:| Q15 | D | Codex 对每个 PR 做代码扫描；R2/R3 还做安全扫描；项目所有者手动合并，不要求独立真人 PR 签署 |
+docs/en/08-implementation-governance.md:5:> ADR-015 · Q15=D · owner amendment 2026-11-22. Codex scans PRs; the project owner reviews results and merges manually. Q16 release authorization remains separate.
+docs/en/01-decisions.md:23:| Q15 | D | Codex code scan on every PR; security scan for R2/R3; project owner manually merges, with no independent human PR signature |
+
+## 十一、覆盖率门槛 85% 与 100% 的当前口径
+$ (cd "$WT" && grep -rn "85%" docs/development/QUALITY_GATE_POLICY_ZH.md .github/workflows/contract.yml scripts/quality_gate.py | head -20)
+docs/development/QUALITY_GATE_POLICY_ZH.md:34:2026-12-01：按当时项目所有者决定，单元测试行覆盖门槛由 100% 调整为至少 85%；分支覆盖继续单独披露，业务功能覆盖与核心三类场景门禁不变。
+docs/development/QUALITY_GATE_POLICY_ZH.md:35:2026-12-02：按项目所有者本轮提供的工程规范，将单元测试行覆盖恢复为维护范围内生产代码 100%，并同步本地门禁、CI、README 与贡献指南；分支覆盖率继续单独测量和报告。该指示取代 2026-12-01 的 85% 决策。
+
+$ (cd "$WT" && grep -n "covered_lines" .github/workflows/contract.yml)
+23:      - run: python -c "import json; d=json.load(open('coverage.json')); t=d['totals']; missing={path:report['missing_lines'] for path, report in d.get('files', {}).items() if report.get('missing_lines')}; assert type(t['num_statements']) is int and type(t['covered_lines']) is int and t['num_statements'] > 0 and 0 <= t['covered_lines'] <= t['num_statements'] and t['covered_lines'] == t['num_statements'], {**t, 'uncovered_lines':missing}"
+
+$ (cd "$WT" && grep -nE "covered < measured|covered != measured|covered <" scripts/quality_gate.py | head)
+23:        or covered < 0
+27:    if covered < measured:
+
+$ (cd "$WT" && sed -n "32,37p" docs/development/QUALITY_GATE_POLICY_ZH.md)
+```
+## 变更控制
+2026-12-01：按当时项目所有者决定，单元测试行覆盖门槛由 100% 调整为至少 85%；分支覆盖继续单独披露，业务功能覆盖与核心三类场景门禁不变。
+2026-12-02：按项目所有者本轮提供的工程规范，将单元测试行覆盖恢复为维护范围内生产代码 100%，并同步本地门禁、CI、README 与贡献指南；分支覆盖率继续单独测量和报告。该指示取代 2026-12-01 的 85% 决策。
+
+任何覆盖范围、排除、Feature Inventory、Oracle 和用例分类修改，必须进入中文 PR、关联需求 ID、附 RED/GREEN 证据和 Review；Release 必须冻结版本和摘要。
+
+## 十二、旧主目录历史状态（未修改）
+$ git -C "$MAIN" status --porcelain=v1 | shasum -a 256
+b1f9e537f0b143c04bb5de6b4db220d5a22f1ade9fa72d5544f2e9f8ea8f897f  -
+
+## 结束

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugmaster.dev/schemas/test-surface.schema.json",
+  "title": "BugMaster Test Surface",
+  "description": "A discovered or reserved test entry point. Surface discovery does not imply authorization or execution support.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "surfaceId", "kind", "targetRef", "environmentRef", "sourceRefs", "discoveredAt"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "surfaceId": {"type": "string", "pattern": "^TS-[A-Z0-9][A-Z0-9-]{0,62}(?![\\s\\S])"},
+    "kind": {"enum": ["api", "web", "android", "ios"]},
+    "targetRef": {"type": "string", "minLength": 1},
+    "environmentRef": {"type": "string", "minLength": 1},
+    "sourceRefs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "discoveredAt": {"type": "string", "format": "date-time"}
+  }
+}

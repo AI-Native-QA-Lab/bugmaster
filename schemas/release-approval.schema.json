@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bugmaster.dev/schemas/release-approval.schema.json",
+  "title": "BugMaster Release Approval",
+  "description": "A detached signed approval bound to one commit, manifest digest and artifact-set digest. The verifier must authenticate the real identity and signature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "approvalId", "role", "decision", "reviewerRef", "sourceCommit", "manifestSha256", "artifactSetSha256", "signedAt", "signature"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "approvalId": {"type": "string", "pattern": "^RELAPP-[A-Z0-9][A-Z0-9-]{0,62}(?![\\s\\S])"},
+    "role": {"enum": ["RI", "IRR"]},
+    "decision": {"enum": ["approved", "rejected"]},
+    "reviewerRef": {"type": "string", "minLength": 1},
+    "sourceCommit": {"type": "string", "pattern": "^[a-f0-9]{40}(?![\\s\\S])"},
+    "manifestSha256": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"},
+    "artifactSetSha256": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"},
+    "signedAt": {"type": "string", "format": "date-time"},
+    "signature": {"type": "object", "additionalProperties": false, "required": ["algorithm", "keyRef", "value"], "properties": {"algorithm": {"type": "string", "minLength": 1}, "keyRef": {"type": "string", "minLength": 1}, "value": {"type": "string", "minLength": 1}}}
+  }
+}
